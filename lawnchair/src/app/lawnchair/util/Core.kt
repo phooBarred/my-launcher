@@ -1,4 +1,4 @@
-package app.lawnchair.util
+package com.mylauncher.util
 
 import android.content.Context
 import androidx.core.content.getSystemService

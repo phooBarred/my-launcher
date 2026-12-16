@@ -1,4 +1,4 @@
-package app.lawnchair.backup.ui
+package com.mylauncher.backup.ui
 
 import android.app.Application
 import android.content.res.Configuration
@@ -9,9 +9,9 @@ import android.view.View.MeasureSpec.EXACTLY
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
-import app.lawnchair.backup.LawnchairBackup
-import app.lawnchair.util.FileAccessManager
-import app.lawnchair.views.LauncherPreviewView
+import com.mylauncher.backup.LawnchairBackup
+import com.mylauncher.util.FileAccessManager
+import com.mylauncher.views.LauncherPreviewView
 import com.android.launcher3.LauncherAppState
 import com.android.launcher3.R
 import com.android.launcher3.icons.BitmapRenderer

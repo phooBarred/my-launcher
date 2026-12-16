@@ -1,4 +1,4 @@
-package app.lawnchair.views
+package com.mylauncher.views
 
 import android.animation.Animator
 import android.animation.AnimatorListenerAdapter
@@ -18,9 +18,9 @@ import android.view.animation.AccelerateInterpolator
 import android.view.animation.DecelerateInterpolator
 import android.view.animation.PathInterpolator
 import android.widget.FrameLayout
-import app.lawnchair.preferences2.PreferenceManager2
-import app.lawnchair.theme.color.tokens.ColorTokens
-import app.lawnchair.views.overlay.FullScreenOverlayMode
+import com.mylauncher.preferences2.PreferenceManager2
+import com.mylauncher.theme.color.tokens.ColorTokens
+import com.mylauncher.views.overlay.FullScreenOverlayMode
 import com.patrykmichalik.opto.core.firstBlocking
 
 class FullScreenOverlayView @JvmOverloads constructor(

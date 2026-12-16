@@ -14,15 +14,15 @@
  * limitations under the License.
  */
 
-package app.lawnchair.ui.preferences.components
+package com.mylauncher.ui.preferences.components
 
 import androidx.compose.foundation.clickable
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import app.lawnchair.ui.preferences.LocalNavController
-import app.lawnchair.ui.preferences.components.layout.PreferenceTemplate
-import app.lawnchair.ui.preferences.navigation.PreferenceRoute
+import com.mylauncher.ui.preferences.LocalNavController
+import com.mylauncher.ui.preferences.components.layout.PreferenceTemplate
+import com.mylauncher.ui.preferences.navigation.PreferenceRoute
 
 @Composable
 fun NavigationActionPreference(

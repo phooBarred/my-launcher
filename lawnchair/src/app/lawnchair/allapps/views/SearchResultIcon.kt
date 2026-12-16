@@ -1,4 +1,4 @@
-package app.lawnchair.allapps.views
+package com.mylauncher.allapps.views
 
 import android.content.ComponentName
 import android.content.Context
@@ -10,9 +10,9 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.core.view.isInvisible
 import androidx.core.view.isVisible
-import app.lawnchair.launcher
-import app.lawnchair.search.adapter.SearchTargetCompat
-import app.lawnchair.util.runOnMainThread
+import com.mylauncher.launcher
+import com.mylauncher.search.adapter.SearchTargetCompat
+import com.mylauncher.util.runOnMainThread
 import com.android.launcher3.BubbleTextView
 import com.android.launcher3.LauncherAppState
 import com.android.launcher3.LauncherSettings

@@ -1,9 +1,9 @@
-package app.lawnchair.ui.preferences.data.liveinfo
+package com.mylauncher.ui.preferences.data.liveinfo
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import app.lawnchair.preferences2.asState
+import com.mylauncher.preferences2.asState
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch

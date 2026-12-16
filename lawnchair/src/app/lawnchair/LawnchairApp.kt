@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package app.lawnchair
+package com.mylauncher
 
 import android.annotation.SuppressLint
 import android.app.Activity
@@ -36,14 +36,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
-import app.lawnchair.backup.LawnchairBackup
-import app.lawnchair.flowerpot.Flowerpot
-import app.lawnchair.preferences.PreferenceManager
-import app.lawnchair.ui.ModalBottomSheetContent
-import app.lawnchair.ui.preferences.destinations.openAppInfo
-import app.lawnchair.util.restartLauncher
-import app.lawnchair.util.unsafeLazy
-import app.lawnchair.views.ComposeBottomSheet
+import com.mylauncher.backup.LawnchairBackup
+import com.mylauncher.flowerpot.Flowerpot
+import com.mylauncher.preferences.PreferenceManager
+import com.mylauncher.ui.ModalBottomSheetContent
+import com.mylauncher.ui.preferences.destinations.openAppInfo
+import com.mylauncher.util.restartLauncher
+import com.mylauncher.util.unsafeLazy
+import com.mylauncher.views.ComposeBottomSheet
 import com.android.launcher3.BuildConfig
 import com.android.launcher3.InvariantDeviceProfile
 import com.android.launcher3.Launcher
@@ -60,6 +60,13 @@ class LawnchairApp : Application() {
     private val isAtleastT = Utilities.ATLEAST_T
     internal var accessibilityService: LawnchairAccessibilityService? = null
     val isVibrateOnIconAnimation: Boolean by unsafeLazy { getSystemUiBoolean("config_vibrateOnIconAnimation", false) }
+
+    override fun attachBaseContext(base: android.content.Context) {
+        super.attachBaseContext(base)
+        if (android.os.Build.VERSION.SDK_INT < 28 || android.app.Application.getProcessName() == packageName) {
+            com.mylauncher.ImportLayout.applyPending(this)
+        }
+    }
 
     override fun onCreate() {
         super.onCreate()
@@ -109,7 +116,9 @@ class LawnchairApp : Application() {
         val restoredDbFile = getDatabasePath(LawnchairBackup.RESTORED_DB_FILE_NAME)
         if (!restoredDbFile.exists()) return
         val dbFile = getDatabasePath(dbName)
-        restoredDbFile.renameTo(dbFile)
+        // A restored database must not reuse the previous database's WAL.
+        listOf("-wal", "-shm", "-journal").forEach { java.io.File(dbFile.path + it).delete() }
+        check(restoredDbFile.renameTo(dbFile))
     }
 
     fun migrateDbName(dbName: String) {

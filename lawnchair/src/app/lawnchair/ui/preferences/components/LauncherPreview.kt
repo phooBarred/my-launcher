@@ -1,4 +1,4 @@
-package app.lawnchair.ui.preferences.components
+package com.mylauncher.ui.preferences.components
 
 import android.view.View
 import androidx.compose.animation.Crossfade
@@ -17,11 +17,11 @@ import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.Lifecycle
-import app.lawnchair.LauncherPreviewManager
-import app.lawnchair.ui.theme.LawnchairTheme
-import app.lawnchair.util.lifecycleState
-import app.lawnchair.wallpaper.WallpaperColorsCompat
-import app.lawnchair.wallpaper.WallpaperManagerCompat
+import com.mylauncher.LauncherPreviewManager
+import com.mylauncher.ui.theme.LawnchairTheme
+import com.mylauncher.util.lifecycleState
+import com.mylauncher.wallpaper.WallpaperColorsCompat
+import com.mylauncher.wallpaper.WallpaperManagerCompat
 import com.android.launcher3.InvariantDeviceProfile
 import com.android.launcher3.LauncherAppState
 

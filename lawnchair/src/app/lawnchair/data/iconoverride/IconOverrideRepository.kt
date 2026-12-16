@@ -1,8 +1,8 @@
-package app.lawnchair.data.iconoverride
+package com.mylauncher.data.iconoverride
 
 import android.content.Context
-import app.lawnchair.data.AppDatabase
-import app.lawnchair.icons.IconPickerItem
+import com.mylauncher.data.AppDatabase
+import com.mylauncher.icons.IconPickerItem
 import com.android.launcher3.LauncherAppState
 import com.android.launcher3.pm.PackageInstallInfo
 import com.android.launcher3.pm.PackageInstallInfo.STATUS_INSTALLED

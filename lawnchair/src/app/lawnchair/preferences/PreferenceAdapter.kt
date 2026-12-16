@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package app.lawnchair.preferences
+package com.mylauncher.preferences
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -26,9 +26,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import app.lawnchair.preferences2.IdpPreference
-import app.lawnchair.preferences2.asState
-import app.lawnchair.preferences2.firstBlocking
+import com.mylauncher.preferences2.IdpPreference
+import com.mylauncher.preferences2.asState
+import com.mylauncher.preferences2.firstBlocking
 import com.android.launcher3.InvariantDeviceProfile
 import com.patrykmichalik.opto.domain.Preference
 import kotlin.reflect.KProperty

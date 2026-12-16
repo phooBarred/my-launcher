@@ -54,9 +54,9 @@ import com.patrykmichalik.opto.core.PreferenceExtensionsKt;
 
 import java.util.List;
 
-import app.lawnchair.theme.color.ColorOption;
-import app.lawnchair.theme.color.tokens.ColorTokens;
-import app.lawnchair.util.LawnchairUtilsKt;
+import com.mylauncher.theme.color.ColorOption;
+import com.mylauncher.theme.color.tokens.ColorTokens;
+import com.mylauncher.util.LawnchairUtilsKt;
 
 /**
  * Manages the opening and closing animations for a {@link Folder}.

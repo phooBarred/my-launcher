@@ -24,10 +24,10 @@ import com.android.launcher3.util.window.WindowManagerProxy;
 import java.util.Collections;
 import java.util.List;
 
-import app.lawnchair.preferences.PreferenceManager;
-import app.lawnchair.preferences2.PreferenceManager2;
-import app.lawnchair.util.FileAccessManager;
-import app.lawnchair.util.FileAccessState;
+import com.mylauncher.preferences.PreferenceManager;
+import com.mylauncher.preferences2.PreferenceManager2;
+import com.mylauncher.util.FileAccessManager;
+import com.mylauncher.util.FileAccessState;
 
 public class LauncherRootView extends InsettableFrameLayout {
 

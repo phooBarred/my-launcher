@@ -37,6 +37,8 @@ public class DragOptions {
      */
     public Point simulatedDndStartPoint = null;
 
+    public com.android.launcher3.folder.Folder drawerFolder;
+
     /** Determines when a pre-drag should transition to a drag. By default, this is immediate. */
     public PreDragCondition preDragCondition = null;
 

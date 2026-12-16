@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package app.lawnchair.util
+package com.mylauncher.util
 
 import android.util.Log
 import android.view.View

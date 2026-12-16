@@ -15,12 +15,12 @@
  *     along with Lawnchair Launcher.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-package app.lawnchair.flowerpot.parser
+package com.mylauncher.flowerpot.parser
 
-import app.lawnchair.flowerpot.Flowerpot
-import app.lawnchair.flowerpot.FlowerpotFormatException
-import app.lawnchair.flowerpot.rules.Rules
-import app.lawnchair.util.listWhileNotNull
+import com.mylauncher.flowerpot.Flowerpot
+import com.mylauncher.flowerpot.FlowerpotFormatException
+import com.mylauncher.flowerpot.rules.Rules
+import com.mylauncher.util.listWhileNotNull
 import java.io.BufferedReader
 import java.io.InputStream
 import java.io.InputStreamReader

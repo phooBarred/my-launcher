@@ -1,14 +1,14 @@
-package app.lawnchair.ui.preferences.components
+package com.mylauncher.ui.preferences.components
 
 import androidx.compose.foundation.clickable
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import app.lawnchair.preferences.BasePreferenceManager
-import app.lawnchair.preferences.getAdapter
-import app.lawnchair.ui.preferences.LocalNavController
-import app.lawnchair.ui.preferences.components.layout.PreferenceTemplate
-import app.lawnchair.ui.preferences.navigation.GeneralFontSelection
+import com.mylauncher.preferences.BasePreferenceManager
+import com.mylauncher.preferences.getAdapter
+import com.mylauncher.ui.preferences.LocalNavController
+import com.mylauncher.ui.preferences.components.layout.PreferenceTemplate
+import com.mylauncher.ui.preferences.navigation.GeneralFontSelection
 
 @Composable
 fun FontPreference(

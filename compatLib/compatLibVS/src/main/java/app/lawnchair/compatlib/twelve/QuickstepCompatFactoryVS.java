@@ -1,14 +1,14 @@
-package app.lawnchair.compatlib.twelve;
+package com.mylauncher.compatlib.twelve;
 
 import android.app.IApplicationThread;
 import android.window.IRemoteTransition;
 import android.window.RemoteTransition;
 import androidx.annotation.NonNull;
 import androidx.annotation.RequiresApi;
-import app.lawnchair.compatlib.ActivityManagerCompat;
-import app.lawnchair.compatlib.ActivityOptionsCompat;
-import app.lawnchair.compatlib.RemoteTransitionCompat;
-import app.lawnchair.compatlib.eleven.QuickstepCompatFactoryVR;
+import com.mylauncher.compatlib.ActivityManagerCompat;
+import com.mylauncher.compatlib.ActivityOptionsCompat;
+import com.mylauncher.compatlib.RemoteTransitionCompat;
+import com.mylauncher.compatlib.eleven.QuickstepCompatFactoryVR;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.InvocationTargetException;
 

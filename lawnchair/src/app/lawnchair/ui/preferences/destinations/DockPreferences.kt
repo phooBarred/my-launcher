@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package app.lawnchair.ui.preferences.destinations
+package com.mylauncher.ui.preferences.destinations
 
 import android.content.res.Configuration
 import androidx.compose.foundation.layout.ColumnScope
@@ -29,27 +29,27 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import app.lawnchair.preferences.PreferenceManager
-import app.lawnchair.preferences.getAdapter
-import app.lawnchair.preferences.preferenceManager
-import app.lawnchair.preferences2.PreferenceManager2
-import app.lawnchair.preferences2.preferenceManager2
-import app.lawnchair.ui.preferences.LocalIsExpandedScreen
-import app.lawnchair.ui.preferences.components.DummyLauncherBox
-import app.lawnchair.ui.preferences.components.DummyLauncherLayout
-import app.lawnchair.ui.preferences.components.WallpaperPreview
-import app.lawnchair.ui.preferences.components.WithWallpaper
-import app.lawnchair.ui.preferences.components.clipToBottomPercentage
-import app.lawnchair.ui.preferences.components.colorpreference.ColorPreference
-import app.lawnchair.ui.preferences.components.controls.MainSwitchPreference
-import app.lawnchair.ui.preferences.components.controls.SliderPreference
-import app.lawnchair.ui.preferences.components.controls.SwitchPreference
-import app.lawnchair.ui.preferences.components.createPreviewIdp
-import app.lawnchair.ui.preferences.components.layout.DividerColumn
-import app.lawnchair.ui.preferences.components.layout.ExpandAndShrink
-import app.lawnchair.ui.preferences.components.layout.PreferenceGroup
-import app.lawnchair.ui.preferences.components.layout.PreferenceGroupHeading
-import app.lawnchair.ui.preferences.components.layout.PreferenceLayout
+import com.mylauncher.preferences.PreferenceManager
+import com.mylauncher.preferences.getAdapter
+import com.mylauncher.preferences.preferenceManager
+import com.mylauncher.preferences2.PreferenceManager2
+import com.mylauncher.preferences2.preferenceManager2
+import com.mylauncher.ui.preferences.LocalIsExpandedScreen
+import com.mylauncher.ui.preferences.components.DummyLauncherBox
+import com.mylauncher.ui.preferences.components.DummyLauncherLayout
+import com.mylauncher.ui.preferences.components.WallpaperPreview
+import com.mylauncher.ui.preferences.components.WithWallpaper
+import com.mylauncher.ui.preferences.components.clipToBottomPercentage
+import com.mylauncher.ui.preferences.components.colorpreference.ColorPreference
+import com.mylauncher.ui.preferences.components.controls.MainSwitchPreference
+import com.mylauncher.ui.preferences.components.controls.SliderPreference
+import com.mylauncher.ui.preferences.components.controls.SwitchPreference
+import com.mylauncher.ui.preferences.components.createPreviewIdp
+import com.mylauncher.ui.preferences.components.layout.DividerColumn
+import com.mylauncher.ui.preferences.components.layout.ExpandAndShrink
+import com.mylauncher.ui.preferences.components.layout.PreferenceGroup
+import com.mylauncher.ui.preferences.components.layout.PreferenceGroupHeading
+import com.mylauncher.ui.preferences.components.layout.PreferenceLayout
 import com.android.launcher3.R
 
 @Composable

@@ -1,4 +1,4 @@
-package app.lawnchair.data.wallpaper.model
+package com.mylauncher.data.wallpaper.model
 
 import android.app.Application
 import android.app.WallpaperManager
@@ -6,8 +6,8 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
-import app.lawnchair.data.wallpaper.Wallpaper
-import app.lawnchair.wallpaper.WallpaperManagerCompat
+import com.mylauncher.data.wallpaper.Wallpaper
+import com.mylauncher.wallpaper.WallpaperManagerCompat
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock

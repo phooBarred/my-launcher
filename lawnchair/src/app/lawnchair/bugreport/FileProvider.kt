@@ -1,4 +1,4 @@
-package app.lawnchair.bugreport
+package com.mylauncher.bugreport
 
 import androidx.core.content.FileProvider
 

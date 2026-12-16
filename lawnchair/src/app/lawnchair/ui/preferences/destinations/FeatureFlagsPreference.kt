@@ -1,4 +1,4 @@
-package app.lawnchair.ui.preferences.destinations
+package com.mylauncher.ui.preferences.destinations
 
 import android.content.Intent
 import android.widget.Toast
@@ -12,12 +12,12 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.core.content.edit
-import app.lawnchair.backup.ui.restoreBackupOpener
-import app.lawnchair.ui.preferences.LocalNavController
-import app.lawnchair.ui.preferences.components.controls.ClickablePreference
-import app.lawnchair.ui.preferences.components.layout.PreferenceLayoutLazyColumn
-import app.lawnchair.ui.preferences.components.layout.PreferenceTemplate
-import app.lawnchair.ui.preferences.navigation.CreateBackup
+import com.mylauncher.backup.ui.restoreBackupOpener
+import com.mylauncher.ui.preferences.LocalNavController
+import com.mylauncher.ui.preferences.components.controls.ClickablePreference
+import com.mylauncher.ui.preferences.components.layout.PreferenceLayoutLazyColumn
+import com.mylauncher.ui.preferences.components.layout.PreferenceTemplate
+import com.mylauncher.ui.preferences.navigation.CreateBackup
 import com.android.launcher3.Utilities
 import com.android.launcher3.util.OnboardingPrefs.ALL_APPS_VISITED_COUNT
 import com.android.launcher3.util.OnboardingPrefs.HOME_BOUNCE_COUNT

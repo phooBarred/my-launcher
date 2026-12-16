@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package app.lawnchair.ui.preferences.destinations
+package com.mylauncher.ui.preferences.destinations
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -37,22 +37,22 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import app.lawnchair.preferences.PreferenceAdapter
-import app.lawnchair.preferences.getAdapter
-import app.lawnchair.preferences.preferenceManager
-import app.lawnchair.preferences2.preferenceManager2
-import app.lawnchair.ui.preferences.LocalIsExpandedScreen
-import app.lawnchair.ui.preferences.components.NavigationActionPreference
-import app.lawnchair.ui.preferences.components.SuggestionsPreference
-import app.lawnchair.ui.preferences.components.colorpreference.ColorPreference
-import app.lawnchair.ui.preferences.components.controls.SliderPreference
-import app.lawnchair.ui.preferences.components.controls.SwitchPreference
-import app.lawnchair.ui.preferences.components.controls.SwitchPreferenceWithPreview
-import app.lawnchair.ui.preferences.components.layout.DividerColumn
-import app.lawnchair.ui.preferences.components.layout.ExpandAndShrink
-import app.lawnchair.ui.preferences.components.layout.PreferenceGroup
-import app.lawnchair.ui.preferences.components.layout.PreferenceLayout
-import app.lawnchair.ui.preferences.navigation.AppDrawerHiddenApps
+import com.mylauncher.preferences.PreferenceAdapter
+import com.mylauncher.preferences.getAdapter
+import com.mylauncher.preferences.preferenceManager
+import com.mylauncher.preferences2.preferenceManager2
+import com.mylauncher.ui.preferences.LocalIsExpandedScreen
+import com.mylauncher.ui.preferences.components.NavigationActionPreference
+import com.mylauncher.ui.preferences.components.SuggestionsPreference
+import com.mylauncher.ui.preferences.components.colorpreference.ColorPreference
+import com.mylauncher.ui.preferences.components.controls.SliderPreference
+import com.mylauncher.ui.preferences.components.controls.SwitchPreference
+import com.mylauncher.ui.preferences.components.controls.SwitchPreferenceWithPreview
+import com.mylauncher.ui.preferences.components.layout.DividerColumn
+import com.mylauncher.ui.preferences.components.layout.ExpandAndShrink
+import com.mylauncher.ui.preferences.components.layout.PreferenceGroup
+import com.mylauncher.ui.preferences.components.layout.PreferenceLayout
+import com.mylauncher.ui.preferences.navigation.AppDrawerHiddenApps
 import com.android.launcher3.R
 
 object AppDrawerRoutes {
@@ -103,6 +103,11 @@ fun AppDrawerPreferences(
             )
         }
         PreferenceGroup(heading = stringResource(id = R.string.grid)) {
+            SwitchPreference(
+                label = stringResource(R.string.drawer_pages),
+                description = stringResource(R.string.drawer_pages_hint),
+                adapter = prefs2.drawerPages.getAdapter(),
+            )
             SliderPreference(
                 label = stringResource(id = R.string.app_drawer_columns),
                 adapter = prefs2.drawerColumns.getAdapter(),

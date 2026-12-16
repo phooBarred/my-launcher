@@ -1,4 +1,4 @@
-package app.lawnchair.compatlib.twelve;
+package com.mylauncher.compatlib.twelve;
 
 import static android.app.ActivityManager.RECENT_IGNORE_UNAVAILABLE;
 
@@ -17,8 +17,8 @@ import android.window.TaskSnapshot;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
-import app.lawnchair.compatlib.RecentsAnimationRunnerCompat;
-import app.lawnchair.compatlib.eleven.ActivityManagerCompatVR;
+import com.mylauncher.compatlib.RecentsAnimationRunnerCompat;
+import com.mylauncher.compatlib.eleven.ActivityManagerCompatVR;
 import java.util.List;
 
 @RequiresApi(31)

@@ -1,4 +1,4 @@
-package app.lawnchair.search.algorithms.engine
+package com.mylauncher.search.algorithms.engine
 
 import android.content.Context
 import kotlinx.coroutines.flow.Flow

@@ -1,16 +1,16 @@
-package app.lawnchair.search.algorithms
+package com.mylauncher.search.algorithms
 
 import android.content.Context
-import app.lawnchair.LawnchairApp
-import app.lawnchair.allapps.views.SearchItemBackground
-import app.lawnchair.allapps.views.SearchResultView.Companion.EXTRA_QUICK_LAUNCH
-import app.lawnchair.preferences2.PreferenceManager2
-import app.lawnchair.search.LawnchairSearchAdapterProvider
-import app.lawnchair.search.adapter.START_PAGE
-import app.lawnchair.search.adapter.SearchAdapterItem
-import app.lawnchair.search.adapter.SearchTargetCompat
-import app.lawnchair.search.adapter.SearchTargetCompat.Companion.RESULT_TYPE_APPLICATION
-import app.lawnchair.search.adapter.SearchTargetCompat.Companion.RESULT_TYPE_SHORTCUT
+import com.mylauncher.LawnchairApp
+import com.mylauncher.allapps.views.SearchItemBackground
+import com.mylauncher.allapps.views.SearchResultView.Companion.EXTRA_QUICK_LAUNCH
+import com.mylauncher.preferences2.PreferenceManager2
+import com.mylauncher.search.LawnchairSearchAdapterProvider
+import com.mylauncher.search.adapter.START_PAGE
+import com.mylauncher.search.adapter.SearchAdapterItem
+import com.mylauncher.search.adapter.SearchTargetCompat
+import com.mylauncher.search.adapter.SearchTargetCompat.Companion.RESULT_TYPE_APPLICATION
+import com.mylauncher.search.adapter.SearchTargetCompat.Companion.RESULT_TYPE_SHORTCUT
 import com.android.app.search.LayoutType.CALCULATOR
 import com.android.app.search.LayoutType.EMPTY_DIVIDER
 import com.android.app.search.LayoutType.EMPTY_STATE

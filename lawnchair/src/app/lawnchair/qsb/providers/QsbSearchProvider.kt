@@ -1,4 +1,4 @@
-package app.lawnchair.qsb.providers
+package com.mylauncher.qsb.providers
 
 import android.content.ActivityNotFoundException
 import android.content.Context
@@ -7,11 +7,11 @@ import android.net.Uri
 import android.widget.Toast
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
-import app.lawnchair.preferences2.PreferenceManager2
-import app.lawnchair.qsb.LawnQsbLayout
-import app.lawnchair.qsb.ThemingMethod
-import app.lawnchair.resolveIntent
-import app.lawnchair.util.isPackageInstalled
+import com.mylauncher.preferences2.PreferenceManager2
+import com.mylauncher.qsb.LawnQsbLayout
+import com.mylauncher.qsb.ThemingMethod
+import com.mylauncher.resolveIntent
+import com.mylauncher.util.isPackageInstalled
 import com.android.launcher3.Launcher
 import com.android.launcher3.R
 import com.patrykmichalik.opto.core.first

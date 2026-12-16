@@ -1,7 +1,7 @@
-package app.lawnchair.compatlib.twelve;
+package com.mylauncher.compatlib.twelve;
 
 import androidx.annotation.RequiresApi;
-import app.lawnchair.compatlib.eleven.ActivityOptionsCompatVR;
+import com.mylauncher.compatlib.eleven.ActivityOptionsCompatVR;
 
 @RequiresApi(31)
 public class ActivityOptionsCompatVS extends ActivityOptionsCompatVR {}

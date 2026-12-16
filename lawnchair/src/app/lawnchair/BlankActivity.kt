@@ -1,4 +1,4 @@
-package app.lawnchair
+package com.mylauncher
 
 import android.app.Activity
 import android.content.Intent
@@ -22,9 +22,9 @@ import androidx.compose.material3.Text
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.core.os.bundleOf
-import app.lawnchair.ui.theme.EdgeToEdge
-import app.lawnchair.ui.theme.LawnchairTheme
-import app.lawnchair.util.unsafeLazy
+import com.mylauncher.ui.theme.EdgeToEdge
+import com.mylauncher.ui.theme.LawnchairTheme
+import com.mylauncher.util.unsafeLazy
 import kotlin.coroutines.resume
 import kotlinx.coroutines.suspendCancellableCoroutine
 

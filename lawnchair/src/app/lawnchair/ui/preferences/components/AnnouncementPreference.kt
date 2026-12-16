@@ -1,4 +1,4 @@
-package app.lawnchair.ui.preferences.components
+package com.mylauncher.ui.preferences.components
 
 import android.content.Intent
 import android.net.Uri
@@ -39,12 +39,12 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import app.lawnchair.preferences2.asState
-import app.lawnchair.ui.preferences.components.layout.ExpandAndShrink
-import app.lawnchair.ui.preferences.components.layout.PreferenceTemplate
-import app.lawnchair.ui.preferences.data.liveinfo.liveInformationManager
-import app.lawnchair.ui.preferences.data.liveinfo.model.Announcement
-import app.lawnchair.ui.util.addIf
+import com.mylauncher.preferences2.asState
+import com.mylauncher.ui.preferences.components.layout.ExpandAndShrink
+import com.mylauncher.ui.preferences.components.layout.PreferenceTemplate
+import com.mylauncher.ui.preferences.data.liveinfo.liveInformationManager
+import com.mylauncher.ui.preferences.data.liveinfo.model.Announcement
+import com.mylauncher.ui.util.addIf
 import com.android.launcher3.R
 import kotlinx.coroutines.launch
 

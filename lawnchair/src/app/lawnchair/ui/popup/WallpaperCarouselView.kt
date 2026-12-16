@@ -1,4 +1,4 @@
-package app.lawnchair.ui.popup
+package com.mylauncher.ui.popup
 
 import android.animation.ValueAnimator
 import android.annotation.SuppressLint
@@ -19,10 +19,10 @@ import androidx.activity.viewModels
 import androidx.cardview.widget.CardView
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.LifecycleOwner
-import app.lawnchair.LawnchairLauncher
-import app.lawnchair.data.wallpaper.Wallpaper
-import app.lawnchair.data.wallpaper.model.WallpaperViewModel
-import app.lawnchair.views.component.IconFrame
+import com.mylauncher.LawnchairLauncher
+import com.mylauncher.data.wallpaper.Wallpaper
+import com.mylauncher.data.wallpaper.model.WallpaperViewModel
+import com.mylauncher.views.component.IconFrame
 import com.android.launcher3.R
 import com.android.launcher3.util.Themes
 import com.android.launcher3.views.ActivityContext

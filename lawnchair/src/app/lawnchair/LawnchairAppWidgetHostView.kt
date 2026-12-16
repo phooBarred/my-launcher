@@ -1,4 +1,4 @@
-package app.lawnchair
+package com.mylauncher
 
 import android.appwidget.AppWidgetProviderInfo
 import android.content.Context
@@ -7,7 +7,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.widget.RemoteViews
-import app.lawnchair.smartspace.SmartspaceAppWidgetProvider
+import com.mylauncher.smartspace.SmartspaceAppWidgetProvider
 import com.android.launcher3.R
 import com.android.launcher3.util.Themes
 import com.android.launcher3.widget.LauncherAppWidgetHostView

@@ -1,11 +1,11 @@
-package app.lawnchair.search.algorithms.engine.provider.web
+package com.mylauncher.search.algorithms.engine.provider.web
 
 import android.content.Context
 import android.util.Log
-import app.lawnchair.preferences.PreferenceManager
-import app.lawnchair.preferences2.PreferenceManager2
-import app.lawnchair.search.algorithms.engine.SearchProvider
-import app.lawnchair.search.algorithms.engine.SearchResult
+import com.mylauncher.preferences.PreferenceManager
+import com.mylauncher.preferences2.PreferenceManager2
+import com.mylauncher.search.algorithms.engine.SearchProvider
+import com.mylauncher.search.algorithms.engine.SearchResult
 import com.patrykmichalik.opto.core.firstBlocking
 import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.TimeoutCancellationException

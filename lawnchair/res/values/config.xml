@@ -16,7 +16,7 @@
   -->
 
 <resources>
-    <string name="app_filter_class" translatable="false">app.lawnchair.DefaultAppFilter</string>
+    <string name="app_filter_class" translatable="false">com.mylauncher.DefaultAppFilter</string>
     <string name="calendar_component_name" translatable="false">com.google.android.calendar/com.android.calendar.AllInOneActivity</string>
     <dimen name="settingslib_preferred_minimum_touch_target">48dp</dimen>
     <string-array name="dynamic_calendar_components_name">
@@ -38,13 +38,13 @@
     <string name="market_search_intent" translatable="false">market://search?c=apps</string>
     <string name="icon_packs_intent_name" translatable="false">app.lawnchair.icons.THEMED_ICON</string>
     <string name="clock_component_name" translatable="false">com.google.android.deskclock/com.android.deskclock.DeskClock</string>
-    <string name="launcher_activity_logic_class" translatable="false">app.lawnchair.LauncherActivityCachingLogic</string>
-    <string name="main_process_initializer_class" translatable="false">app.lawnchair.LawnchairProcessInitializer</string>
-    <string name="task_overlay_factory_class" translatable="false">app.lawnchair.overview.TaskOverlayFactoryImpl</string>
+    <string name="launcher_activity_logic_class" translatable="false">com.mylauncher.LauncherActivityCachingLogic</string>
+    <string name="main_process_initializer_class" translatable="false">com.mylauncher.LawnchairProcessInitializer</string>
+    <string name="task_overlay_factory_class" translatable="false">com.mylauncher.overview.TaskOverlayFactoryImpl</string>
     <string name="wallpaper_picker_package" translatable="false">com.android.wallpaper</string>
     <string name="wallpaper_picker_package_alt" translatable="false">com.google.android.apps.wallpaper</string>
-    <string name="widget_holder_factory_class" translatable="false">app.lawnchair.factory.LawnchairWidgetHolder$LawnchairHolderFactory</string>
-    <string name="window_manager_proxy_class" translatable="false">app.lawnchair.util.LawnchairWindowManagerProxy</string>
+    <string name="widget_holder_factory_class" translatable="false">com.mylauncher.factory.LawnchairWidgetHolder$LawnchairHolderFactory</string>
+    <string name="window_manager_proxy_class" translatable="false">com.mylauncher.util.LawnchairWindowManagerProxy</string>
 
     <bool name="config_header_protection_supported">true</bool>
 
@@ -129,7 +129,7 @@
     <bool name="config_default_hide_app_drawer_search_bar">false</bool>
     <bool name="config_default_show_hidden_apps_in_search">false</bool>
     <bool name="config_default_enable_smart_hide">false</bool>
-    <bool name="config_default_show_suggested_apps_at_drawer_top">true</bool>
+    <bool name="config_default_show_suggested_apps_at_drawer_top">false</bool>
     <bool name="config_default_enable_font_selection">true</bool>
     <bool name="config_default_enable_smartspace_calendar_selection">true</bool>
     <bool name="config_default_dts2">true</bool>

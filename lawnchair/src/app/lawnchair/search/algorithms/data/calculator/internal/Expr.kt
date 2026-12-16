@@ -1,4 +1,4 @@
-package app.lawnchair.search.algorithms.data.calculator.internal
+package com.mylauncher.search.algorithms.data.calculator.internal
 
 import java.math.BigDecimal
 

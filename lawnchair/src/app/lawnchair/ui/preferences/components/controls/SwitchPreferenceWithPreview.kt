@@ -1,4 +1,4 @@
-package app.lawnchair.ui.preferences.components.controls
+package com.mylauncher.ui.preferences.components.controls
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
@@ -26,10 +26,10 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import app.lawnchair.preferences.PreferenceAdapter
-import app.lawnchair.ui.preferences.components.layout.PreferenceGroupHeading
-import app.lawnchair.ui.theme.preferenceGroupColor
-import app.lawnchair.ui.util.addIf
+import com.mylauncher.preferences.PreferenceAdapter
+import com.mylauncher.ui.preferences.components.layout.PreferenceGroupHeading
+import com.mylauncher.ui.theme.preferenceGroupColor
+import com.mylauncher.ui.util.addIf
 
 @Composable
 fun SwitchPreferenceWithPreview(

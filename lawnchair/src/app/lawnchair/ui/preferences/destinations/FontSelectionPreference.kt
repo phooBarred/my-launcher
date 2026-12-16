@@ -1,4 +1,4 @@
-package app.lawnchair.ui.preferences.destinations
+package com.mylauncher.ui.preferences.destinations
 
 import android.app.Activity
 import android.content.Intent
@@ -42,19 +42,19 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import app.lawnchair.font.FontCache
-import app.lawnchair.font.googlefonts.GoogleFontsListing
-import app.lawnchair.preferences.BasePreferenceManager
-import app.lawnchair.preferences.PreferenceAdapter
-import app.lawnchair.preferences.getAdapter
-import app.lawnchair.ui.AndroidText
-import app.lawnchair.ui.OverflowMenu
-import app.lawnchair.ui.preferences.components.layout.PreferenceDivider
-import app.lawnchair.ui.preferences.components.layout.PreferenceGroupItem
-import app.lawnchair.ui.preferences.components.layout.PreferenceLazyColumn
-import app.lawnchair.ui.preferences.components.layout.PreferenceSearchScaffold
-import app.lawnchair.ui.preferences.components.layout.PreferenceTemplate
-import app.lawnchair.ui.preferences.components.layout.preferenceGroupItems
+import com.mylauncher.font.FontCache
+import com.mylauncher.font.googlefonts.GoogleFontsListing
+import com.mylauncher.preferences.BasePreferenceManager
+import com.mylauncher.preferences.PreferenceAdapter
+import com.mylauncher.preferences.getAdapter
+import com.mylauncher.ui.AndroidText
+import com.mylauncher.ui.OverflowMenu
+import com.mylauncher.ui.preferences.components.layout.PreferenceDivider
+import com.mylauncher.ui.preferences.components.layout.PreferenceGroupItem
+import com.mylauncher.ui.preferences.components.layout.PreferenceLazyColumn
+import com.mylauncher.ui.preferences.components.layout.PreferenceSearchScaffold
+import com.mylauncher.ui.preferences.components.layout.PreferenceTemplate
+import com.mylauncher.ui.preferences.components.layout.preferenceGroupItems
 import com.android.launcher3.R
 
 private enum class ContentType {

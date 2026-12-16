@@ -1,4 +1,4 @@
-package app.lawnchair.ui.preferences.destinations
+package com.mylauncher.ui.preferences.destinations
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -10,19 +10,19 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import app.lawnchair.preferences.getAdapter
-import app.lawnchair.preferences.preferenceManager
-import app.lawnchair.preferences2.preferenceManager2
-import app.lawnchair.ui.preferences.LocalIsExpandedScreen
-import app.lawnchair.ui.preferences.components.WallpaperAccessPermissionDialog
-import app.lawnchair.ui.preferences.components.controls.SliderPreference
-import app.lawnchair.ui.preferences.components.controls.SwitchPreference
-import app.lawnchair.ui.preferences.components.layout.DividerColumn
-import app.lawnchair.ui.preferences.components.layout.ExpandAndShrink
-import app.lawnchair.ui.preferences.components.layout.PreferenceGroup
-import app.lawnchair.ui.preferences.components.layout.PreferenceLayout
-import app.lawnchair.util.FileAccessManager
-import app.lawnchair.util.FileAccessState
+import com.mylauncher.preferences.getAdapter
+import com.mylauncher.preferences.preferenceManager
+import com.mylauncher.preferences2.preferenceManager2
+import com.mylauncher.ui.preferences.LocalIsExpandedScreen
+import com.mylauncher.ui.preferences.components.WallpaperAccessPermissionDialog
+import com.mylauncher.ui.preferences.components.controls.SliderPreference
+import com.mylauncher.ui.preferences.components.controls.SwitchPreference
+import com.mylauncher.ui.preferences.components.layout.DividerColumn
+import com.mylauncher.ui.preferences.components.layout.ExpandAndShrink
+import com.mylauncher.ui.preferences.components.layout.PreferenceGroup
+import com.mylauncher.ui.preferences.components.layout.PreferenceLayout
+import com.mylauncher.util.FileAccessManager
+import com.mylauncher.util.FileAccessState
 import com.android.launcher3.R
 import com.android.launcher3.Utilities
 

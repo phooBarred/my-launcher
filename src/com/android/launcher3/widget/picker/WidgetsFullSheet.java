@@ -84,9 +84,9 @@ import java.util.Map;
 import java.util.function.Predicate;
 import java.util.stream.IntStream;
 
-import app.lawnchair.font.FontManager;
-import app.lawnchair.theme.color.tokens.ColorTokens;
-import app.lawnchair.theme.drawable.DrawableTokens;
+import com.mylauncher.font.FontManager;
+import com.mylauncher.theme.color.tokens.ColorTokens;
+import com.mylauncher.theme.drawable.DrawableTokens;
 
 /**
  * Popup for showing the full list of available widgets

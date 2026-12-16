@@ -1,4 +1,4 @@
-package app.lawnchair.search.adapter
+package com.mylauncher.search.adapter
 
 import android.content.res.ColorStateList
 import android.graphics.drawable.InsetDrawable
@@ -6,8 +6,8 @@ import android.graphics.drawable.RippleDrawable
 import android.graphics.drawable.ShapeDrawable
 import android.graphics.drawable.shapes.RoundRectShape
 import android.view.View
-import app.lawnchair.allapps.views.SearchItemBackground
-import app.lawnchair.search.LawnchairSearchAdapterProvider
+import com.mylauncher.allapps.views.SearchItemBackground
+import com.mylauncher.search.LawnchairSearchAdapterProvider
 import com.android.launcher3.allapps.BaseAllAppsAdapter
 
 data class SearchAdapterItem(

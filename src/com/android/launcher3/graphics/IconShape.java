@@ -57,7 +57,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import app.lawnchair.icons.CustomAdaptiveIconDrawable;
-import app.lawnchair.preferences2.PreferenceManager2;
+import com.mylauncher.preferences2.PreferenceManager2;
 
 /**
  * Abstract representation of the shape of an icon shape
@@ -216,7 +216,7 @@ public final class IconShape implements SafeCloseable {
 
     public static final class AdaptiveIconShape extends PathShape {
 
-        private final app.lawnchair.icons.shape.IconShape mIconShape;
+        private final com.mylauncher.icons.shape.IconShape mIconShape;
 
         public AdaptiveIconShape(Context context) {
             PreferenceManager2 preferenceManager2 = PreferenceManager2.getInstance(context);

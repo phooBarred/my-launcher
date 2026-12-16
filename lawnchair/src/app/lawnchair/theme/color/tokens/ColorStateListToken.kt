@@ -1,9 +1,9 @@
-package app.lawnchair.theme.color.tokens
+package com.mylauncher.theme.color.tokens
 
 import android.content.Context
 import android.content.res.ColorStateList
-import app.lawnchair.theme.ResourceToken
-import app.lawnchair.theme.UiColorMode
+import com.mylauncher.theme.ResourceToken
+import com.mylauncher.theme.UiColorMode
 import dev.kdrag0n.monet.theme.ColorScheme
 
 sealed interface ColorStateListToken : ResourceToken<ColorStateList>

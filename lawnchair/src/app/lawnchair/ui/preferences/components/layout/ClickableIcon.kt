@@ -1,4 +1,4 @@
-package app.lawnchair.ui.preferences.components.layout
+package com.mylauncher.ui.preferences.components.layout
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.material3.Icon

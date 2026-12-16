@@ -1,4 +1,4 @@
-package app.lawnchair.search.algorithms.data
+package com.mylauncher.search.algorithms.data
 
 data class ContactInfo(
     val contactId: String,

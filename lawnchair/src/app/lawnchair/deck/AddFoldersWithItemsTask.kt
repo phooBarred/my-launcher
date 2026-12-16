@@ -1,4 +1,4 @@
-package app.lawnchair.deck
+package com.mylauncher.deck
 
 import android.content.Context
 import android.content.Intent

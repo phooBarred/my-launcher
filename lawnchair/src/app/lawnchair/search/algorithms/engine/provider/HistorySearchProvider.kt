@@ -1,4 +1,4 @@
-package app.lawnchair.search.algorithms.engine.provider
+package com.mylauncher.search.algorithms.engine.provider
 
 import android.content.ContentResolver
 import android.content.Context
@@ -6,9 +6,9 @@ import android.database.Cursor
 import android.net.Uri
 import android.util.Log
 import androidx.core.net.toUri
-import app.lawnchair.search.LawnchairRecentSuggestionProvider
-import app.lawnchair.search.algorithms.data.RecentKeyword
-import app.lawnchair.search.algorithms.engine.SearchResult
+import com.mylauncher.search.LawnchairRecentSuggestionProvider
+import com.mylauncher.search.algorithms.data.RecentKeyword
+import com.mylauncher.search.algorithms.engine.SearchResult
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 

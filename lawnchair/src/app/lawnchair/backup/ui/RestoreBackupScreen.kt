@@ -1,4 +1,4 @@
-package app.lawnchair.backup.ui
+package com.mylauncher.backup.ui
 
 import android.app.Activity
 import android.content.Intent
@@ -41,17 +41,17 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import androidx.navigation.toRoute
-import app.lawnchair.backup.LawnchairBackup
-import app.lawnchair.ui.preferences.LocalIsExpandedScreen
-import app.lawnchair.ui.preferences.LocalNavController
-import app.lawnchair.ui.preferences.components.DummyLauncherBox
-import app.lawnchair.ui.preferences.components.controls.FlagSwitchPreference
-import app.lawnchair.ui.preferences.components.layout.PreferenceGroup
-import app.lawnchair.ui.preferences.components.layout.PreferenceLayout
-import app.lawnchair.ui.preferences.navigation.RestoreBackup
-import app.lawnchair.util.BackHandler
-import app.lawnchair.util.hasFlag
-import app.lawnchair.util.restartLauncher
+import com.mylauncher.backup.LawnchairBackup
+import com.mylauncher.ui.preferences.LocalIsExpandedScreen
+import com.mylauncher.ui.preferences.LocalNavController
+import com.mylauncher.ui.preferences.components.DummyLauncherBox
+import com.mylauncher.ui.preferences.components.controls.FlagSwitchPreference
+import com.mylauncher.ui.preferences.components.layout.PreferenceGroup
+import com.mylauncher.ui.preferences.components.layout.PreferenceLayout
+import com.mylauncher.ui.preferences.navigation.RestoreBackup
+import com.mylauncher.util.BackHandler
+import com.mylauncher.util.hasFlag
+import com.mylauncher.util.restartLauncher
 import com.android.launcher3.R
 import java.util.Base64
 import kotlinx.coroutines.launch
@@ -133,7 +133,9 @@ fun ColumnScope.RestoreBackupOptions(
             restoringBackup = true
             try {
                 backup.restore(contents)
-                Toast.makeText(context, R.string.backup_restore_success, Toast.LENGTH_SHORT).show()
+                if (!contents.hasFlag(LawnchairBackup.INCLUDE_LAYOUT_AND_SETTINGS)) {
+                    Toast.makeText(context, R.string.backup_restore_success, Toast.LENGTH_SHORT).show()
+                }
                 restartLauncher(context)
             } catch (t: Throwable) {
                 Log.e("RestoreBackupScreen", "failed to restore backup", t)
@@ -177,6 +179,7 @@ fun ColumnScope.RestoreBackupOptions(
         modifier = modifier,
         heading = stringResource(id = R.string.what_to_restore),
     ) {
+        Text("Restore replaces the selected My Launcher data. Your original launcher stays unchanged.", modifier = Modifier.padding(16.dp))
         FlagSwitchPreference(
             flags = contents,
             setFlags = viewModel::setBackupContents,

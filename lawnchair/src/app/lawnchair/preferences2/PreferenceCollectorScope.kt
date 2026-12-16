@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package app.lawnchair.preferences2
+package com.mylauncher.preferences2
 
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch

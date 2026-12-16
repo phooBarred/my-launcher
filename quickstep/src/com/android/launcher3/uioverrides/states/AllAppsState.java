@@ -34,8 +34,8 @@ import com.android.systemui.shared.system.InteractionJankMonitorWrapper;
 
 import java.util.concurrent.TimeUnit;
 
-import app.lawnchair.LawnchairLauncher;
-import app.lawnchair.util.LawnchairUtilsKt;
+import com.mylauncher.LawnchairLauncher;
+import com.mylauncher.util.LawnchairUtilsKt;
 
 /**
  * Definition for AllApps state

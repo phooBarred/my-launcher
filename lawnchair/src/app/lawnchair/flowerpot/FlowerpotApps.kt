@@ -15,13 +15,13 @@
  *     along with Lawnchair Launcher.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-package app.lawnchair.flowerpot
+package com.mylauncher.flowerpot
 
 import android.content.Context
 import android.content.Intent
 import android.content.pm.ApplicationInfo
-import app.lawnchair.flowerpot.rules.CodeRules
-import app.lawnchair.flowerpot.rules.Rules
+import com.mylauncher.flowerpot.rules.CodeRules
+import com.mylauncher.flowerpot.rules.Rules
 import com.android.launcher3.model.data.AppInfo
 
 class FlowerpotApps(private val context: Context, private val pot: Flowerpot) {

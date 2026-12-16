@@ -1,4 +1,4 @@
-package app.lawnchair.ui.popup
+package com.mylauncher.ui.popup
 
 import android.annotation.SuppressLint
 import android.app.AlertDialog
@@ -17,10 +17,10 @@ import android.view.View
 import android.widget.Toast
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.ui.unit.dp
-import app.lawnchair.LawnchairLauncher
-import app.lawnchair.override.CustomizeAppDialog
-import app.lawnchair.preferences2.PreferenceManager2
-import app.lawnchair.views.ComposeBottomSheet
+import com.mylauncher.LawnchairLauncher
+import com.mylauncher.override.CustomizeAppDialog
+import com.mylauncher.preferences2.PreferenceManager2
+import com.mylauncher.views.ComposeBottomSheet
 import com.android.launcher3.AbstractFloatingView
 import com.android.launcher3.BaseDraggingActivity
 import com.android.launcher3.LauncherSettings.Favorites.ITEM_TYPE_APPLICATION

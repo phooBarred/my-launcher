@@ -1,4 +1,4 @@
-package app.lawnchair.theme
+package com.mylauncher.theme
 
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -8,14 +8,14 @@ import android.os.Handler
 import android.os.Looper
 import android.os.PatternMatcher
 import androidx.core.graphics.ColorUtils
-import app.lawnchair.preferences2.PreferenceManager2
-import app.lawnchair.theme.color.AndroidColor
-import app.lawnchair.theme.color.ColorOption
-import app.lawnchair.theme.color.ColorStyle
-import app.lawnchair.theme.color.MonetColorSchemeCompat
-import app.lawnchair.theme.color.SystemColorScheme
-import app.lawnchair.ui.theme.getSystemAccent
-import app.lawnchair.wallpaper.WallpaperManagerCompat
+import com.mylauncher.preferences2.PreferenceManager2
+import com.mylauncher.theme.color.AndroidColor
+import com.mylauncher.theme.color.ColorOption
+import com.mylauncher.theme.color.ColorStyle
+import com.mylauncher.theme.color.MonetColorSchemeCompat
+import com.mylauncher.theme.color.SystemColorScheme
+import com.mylauncher.ui.theme.getSystemAccent
+import com.mylauncher.wallpaper.WallpaperManagerCompat
 import com.android.launcher3.Utilities
 import com.android.launcher3.util.MainThreadInitializedObject
 import com.android.launcher3.util.SafeCloseable

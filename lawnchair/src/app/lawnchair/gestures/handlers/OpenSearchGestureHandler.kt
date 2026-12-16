@@ -1,9 +1,9 @@
-package app.lawnchair.gestures.handlers
+package com.mylauncher.gestures.handlers
 
 import android.content.Context
-import app.lawnchair.LawnchairLauncher
-import app.lawnchair.preferences2.PreferenceManager2
-import app.lawnchair.qsb.LawnQsbLayout
+import com.mylauncher.LawnchairLauncher
+import com.mylauncher.preferences2.PreferenceManager2
+import com.mylauncher.qsb.LawnQsbLayout
 
 class OpenSearchGestureHandler(context: Context) : GestureHandler(context) {
 

@@ -1,4 +1,4 @@
-package app.lawnchair.allapps
+package com.mylauncher.allapps
 
 import android.content.Context
 import android.util.Log
@@ -6,12 +6,12 @@ import androidx.activity.ComponentActivity
 import androidx.activity.viewModels
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.lifecycleScope
-import app.lawnchair.data.folder.model.FolderOrderUtils
-import app.lawnchair.data.folder.model.FolderViewModel
-import app.lawnchair.launcher
-import app.lawnchair.preferences.PreferenceManager
-import app.lawnchair.preferences2.PreferenceManager2
-import app.lawnchair.util.categorizeAppsWithSystemAndGoogle
+import com.mylauncher.data.folder.model.FolderOrderUtils
+import com.mylauncher.data.folder.model.FolderViewModel
+import com.mylauncher.launcher
+import com.mylauncher.preferences.PreferenceManager
+import com.mylauncher.preferences2.PreferenceManager2
+import com.mylauncher.util.categorizeAppsWithSystemAndGoogle
 import com.android.launcher3.InvariantDeviceProfile.OnIDPChangeListener
 import com.android.launcher3.allapps.AllAppsStore
 import com.android.launcher3.allapps.AlphabeticalAppsList
@@ -102,19 +102,21 @@ class LawnchairAlphabeticalAppsList<T>(
                 position++
             }
         } else {
+            val visible = appList.filterNotNull().associateBy { it.componentKey }
             folderList.forEach { folder ->
-                if (folder.getContents().size > 1) {
-                    val folderInfo = FolderInfo()
-                    folderInfo.title = folder.title
-                    mAdapterItems.add(AdapterItem.asFolder(folderInfo))
-                    folder.getContents().forEach { app ->
-                        (appsStore.getApp(app.componentKey) as? AppInfo)?.let {
-                            folderInfo.add(it)
-                            if (prefs.folderApps.get()) filteredList.add(it)
+                val members = folder.getContents().mapNotNull { visible[it.componentKey] }.distinctBy { it.componentKey }
+                if (members.isNotEmpty()) {
+                    val folderInfo = FolderInfo().apply {
+                        drawerId = folder.id
+                        title = folder.title
+                        members.forEachIndexed { index, app ->
+                            add(AppInfo(app).apply { rank = index })
                         }
                     }
+                    if (prefs.folderApps.get()) filteredList.addAll(members)
+                    mAdapterItems.add(AdapterItem.asFolder(folderInfo))
+                    position++
                 }
-                position++
             }
             val remainingApps = appList.filterNot { app -> filteredList.contains(app) && prefs.folderApps.get() }
             position = super.addAppsWithSections(remainingApps, position)

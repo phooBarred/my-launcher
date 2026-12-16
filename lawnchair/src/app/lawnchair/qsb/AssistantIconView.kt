@@ -1,4 +1,4 @@
-package app.lawnchair.qsb
+package com.mylauncher.qsb
 
 import android.annotation.SuppressLint
 import android.content.Context
@@ -6,8 +6,8 @@ import android.content.Intent
 import android.util.AttributeSet
 import android.widget.ImageButton
 import androidx.core.view.isVisible
-import app.lawnchair.preferences2.PreferenceManager2
-import app.lawnchair.qsb.providers.QsbSearchProvider
+import com.mylauncher.preferences2.PreferenceManager2
+import com.mylauncher.qsb.providers.QsbSearchProvider
 import com.android.launcher3.R
 
 @SuppressLint("AppCompatCustomView")

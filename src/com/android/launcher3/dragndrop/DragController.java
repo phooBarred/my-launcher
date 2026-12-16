@@ -48,9 +48,9 @@ import java.util.ArrayList;
 import java.util.Optional;
 import java.util.function.Predicate;
 
-import app.lawnchair.LawnchairApp;
-import app.lawnchair.preferences.PreferenceManager;
-import app.lawnchair.preferences2.PreferenceManager2;
+import com.mylauncher.LawnchairApp;
+import com.mylauncher.preferences.PreferenceManager;
+import com.mylauncher.preferences2.PreferenceManager2;
 
 /**
  * Class for initiating a drag within a view or across multiple views.
@@ -394,6 +394,11 @@ public abstract class DragController<T extends ActivityContext>
 
     @Override
     public void onDriverDragEnd(float x, float y) {
+        if (mIsInPreDrag && mOptions.preDragCondition instanceof com.mylauncher.DrawerDrag drag) {
+            drag.release((int) x, (int) y);
+            endDrag();
+            return;
+        }
         if (!endWithFlingAnimation()) {
             drop(findDropTarget((int) x, (int) y), null);
         }
@@ -463,6 +468,9 @@ public abstract class DragController<T extends ActivityContext>
         mDistanceSinceScroll += Math.hypot(mLastTouch.x - x, mLastTouch.y - y);
         mLastTouch.set(x, y);
 
+        if (mIsInPreDrag && mOptions.preDragCondition instanceof com.mylauncher.DrawerDrag drag) {
+            drag.move(x, y, mDistanceSinceScroll);
+        }
         int distanceDragged = mDistanceSinceScroll;
         if (mLastTouchClassification == MotionEvent.CLASSIFICATION_DEEP_PRESS) {
             distanceDragged /= DEEP_PRESS_DISTANCE_FACTOR;

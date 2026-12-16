@@ -1,4 +1,4 @@
-package app.lawnchair.wallpaper
+package com.mylauncher.wallpaper
 
 import androidx.annotation.IntDef
 

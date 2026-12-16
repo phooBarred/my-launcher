@@ -1,4 +1,4 @@
-package app.lawnchair.ui
+package com.mylauncher.ui
 
 import android.content.Context
 import android.graphics.Canvas

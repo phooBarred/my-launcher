@@ -1,11 +1,11 @@
-package app.lawnchair.bugreport
+package com.mylauncher.bugreport
 
 import android.content.ClipData
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Parcelable
-import app.lawnchair.LawnchairApp
+import com.mylauncher.LawnchairApp
 import com.android.launcher3.R
 import java.io.File
 import kotlinx.parcelize.Parcelize

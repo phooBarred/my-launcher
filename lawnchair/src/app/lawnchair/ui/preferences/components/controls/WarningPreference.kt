@@ -1,4 +1,4 @@
-package app.lawnchair.ui.preferences.components.controls
+package com.mylauncher.ui.preferences.components.controls
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Warning
@@ -7,10 +7,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import app.lawnchair.ui.preferences.components.layout.PreferenceTemplate
-import app.lawnchair.ui.theme.LawnchairTheme
-import app.lawnchair.ui.util.preview.PreferenceGroupPreviewContainer
-import app.lawnchair.ui.util.preview.PreviewLawnchair
+import com.mylauncher.ui.preferences.components.layout.PreferenceTemplate
+import com.mylauncher.ui.theme.LawnchairTheme
+import com.mylauncher.ui.util.preview.PreferenceGroupPreviewContainer
+import com.mylauncher.ui.util.preview.PreviewLawnchair
 
 @Composable
 fun WarningPreference(

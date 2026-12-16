@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package app.lawnchair.ui.preferences
+package com.mylauncher.ui.preferences
 
 import android.app.Application
 import android.content.Intent
@@ -22,9 +22,9 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import app.lawnchair.icons.CustomAdaptiveIconDrawable
-import app.lawnchair.ui.preferences.destinations.IconPackInfo
-import app.lawnchair.util.Constants.LAWNICONS_PACKAGE_NAME
-import app.lawnchair.util.getPackageVersionCode
+import com.mylauncher.ui.preferences.destinations.IconPackInfo
+import com.mylauncher.util.Constants.LAWNICONS_PACKAGE_NAME
+import com.mylauncher.util.getPackageVersionCode
 import com.android.launcher3.R
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.SharingStarted

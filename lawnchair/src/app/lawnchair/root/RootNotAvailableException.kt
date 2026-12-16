@@ -1,3 +1,3 @@
-package app.lawnchair.root
+package com.mylauncher.root
 
 class RootNotAvailableException : Exception()

@@ -1,14 +1,14 @@
-package app.lawnchair.gestures.handlers
+package com.mylauncher.gestures.handlers
 
 import android.content.Context
 import android.content.Intent
 import android.content.pm.LauncherApps
 import android.os.UserHandle
 import androidx.core.content.getSystemService
-import app.lawnchair.LawnchairLauncher
-import app.lawnchair.util.ComponentKeySerializer
-import app.lawnchair.util.IntentSerializer
-import app.lawnchair.util.UserHandlerSerializer
+import com.mylauncher.LawnchairLauncher
+import com.mylauncher.util.ComponentKeySerializer
+import com.mylauncher.util.IntentSerializer
+import com.mylauncher.util.UserHandlerSerializer
 import com.android.launcher3.util.ComponentKey
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable

@@ -1,9 +1,9 @@
-package app.lawnchair.search.algorithms.engine.provider.web
+package com.mylauncher.search.algorithms.engine.provider.web
 
 import android.content.Context
 import android.net.Uri
 import android.util.Log
-import app.lawnchair.preferences2.PreferenceManager2
+import com.mylauncher.preferences2.PreferenceManager2
 import com.android.launcher3.R
 import com.patrykmichalik.opto.core.firstBlocking
 import kotlinx.coroutines.Dispatchers

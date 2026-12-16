@@ -1,4 +1,6 @@
-package app.lawnchair.icons
+package com.mylauncher.icons
+
+import app.lawnchair.icons.ClockMetadata
 
 import android.content.ComponentName
 import android.content.Context

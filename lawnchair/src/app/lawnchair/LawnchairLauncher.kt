@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package app.lawnchair
+package com.mylauncher
 
 import android.animation.AnimatorSet
 import android.app.ActivityOptions
@@ -34,25 +34,25 @@ import androidx.activity.enableEdgeToEdge
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.lifecycle.lifecycleScope
-import app.lawnchair.LawnchairApp.Companion.showQuickstepWarningIfNecessary
-import app.lawnchair.compat.LawnchairQuickstepCompat
-import app.lawnchair.data.AppDatabase
-import app.lawnchair.data.wallpaper.service.WallpaperService
-import app.lawnchair.factory.LawnchairWidgetHolder
-import app.lawnchair.gestures.GestureController
-import app.lawnchair.gestures.VerticalSwipeTouchController
-import app.lawnchair.gestures.config.GestureHandlerConfig
-import app.lawnchair.nexuslauncher.OverlayCallbackImpl
-import app.lawnchair.preferences.PreferenceManager
-import app.lawnchair.preferences2.PreferenceManager2
-import app.lawnchair.root.RootHelperManager
-import app.lawnchair.root.RootNotAvailableException
-import app.lawnchair.theme.ThemeProvider
-import app.lawnchair.ui.popup.LauncherOptionsPopup
-import app.lawnchair.ui.popup.LawnchairShortcut
-import app.lawnchair.util.getThemedIconPacksInstalled
-import app.lawnchair.util.unsafeLazy
-import app.lawnchair.views.LawnchairFloatingSurfaceView
+import com.mylauncher.LawnchairApp.Companion.showQuickstepWarningIfNecessary
+import com.mylauncher.compat.LawnchairQuickstepCompat
+import com.mylauncher.data.AppDatabase
+import com.mylauncher.data.wallpaper.service.WallpaperService
+import com.mylauncher.factory.LawnchairWidgetHolder
+import com.mylauncher.gestures.GestureController
+import com.mylauncher.gestures.VerticalSwipeTouchController
+import com.mylauncher.gestures.config.GestureHandlerConfig
+import com.mylauncher.nexuslauncher.OverlayCallbackImpl
+import com.mylauncher.preferences.PreferenceManager
+import com.mylauncher.preferences2.PreferenceManager2
+import com.mylauncher.root.RootHelperManager
+import com.mylauncher.root.RootNotAvailableException
+import com.mylauncher.theme.ThemeProvider
+import com.mylauncher.ui.popup.LauncherOptionsPopup
+import com.mylauncher.ui.popup.LawnchairShortcut
+import com.mylauncher.util.getThemedIconPacksInstalled
+import com.mylauncher.util.unsafeLazy
+import com.mylauncher.views.LawnchairFloatingSurfaceView
 import com.android.launcher3.AbstractFloatingView
 import com.android.launcher3.BaseActivity
 import com.android.launcher3.BubbleTextView
@@ -162,6 +162,7 @@ class LawnchairLauncher : QuickstepLauncher() {
         }
         layoutInflater.factory2 = LawnchairLayoutFactory(this)
         super.onCreate(savedInstanceState)
+        com.mylauncher.ImportLayout.report(this)
 
         prefs.launcherTheme.subscribeChanges(this, ::updateTheme)
         prefs.feedProvider.subscribeChanges(this, defaultOverlay::reconnect)

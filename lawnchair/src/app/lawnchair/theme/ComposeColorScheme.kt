@@ -1,4 +1,4 @@
-package app.lawnchair.theme
+package com.mylauncher.theme
 
 import androidx.annotation.FloatRange
 import androidx.compose.material3.ColorScheme

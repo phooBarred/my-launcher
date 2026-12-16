@@ -15,10 +15,10 @@
  *     along with Lawnchair Launcher.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-package app.lawnchair.flowerpot.parser
+package com.mylauncher.flowerpot.parser
 
-import app.lawnchair.flowerpot.FlowerpotFormatException
-import app.lawnchair.flowerpot.rules.Rules
+import com.mylauncher.flowerpot.FlowerpotFormatException
+import com.mylauncher.flowerpot.rules.Rules
 
 object LineParser {
     fun parse(line: String, version: Int?): Rules? {

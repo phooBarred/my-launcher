@@ -1,4 +1,4 @@
-package app.lawnchair.ui.util
+package com.mylauncher.ui.util
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
@@ -8,7 +8,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
-import app.lawnchair.ui.preferences.LocalNavController
+import com.mylauncher.ui.preferences.LocalNavController
 
 @Composable
 fun <T> resultSender(): (T) -> Unit {

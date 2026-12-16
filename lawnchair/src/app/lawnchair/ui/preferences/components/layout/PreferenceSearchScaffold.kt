@@ -1,4 +1,4 @@
-package app.lawnchair.ui.preferences.components.layout
+package com.mylauncher.ui.preferences.components.layout
 
 import androidx.activity.OnBackPressedDispatcher
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
@@ -38,8 +38,8 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
-import app.lawnchair.ui.theme.LawnchairTheme
-import app.lawnchair.ui.util.preview.PreviewLawnchair
+import com.mylauncher.ui.theme.LawnchairTheme
+import com.mylauncher.ui.util.preview.PreviewLawnchair
 
 @Composable
 fun PreferenceSearchScaffold(

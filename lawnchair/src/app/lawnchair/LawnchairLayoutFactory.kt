@@ -1,4 +1,4 @@
-package app.lawnchair
+package com.mylauncher
 
 import android.content.Context
 import android.util.AttributeSet
@@ -6,7 +6,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.widget.Button
 import android.widget.TextView
-import app.lawnchair.font.FontManager
+import com.mylauncher.font.FontManager
 import com.android.launcher3.BubbleTextView
 import com.android.launcher3.util.SafeCloseable
 import com.android.launcher3.views.DoubleShadowBubbleTextView

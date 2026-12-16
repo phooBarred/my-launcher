@@ -1,4 +1,4 @@
-package app.lawnchair.smartspace
+package com.mylauncher.smartspace
 
 import android.content.Context
 import android.graphics.Bitmap

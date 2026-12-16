@@ -14,15 +14,15 @@
  * limitations under the License.
  */
 
-package app.lawnchair.gestures.handlers
+package com.mylauncher.gestures.handlers
 
 import android.accessibilityservice.AccessibilityService
 import android.content.Context
 import android.content.Intent
 import android.provider.Settings
-import app.lawnchair.LawnchairLauncher
-import app.lawnchair.lawnchairApp
-import app.lawnchair.views.ComposeBottomSheet
+import com.mylauncher.LawnchairLauncher
+import com.mylauncher.lawnchairApp
+import com.mylauncher.views.ComposeBottomSheet
 import com.android.launcher3.R
 
 class RecentsGestureHandler(context: Context) : GestureHandler(context) {

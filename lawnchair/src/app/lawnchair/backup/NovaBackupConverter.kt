@@ -1,4 +1,4 @@
-package app.lawnchair.backup
+package com.mylauncher.backup
 
 import android.content.Context
 import android.content.Intent
@@ -8,9 +8,9 @@ import android.database.sqlite.SQLiteDatabase
 import android.net.Uri
 import android.os.Process
 import android.util.Log
-import app.lawnchair.DeviceProfileOverrides
-import app.lawnchair.preferences.PreferenceManager
-import app.lawnchair.preferences2.PreferenceManager2
+import com.mylauncher.DeviceProfileOverrides
+import com.mylauncher.preferences.PreferenceManager
+import com.mylauncher.preferences2.PreferenceManager2
 import com.android.launcher3.InvariantDeviceProfile
 import com.android.launcher3.LauncherSettings.Favorites
 import com.android.launcher3.model.DatabaseHelper

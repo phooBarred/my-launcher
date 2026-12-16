@@ -1,4 +1,4 @@
-package app.lawnchair.overview
+package com.mylauncher.overview
 
 import android.content.Context
 import android.util.AttributeSet
@@ -8,8 +8,8 @@ import android.widget.LinearLayout
 import android.widget.Space
 import androidx.core.view.ViewCompat
 import androidx.core.view.isVisible
-import app.lawnchair.preferences.PreferenceManager
-import app.lawnchair.util.isOnePlusStock
+import com.mylauncher.preferences.PreferenceManager
+import com.mylauncher.util.isOnePlusStock
 import com.android.launcher3.R
 import com.android.quickstep.views.OverviewActionsView
 

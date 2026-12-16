@@ -1,8 +1,8 @@
-package app.lawnchair.gestures.handlers
+package com.mylauncher.gestures.handlers
 
 import android.annotation.SuppressLint
 import android.content.Context
-import app.lawnchair.LawnchairLauncher
+import com.mylauncher.LawnchairLauncher
 import java.lang.reflect.InvocationTargetException
 
 class OpenNotificationsHandler(context: Context) : GestureHandler(context) {

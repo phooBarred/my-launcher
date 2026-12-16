@@ -1,4 +1,4 @@
-package app.lawnchair.ui.preferences.destinations
+package com.mylauncher.ui.preferences.destinations
 
 import android.content.Context
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
@@ -24,19 +24,19 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import app.lawnchair.data.folder.model.FolderViewModel
-import app.lawnchair.ui.preferences.LocalIsExpandedScreen
-import app.lawnchair.ui.preferences.components.AppItem
-import app.lawnchair.ui.preferences.components.AppItemPlaceholder
-import app.lawnchair.ui.preferences.components.layout.PreferenceLazyColumn
-import app.lawnchair.ui.preferences.components.layout.PreferenceScaffold
-import app.lawnchair.ui.preferences.components.layout.preferenceGroupItems
-import app.lawnchair.ui.preferences.components.reorderable.PositionalListItem
-import app.lawnchair.ui.preferences.components.reorderable.PositionalMapper
-import app.lawnchair.ui.preferences.components.reorderable.PositionalOrderMenu
-import app.lawnchair.ui.preferences.components.reorderable.PositionalReorderer
-import app.lawnchair.util.App
-import app.lawnchair.util.appsState
+import com.mylauncher.data.folder.model.FolderViewModel
+import com.mylauncher.ui.preferences.LocalIsExpandedScreen
+import com.mylauncher.ui.preferences.components.AppItem
+import com.mylauncher.ui.preferences.components.AppItemPlaceholder
+import com.mylauncher.ui.preferences.components.layout.PreferenceLazyColumn
+import com.mylauncher.ui.preferences.components.layout.PreferenceScaffold
+import com.mylauncher.ui.preferences.components.layout.preferenceGroupItems
+import com.mylauncher.ui.preferences.components.reorderable.PositionalListItem
+import com.mylauncher.ui.preferences.components.reorderable.PositionalMapper
+import com.mylauncher.ui.preferences.components.reorderable.PositionalOrderMenu
+import com.mylauncher.ui.preferences.components.reorderable.PositionalReorderer
+import com.mylauncher.util.App
+import com.mylauncher.util.appsState
 import com.android.launcher3.R
 import com.android.launcher3.util.ComponentKey
 

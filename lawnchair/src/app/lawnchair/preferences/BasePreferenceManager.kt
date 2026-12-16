@@ -14,12 +14,12 @@
  * limitations under the License.
  */
 
-package app.lawnchair.preferences
+package com.mylauncher.preferences
 
 import android.content.Context
 import android.content.SharedPreferences
 import androidx.core.content.edit
-import app.lawnchair.font.FontCache
+import com.mylauncher.font.FontCache
 import com.android.launcher3.InvariantDeviceProfile
 import com.android.launcher3.Utilities
 import java.util.concurrent.CopyOnWriteArraySet

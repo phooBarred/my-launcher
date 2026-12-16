@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package app.lawnchair.ui.preferences.about
+package com.mylauncher.ui.preferences.about
 
 import android.content.Intent
 import androidx.annotation.DrawableRes
@@ -42,7 +42,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
-import app.lawnchair.ui.preferences.components.layout.PreferenceTemplate
+import com.mylauncher.ui.preferences.components.layout.PreferenceTemplate
 
 @Composable
 fun LawnchairLink(

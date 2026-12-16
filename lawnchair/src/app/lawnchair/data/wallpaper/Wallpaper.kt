@@ -1,4 +1,4 @@
-﻿package app.lawnchair.data.wallpaper
+﻿package com.mylauncher.data.wallpaper
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey

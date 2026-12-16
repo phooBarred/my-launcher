@@ -17,13 +17,13 @@
  *     along with Lawnchair Launcher.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-package app.lawnchair.icons.shape
+package com.mylauncher.icons.shape
 
 import android.content.Context
 import android.graphics.Path
 import android.graphics.Region
 import android.graphics.drawable.AdaptiveIconDrawable
-import app.lawnchair.preferences2.PreferenceManager2
+import com.mylauncher.preferences2.PreferenceManager2
 import com.android.launcher3.Utilities
 import com.android.launcher3.icons.GraphicsUtils
 import com.android.launcher3.icons.IconProvider

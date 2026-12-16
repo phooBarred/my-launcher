@@ -87,8 +87,8 @@ import org.xmlpull.v1.XmlPullParser;
 import java.io.InputStream;
 import java.io.StringReader;
 
-import app.lawnchair.LawnchairApp;
-import app.lawnchair.LawnchairAppKt;
+import com.mylauncher.LawnchairApp;
+import com.mylauncher.LawnchairAppKt;
 
 /**
  * Utility class which maintains an instance of Launcher database and provides

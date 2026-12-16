@@ -1,4 +1,4 @@
-package app.lawnchair.ui.preferences.components.colorpreference
+package com.mylauncher.ui.preferences.components.colorpreference
 
 import android.content.Context
 import android.graphics.Color
@@ -22,14 +22,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import app.lawnchair.preferences.getAdapter
-import app.lawnchair.theme.color.ColorOption
-import app.lawnchair.ui.preferences.components.colorpreference.pickers.CustomColorPicker
-import app.lawnchair.ui.preferences.components.colorpreference.pickers.PresetsList
-import app.lawnchair.ui.preferences.components.colorpreference.pickers.SwatchGrid
-import app.lawnchair.ui.preferences.components.layout.BottomSpacer
-import app.lawnchair.ui.preferences.components.layout.Chip
-import app.lawnchair.ui.preferences.components.layout.PreferenceLayout
+import com.mylauncher.preferences.getAdapter
+import com.mylauncher.theme.color.ColorOption
+import com.mylauncher.ui.preferences.components.colorpreference.pickers.CustomColorPicker
+import com.mylauncher.ui.preferences.components.colorpreference.pickers.PresetsList
+import com.mylauncher.ui.preferences.components.colorpreference.pickers.SwatchGrid
+import com.mylauncher.ui.preferences.components.layout.BottomSpacer
+import com.mylauncher.ui.preferences.components.layout.Chip
+import com.mylauncher.ui.preferences.components.layout.PreferenceLayout
 import com.android.launcher3.R
 import com.patrykmichalik.opto.domain.Preference
 import kotlinx.coroutines.launch

@@ -1,11 +1,11 @@
-package app.lawnchair.gestures.config
+package com.mylauncher.gestures.config
 
 import android.app.Activity
 import android.content.Context
-import app.lawnchair.BlankActivity
-import app.lawnchair.ui.preferences.PreferenceActivity
-import app.lawnchair.ui.preferences.navigation.GesturesPickApp
-import app.lawnchair.util.kotlinxJson
+import com.mylauncher.BlankActivity
+import com.mylauncher.ui.preferences.PreferenceActivity
+import com.mylauncher.ui.preferences.navigation.GesturesPickApp
+import com.mylauncher.util.kotlinxJson
 import com.android.launcher3.R
 
 sealed class GestureHandlerOption(

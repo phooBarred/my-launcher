@@ -1,4 +1,4 @@
-package app.lawnchair.util
+package com.mylauncher.util
 
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.MainScope

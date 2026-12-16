@@ -1,4 +1,4 @@
-package app.lawnchair.data
+package com.mylauncher.data
 
 import androidx.room.Database
 import androidx.room.Room
@@ -7,14 +7,14 @@ import androidx.room.TypeConverters
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SimpleSQLiteQuery
 import androidx.sqlite.db.SupportSQLiteDatabase
-import app.lawnchair.data.folder.FolderInfoEntity
-import app.lawnchair.data.folder.FolderItemEntity
-import app.lawnchair.data.folder.service.FolderDao
-import app.lawnchair.data.iconoverride.IconOverride
-import app.lawnchair.data.iconoverride.IconOverrideDao
-import app.lawnchair.data.wallpaper.Wallpaper
-import app.lawnchair.data.wallpaper.service.WallpaperDao
-import app.lawnchair.util.MainThreadInitializedObject
+import com.mylauncher.data.folder.FolderInfoEntity
+import com.mylauncher.data.folder.FolderItemEntity
+import com.mylauncher.data.folder.service.FolderDao
+import com.mylauncher.data.iconoverride.IconOverride
+import com.mylauncher.data.iconoverride.IconOverrideDao
+import com.mylauncher.data.wallpaper.Wallpaper
+import com.mylauncher.data.wallpaper.service.WallpaperDao
+import com.mylauncher.util.MainThreadInitializedObject
 import kotlinx.coroutines.runBlocking
 
 @Database(entities = [IconOverride::class, Wallpaper::class, FolderInfoEntity::class, FolderItemEntity::class], version = 3)

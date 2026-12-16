@@ -1,11 +1,11 @@
-package app.lawnchair.search.algorithms.engine.provider
+package com.mylauncher.search.algorithms.engine.provider
 
 import android.content.Context
-import app.lawnchair.preferences.PreferenceManager
-import app.lawnchair.search.algorithms.data.Calculation
-import app.lawnchair.search.algorithms.data.calculator.Expressions
-import app.lawnchair.search.algorithms.engine.SearchProvider
-import app.lawnchair.search.algorithms.engine.SearchResult
+import com.mylauncher.preferences.PreferenceManager
+import com.mylauncher.search.algorithms.data.Calculation
+import com.mylauncher.search.algorithms.data.calculator.Expressions
+import com.mylauncher.search.algorithms.engine.SearchProvider
+import com.mylauncher.search.algorithms.engine.SearchResult
 import java.math.BigDecimal
 import java.math.MathContext
 import kotlinx.coroutines.flow.Flow

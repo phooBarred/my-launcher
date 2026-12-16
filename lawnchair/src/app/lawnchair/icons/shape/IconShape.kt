@@ -17,7 +17,7 @@
  *     along with Lawnchair Launcher.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-package app.lawnchair.icons.shape
+package com.mylauncher.icons.shape
 
 import android.content.Context
 import android.graphics.Matrix
@@ -25,7 +25,7 @@ import android.graphics.Path
 import android.graphics.PointF
 import android.util.Log
 import android.util.PathParser
-import app.lawnchair.util.unsafeLazy
+import com.mylauncher.util.unsafeLazy
 import com.android.launcher3.Utilities
 
 open class IconShape(

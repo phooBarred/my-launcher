@@ -1,4 +1,4 @@
-package app.lawnchair.ui.preferences.components
+package com.mylauncher.ui.preferences.components
 
 import android.Manifest
 import android.os.Build
@@ -35,9 +35,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import app.lawnchair.ui.util.isPlayStoreFlavor
-import app.lawnchair.util.openAppPermissionSettings
-import app.lawnchair.util.requestManageAllFilesAccessPermission
+import com.mylauncher.ui.util.isPlayStoreFlavor
+import com.mylauncher.util.openAppPermissionSettings
+import com.mylauncher.util.requestManageAllFilesAccessPermission
 import com.android.launcher3.R
 import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import com.google.accompanist.permissions.rememberMultiplePermissionsState

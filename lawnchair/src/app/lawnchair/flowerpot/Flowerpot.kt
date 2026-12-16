@@ -15,15 +15,15 @@
  *     along with Lawnchair Launcher.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-package app.lawnchair.flowerpot
+package com.mylauncher.flowerpot
 
 import android.content.Context
-import app.lawnchair.flowerpot.parser.FlowerpotReader
-import app.lawnchair.flowerpot.rules.Rules
-import app.lawnchair.util.SingletonHolder
-import app.lawnchair.util.ensureOnMainThread
-import app.lawnchair.util.toTitleCase
-import app.lawnchair.util.useApplicationContext
+import com.mylauncher.flowerpot.parser.FlowerpotReader
+import com.mylauncher.flowerpot.rules.Rules
+import com.mylauncher.util.SingletonHolder
+import com.mylauncher.util.ensureOnMainThread
+import com.mylauncher.util.toTitleCase
+import com.mylauncher.util.useApplicationContext
 import com.android.launcher3.model.data.AppInfo
 import java.io.InputStream
 import java.util.Locale

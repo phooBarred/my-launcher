@@ -1,9 +1,9 @@
-package app.lawnchair.hotseat
+package com.mylauncher.hotseat
 
 import android.content.Context
 import androidx.annotation.LayoutRes
 import androidx.annotation.StringRes
-import app.lawnchair.util.isPackageInstalledAndEnabled
+import com.mylauncher.util.isPackageInstalledAndEnabled
 import com.android.launcher3.R
 
 sealed class HotseatMode(

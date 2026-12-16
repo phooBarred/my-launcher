@@ -1,4 +1,4 @@
-package app.lawnchair.ui.preferences.destinations
+package com.mylauncher.ui.preferences.destinations
 
 import android.widget.Toast
 import androidx.compose.animation.core.animateFloatAsState
@@ -38,21 +38,21 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import app.lawnchair.icons.shape.IconCornerShape
-import app.lawnchair.icons.shape.IconShape
-import app.lawnchair.preferences.getAdapter
-import app.lawnchair.preferences2.preferenceManager2
-import app.lawnchair.ui.ModalBottomSheetContent
-import app.lawnchair.ui.preferences.components.controls.getSteps
-import app.lawnchair.ui.preferences.components.controls.snapSliderValue
-import app.lawnchair.ui.preferences.components.layout.BottomSpacer
-import app.lawnchair.ui.preferences.components.layout.PreferenceDivider
-import app.lawnchair.ui.preferences.components.layout.PreferenceGroup
-import app.lawnchair.ui.preferences.components.layout.PreferenceLayout
-import app.lawnchair.ui.preferences.components.layout.PreferenceTemplate
-import app.lawnchair.ui.util.LocalBottomSheetHandler
-import app.lawnchair.util.copyToClipboard
-import app.lawnchair.util.getClipboardContent
+import com.mylauncher.icons.shape.IconCornerShape
+import com.mylauncher.icons.shape.IconShape
+import com.mylauncher.preferences.getAdapter
+import com.mylauncher.preferences2.preferenceManager2
+import com.mylauncher.ui.ModalBottomSheetContent
+import com.mylauncher.ui.preferences.components.controls.getSteps
+import com.mylauncher.ui.preferences.components.controls.snapSliderValue
+import com.mylauncher.ui.preferences.components.layout.BottomSpacer
+import com.mylauncher.ui.preferences.components.layout.PreferenceDivider
+import com.mylauncher.ui.preferences.components.layout.PreferenceGroup
+import com.mylauncher.ui.preferences.components.layout.PreferenceLayout
+import com.mylauncher.ui.preferences.components.layout.PreferenceTemplate
+import com.mylauncher.ui.util.LocalBottomSheetHandler
+import com.mylauncher.util.copyToClipboard
+import com.mylauncher.util.getClipboardContent
 import com.android.launcher3.R
 import kotlin.math.roundToInt
 

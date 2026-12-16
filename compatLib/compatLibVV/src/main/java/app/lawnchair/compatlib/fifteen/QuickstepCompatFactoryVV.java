@@ -1,12 +1,12 @@
-package app.lawnchair.compatlib.fifteen;
+package com.mylauncher.compatlib.fifteen;
 
 import android.window.RemoteTransition;
 import androidx.annotation.NonNull;
 import androidx.annotation.RequiresApi;
-import app.lawnchair.compatlib.ActivityManagerCompat;
-import app.lawnchair.compatlib.ActivityOptionsCompat;
-import app.lawnchair.compatlib.RemoteTransitionCompat;
-import app.lawnchair.compatlib.fourteen.QuickstepCompatFactoryVU;
+import com.mylauncher.compatlib.ActivityManagerCompat;
+import com.mylauncher.compatlib.ActivityOptionsCompat;
+import com.mylauncher.compatlib.RemoteTransitionCompat;
+import com.mylauncher.compatlib.fourteen.QuickstepCompatFactoryVU;
 
 @RequiresApi(35)
 public class QuickstepCompatFactoryVV extends QuickstepCompatFactoryVU {

@@ -14,15 +14,15 @@
  * limitations under the License.
  */
 
-package app.lawnchair.preferences
+package com.mylauncher.preferences
 
 import android.content.Context
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
-import app.lawnchair.LawnchairLauncher
-import app.lawnchair.font.FontCache
-import app.lawnchair.util.isGestureNavContractCompatible
-import app.lawnchair.util.isOnePlusStock
+import com.mylauncher.LawnchairLauncher
+import com.mylauncher.font.FontCache
+import com.mylauncher.util.isGestureNavContractCompatible
+import com.mylauncher.util.isOnePlusStock
 import com.android.launcher3.InvariantDeviceProfile
 import com.android.launcher3.InvariantDeviceProfile.INDEX_DEFAULT
 import com.android.launcher3.model.DeviceGridState

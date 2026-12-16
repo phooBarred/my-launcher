@@ -1,4 +1,4 @@
-package app.lawnchair.ui.preferences.components
+package com.mylauncher.ui.preferences.components
 
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxSize
@@ -11,8 +11,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
-import app.lawnchair.DeviceProfileOverrides
-import app.lawnchair.preferences.preferenceManager
+import com.mylauncher.DeviceProfileOverrides
+import com.mylauncher.preferences.preferenceManager
 import com.android.launcher3.InvariantDeviceProfile
 
 @Composable

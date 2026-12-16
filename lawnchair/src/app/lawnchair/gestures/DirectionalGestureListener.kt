@@ -1,4 +1,4 @@
-package app.lawnchair.gestures
+package com.mylauncher.gestures
 
 import android.annotation.SuppressLint
 import android.content.Context

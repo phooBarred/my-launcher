@@ -1,10 +1,10 @@
-package app.lawnchair.util
+package com.mylauncher.util
 
 import android.content.Context
 import android.os.Process
 import android.os.UserHandle
-import app.lawnchair.LawnchairLauncher
-import app.lawnchair.launcher
+import com.mylauncher.LawnchairLauncher
+import com.mylauncher.launcher
 import com.android.launcher3.BuildConfig
 import com.android.quickstep.views.RecentsView
 import com.android.systemui.shared.recents.model.Task

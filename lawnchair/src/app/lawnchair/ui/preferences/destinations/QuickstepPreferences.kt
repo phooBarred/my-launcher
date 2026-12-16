@@ -1,4 +1,4 @@
-package app.lawnchair.ui.preferences.destinations
+package com.mylauncher.ui.preferences.destinations
 
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
@@ -10,21 +10,21 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import app.lawnchair.LawnchairApp
-import app.lawnchair.preferences.getAdapter
-import app.lawnchair.preferences.observeAsState
-import app.lawnchair.preferences.preferenceManager
-import app.lawnchair.preferences2.preferenceManager2
-import app.lawnchair.ui.preferences.components.QuickActionsPreferences
-import app.lawnchair.ui.preferences.components.RecentsQuickAction
-import app.lawnchair.ui.preferences.components.controls.SliderPreference
-import app.lawnchair.ui.preferences.components.controls.SwitchPreference
-import app.lawnchair.ui.preferences.components.controls.WarningPreference
-import app.lawnchair.ui.preferences.components.layout.ExpandAndShrink
-import app.lawnchair.ui.preferences.components.layout.PreferenceGroup
-import app.lawnchair.ui.preferences.components.layout.PreferenceLayout
-import app.lawnchair.ui.util.preview.PreviewLawnchair
-import app.lawnchair.util.isOnePlusStock
+import com.mylauncher.LawnchairApp
+import com.mylauncher.preferences.getAdapter
+import com.mylauncher.preferences.observeAsState
+import com.mylauncher.preferences.preferenceManager
+import com.mylauncher.preferences2.preferenceManager2
+import com.mylauncher.ui.preferences.components.QuickActionsPreferences
+import com.mylauncher.ui.preferences.components.RecentsQuickAction
+import com.mylauncher.ui.preferences.components.controls.SliderPreference
+import com.mylauncher.ui.preferences.components.controls.SwitchPreference
+import com.mylauncher.ui.preferences.components.controls.WarningPreference
+import com.mylauncher.ui.preferences.components.layout.ExpandAndShrink
+import com.mylauncher.ui.preferences.components.layout.PreferenceGroup
+import com.mylauncher.ui.preferences.components.layout.PreferenceLayout
+import com.mylauncher.ui.util.preview.PreviewLawnchair
+import com.mylauncher.util.isOnePlusStock
 import com.android.launcher3.R
 import com.android.launcher3.Utilities
 

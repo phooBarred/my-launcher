@@ -1,4 +1,4 @@
-package app.lawnchair.ui.preferences.destinations
+package com.mylauncher.ui.preferences.destinations
 
 import android.content.res.Configuration
 import androidx.compose.foundation.layout.Box
@@ -17,14 +17,14 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import app.lawnchair.preferences.asPreferenceAdapter
-import app.lawnchair.preferences.getAdapter
-import app.lawnchair.preferences.preferenceManager
-import app.lawnchair.ui.preferences.LocalNavController
-import app.lawnchair.ui.preferences.components.GridOverridesPreview
-import app.lawnchair.ui.preferences.components.controls.SliderPreference
-import app.lawnchair.ui.preferences.components.layout.PreferenceGroup
-import app.lawnchair.ui.preferences.components.layout.PreferenceLayout
+import com.mylauncher.preferences.asPreferenceAdapter
+import com.mylauncher.preferences.getAdapter
+import com.mylauncher.preferences.preferenceManager
+import com.mylauncher.ui.preferences.LocalNavController
+import com.mylauncher.ui.preferences.components.GridOverridesPreview
+import com.mylauncher.ui.preferences.components.controls.SliderPreference
+import com.mylauncher.ui.preferences.components.layout.PreferenceGroup
+import com.mylauncher.ui.preferences.components.layout.PreferenceLayout
 import com.android.launcher3.LauncherAppState
 import com.android.launcher3.R
 

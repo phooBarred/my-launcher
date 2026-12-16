@@ -1,4 +1,4 @@
-package app.lawnchair.root
+package com.mylauncher.root
 
 import android.content.Intent
 import com.topjohnwu.superuser.ipc.RootService

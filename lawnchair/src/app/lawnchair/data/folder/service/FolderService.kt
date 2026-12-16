@@ -1,12 +1,12 @@
-﻿package app.lawnchair.data.folder.service
+﻿package com.mylauncher.data.folder.service
 
 import android.content.Context
 import android.content.pm.LauncherApps
 import android.util.Log
-import app.lawnchair.data.AppDatabase
-import app.lawnchair.data.Converters
-import app.lawnchair.data.folder.FolderInfoEntity
-import app.lawnchair.data.toEntity
+import com.mylauncher.data.AppDatabase
+import com.mylauncher.data.Converters
+import com.mylauncher.data.folder.FolderInfoEntity
+import com.mylauncher.data.toEntity
 import com.android.launcher3.AppFilter
 import com.android.launcher3.model.data.AppInfo
 import com.android.launcher3.model.data.FolderInfo
@@ -73,7 +73,7 @@ class FolderService(val context: Context) : SafeCloseable {
             folderWithItems.items.sortedBy { it.rank }.forEach { itemEntity ->
                 // Consider caching toItemInfo results if componentKey lookups are slow
                 // and items don't change frequently without folder data changing
-                toItemInfo(itemEntity.componentKey)?.let { appInfo ->
+                runCatching { toItemInfo(itemEntity.componentKey) }.getOrNull()?.let { appInfo ->
                     domainFolderInfo.add(appInfo, false)
                 }
             }
@@ -85,15 +85,13 @@ class FolderService(val context: Context) : SafeCloseable {
     }
 
     private fun toItemInfo(componentKey: String?): AppInfo? {
-        if (launcherApps != null) {
-            return userCache.userProfiles.asSequence()
-                .flatMap { launcherApps.getActivityList(null, it) }
-                .filter { appFilter.shouldShowApp(it.componentName) }
-                .map { AppInfo(context, it, it.user) }
-                .filter { converters.fromComponentKey(it.componentKey) == componentKey }
-                .firstOrNull()
-        }
-        return null
+        if (componentKey == null) return null
+        val key = converters.toComponentKey(componentKey) ?: return null
+        val profile = userCache.userProfiles.firstOrNull { it.hashCode() == componentKey.substringAfterLast('#').toIntOrNull() } ?: return null
+        if (!appFilter.shouldShowApp(key.componentName)) return null
+        return launcherApps?.getActivityList(key.componentName.packageName, profile)
+            ?.firstOrNull { it.componentName == key.componentName }
+            ?.let { AppInfo(context, it, it.user) }
     }
 
     suspend fun getAllFolders(): List<FolderInfo> = withContext(Dispatchers.Main) {
@@ -108,9 +106,7 @@ class FolderService(val context: Context) : SafeCloseable {
         }
     }
 
-    override fun close() {
-        TODO("Not yet implemented")
-    }
+    override fun close() = Unit
 
     companion object {
         @JvmField

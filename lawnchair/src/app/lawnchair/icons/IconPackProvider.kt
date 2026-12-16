@@ -1,4 +1,9 @@
-package app.lawnchair.icons
+package com.mylauncher.icons
+
+import app.lawnchair.icons.shouldTransparentBGIcons
+import app.lawnchair.icons.shouldTintIconPackBackgrounds
+import app.lawnchair.icons.ClockMetadata
+import app.lawnchair.icons.CustomAdaptiveIconDrawable
 
 import android.annotation.SuppressLint
 import android.content.Context

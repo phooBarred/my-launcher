@@ -1,0 +1,97 @@
+# My Launcher
+
+Based on Lawnchair v15.0.0-beta3.0 at commit 505dbc40e6154c05158b5d0271c45f6a885a411b.
+
+## Migration
+
+Create a fresh Lawnchair export before switching launchers. Keep that backup intact.
+
+Install My-Launcher.apk as a separate app. In My Launcher, long press an empty
+part of Home, open Home settings and choose Restore backup in the top right
+overflow menu. Pick the intact .lawnchairbackup document. Layout and settings
+replaces My Launcher's data. Wallpaper is off by default. A missing-app list
+appears after restart. Android cannot redeem every widget binding, pinned shortcut
+or profile from another installation. Verify Home, dock and drawer before changing
+Android Settings > Apps > Default apps > Home app. Return to the previous Home app
+there at any time. Neither launcher should be uninstalled to switch between them.
+
+The import retains the Launcher3 shared-preferences filename, the Lawnchair
+version-1 ZIP/protobuf format, preferences keys and version-3 Room schema. The
+launcher database schema supported by this release is 32. The importer maps supported legacy launcher entries to the launcher activity of app.quietupdates on the owner
+profile when installed. It does not install missing packages. Folder moves update
+the selected component in a Room transaction without rewriting absent members.
+The app uses com.mylauncher for product packages and com.android.launcher3 for
+the Android base library and generated R and BuildConfig. The source directories
+and upstream class names are kept for upstream merges. Imported themes use the
+existing stored mode keys. Lawnfeed, Lawnicons, the icon pack action and the
+separate SystemUI icon loader retain their original external package names.
+No private backup or private signing material belongs in source control.
+
+## Using the drawer
+
+Open Home settings > App drawer. Swipe between pages is on by default. The
+dots show the current page. The drawer keeps the imported column count and
+limits the number of rows to what fits. For the Galaxy layout choose five
+columns and enable Use multiple lines. To keep wider labels choose four.
+A minimum row height makes room for icons and text even with a low saved value.
+Long names can still end in an ellipsis at larger text sizes.
+
+Long press an app and drop it over a highlighted drawer folder. From inside a
+folder, drag the app onto another folder or to Take out of folder in the top
+right. Drag toward Home at the top left to put an app on the workspace.
+To copy a whole folder, long press the drawer folder itself, drag it to an
+empty spot on Home and release. Pause at the edge to change Home pages.
+The copy contains the folder’s installed apps at drop time. Changes to that
+copy and to the original drawer folder are independent.
+
+## Check a backup locally
+
+With Python 3.11 or later and SQLite deserialization support, run
+`python verification/check_layout.py "<path to a trusted .lawnchairbackup>"`.
+The check opens the ZIP read-only, checks the database schemas, checksums,
+integrity, foreign keys and folder membership format, and prints counts only.
+It cannot confirm that the listed apps are installed on a particular phone.
+
+## Verification
+
+The release uses Android API 26 or later. The build produces an unsigned universal APK. For the local updater checks, run these commands from the project root.
+
+~~~sh
+javac --release 17 -d build/checks lawnchair/src/com/mylauncher/ReleaseChecks.java verification/ReleaseChecksTest.java
+java -cp build/checks ReleaseChecksTest
+~~~
+
+## Signing a separate build
+
+The included PowerShell script is for a Windows release environment. Pass explicit private key and output directories. It expects a PKCS12 keystore named release.p12, alias my-launcher, a current-user DPAPI password file named release.dpapi, and a strictly increasing release code. The script checks the certificate fingerprint for this project. For a separate distribution, generate a new key and use your own certificate fingerprint and application ID. Keep all credentials and key material outside the repository.
+
+## Update feed
+
+The GitHub release is available for manual installation. There is no polling job. Updates
+is available directly in Settings. Once a host is approved, pass -UpdateFeed
+with the stable HTTPS metadata URL and -ApkUrl with the HTTPS URL of that
+version's APK to release.ps1. The first feed-enabled APK must be installed
+manually over 0.1. Alternatively future APKs can always be sideloaded with
+the same signing identity. The script never publishes. It creates a template
+when the APK URL is absent. With an APK URL, serve the generated update.json
+only after the matching APK is available. The JSON fields are
+
+* package — com.mylauncher
+* versionCode — positive integer, strictly higher than the installed code
+* versionName — exact APK version string
+* minSdk — minimum Android API integer
+* notes — plain text release notes
+* url — HTTPS URL of the single APK
+* sha256 — 64 hexadecimal digits of the signed APK
+
+The metadata limit is 64 KiB and the APK limit is 256 MiB. HTTPS is required
+after redirects. The archive package, version, SDK, digest and current signing
+certificate are checked before installation. The Android installer enforces
+APK signing and asks for confirmation. If Android requests permission for this
+source, grant it only if permitted, then return and tap Install again. An
+administrator restriction cannot be overridden by the launcher.
+
+References include [Android app signing](https://developer.android.com/studio/publish/app-signing),
+[Android package installation permissions](https://developer.android.com/reference/android/content/pm/PackageManager#canRequestPackageInstalls()),
+[OWASP Top 10](https://owasp.org/Top10/) and the
+[OWASP mobile application guidance](https://cheatsheetseries.owasp.org/cheatsheets/Mobile_Application_Security_Cheat_Sheet.html).

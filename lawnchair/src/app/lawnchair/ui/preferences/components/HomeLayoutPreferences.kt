@@ -1,4 +1,4 @@
-﻿package app.lawnchair.ui.preferences.components
+﻿package com.mylauncher.ui.preferences.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -32,13 +32,13 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import app.lawnchair.deck.LawndeckManager
-import app.lawnchair.gestures.config.GestureHandlerConfig
-import app.lawnchair.preferences.getAdapter
-import app.lawnchair.preferences.preferenceManager
-import app.lawnchair.preferences2.preferenceManager2
-import app.lawnchair.ui.preferences.components.controls.SwitchPreferenceWithPreview
-import app.lawnchair.util.BackHandler
+import com.mylauncher.deck.LawndeckManager
+import com.mylauncher.gestures.config.GestureHandlerConfig
+import com.mylauncher.preferences.getAdapter
+import com.mylauncher.preferences.preferenceManager
+import com.mylauncher.preferences2.preferenceManager2
+import com.mylauncher.ui.preferences.components.controls.SwitchPreferenceWithPreview
+import com.mylauncher.util.BackHandler
 import com.android.launcher3.R
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch

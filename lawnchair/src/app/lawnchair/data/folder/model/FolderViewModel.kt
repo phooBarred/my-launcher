@@ -1,4 +1,4 @@
-﻿package app.lawnchair.data.folder.model
+﻿package com.mylauncher.data.folder.model
 
 import android.app.Application
 import android.util.Log
@@ -6,8 +6,8 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.asLiveData
 import androidx.lifecycle.viewModelScope
-import app.lawnchair.data.folder.service.FolderService
-import app.lawnchair.preferences2.ReloadHelper
+import com.mylauncher.data.folder.service.FolderService
+import com.mylauncher.preferences2.ReloadHelper
 import com.android.launcher3.model.data.AppInfo
 import com.android.launcher3.model.data.FolderInfo
 import kotlinx.coroutines.flow.MutableStateFlow

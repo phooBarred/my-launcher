@@ -1,4 +1,4 @@
-package app.lawnchair.ui.preferences.components.colorpreference
+package com.mylauncher.ui.preferences.components.colorpreference
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -26,9 +26,9 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import app.lawnchair.ui.preferences.components.controls.getSteps
-import app.lawnchair.ui.preferences.components.controls.snapSliderValue
-import app.lawnchair.ui.preferences.components.layout.PreferenceTemplate
+import com.mylauncher.ui.preferences.components.controls.getSteps
+import com.mylauncher.ui.preferences.components.controls.snapSliderValue
+import com.mylauncher.ui.preferences.components.layout.PreferenceTemplate
 import com.android.launcher3.R
 import kotlin.math.roundToInt
 

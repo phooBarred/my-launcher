@@ -1,12 +1,12 @@
-package app.lawnchair.gestures
+package com.mylauncher.gestures
 
 import android.content.Context
 import android.util.Log
 import androidx.lifecycle.lifecycleScope
-import app.lawnchair.gestures.config.GestureHandlerConfig
-import app.lawnchair.gestures.type.GestureType
-import app.lawnchair.launcher
-import app.lawnchair.preferences2.PreferenceManager2
+import com.mylauncher.gestures.config.GestureHandlerConfig
+import com.mylauncher.gestures.type.GestureType
+import com.mylauncher.launcher
+import com.mylauncher.preferences2.PreferenceManager2
 import com.android.launcher3.model.data.ItemInfo
 import com.android.launcher3.util.VibratorWrapper
 import kotlinx.coroutines.flow.firstOrNull

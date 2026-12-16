@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package app.lawnchair.ui.preferences.destinations
+package com.mylauncher.ui.preferences.destinations
 
 import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.layout.Spacer
@@ -30,19 +30,19 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import app.lawnchair.preferences.getAdapter
-import app.lawnchair.preferences2.preferenceManager2
-import app.lawnchair.ui.OverflowMenu
-import app.lawnchair.ui.preferences.LocalIsExpandedScreen
-import app.lawnchair.ui.preferences.components.AppItem
-import app.lawnchair.ui.preferences.components.AppItemPlaceholder
-import app.lawnchair.ui.preferences.components.layout.PreferenceDivider
-import app.lawnchair.ui.preferences.components.layout.PreferenceLazyColumn
-import app.lawnchair.ui.preferences.components.layout.PreferenceScaffold
-import app.lawnchair.ui.preferences.components.layout.preferenceGroupItems
-import app.lawnchair.util.App
-import app.lawnchair.util.appComparator
-import app.lawnchair.util.appsState
+import com.mylauncher.preferences.getAdapter
+import com.mylauncher.preferences2.preferenceManager2
+import com.mylauncher.ui.OverflowMenu
+import com.mylauncher.ui.preferences.LocalIsExpandedScreen
+import com.mylauncher.ui.preferences.components.AppItem
+import com.mylauncher.ui.preferences.components.AppItemPlaceholder
+import com.mylauncher.ui.preferences.components.layout.PreferenceDivider
+import com.mylauncher.ui.preferences.components.layout.PreferenceLazyColumn
+import com.mylauncher.ui.preferences.components.layout.PreferenceScaffold
+import com.mylauncher.ui.preferences.components.layout.preferenceGroupItems
+import com.mylauncher.util.App
+import com.mylauncher.util.appComparator
+import com.mylauncher.util.appsState
 import com.android.launcher3.R
 import java.util.Comparator.comparing
 

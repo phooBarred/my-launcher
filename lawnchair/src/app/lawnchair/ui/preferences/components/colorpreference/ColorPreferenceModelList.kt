@@ -1,8 +1,8 @@
-package app.lawnchair.ui.preferences.components.colorpreference
+package com.mylauncher.ui.preferences.components.colorpreference
 
 import android.content.Context
-import app.lawnchair.preferences2.PreferenceManager2
-import app.lawnchair.util.MainThreadInitializedObject
+import com.mylauncher.preferences2.PreferenceManager2
+import com.mylauncher.util.MainThreadInitializedObject
 import com.android.launcher3.R
 
 class ColorPreferenceModelList(context: Context) {

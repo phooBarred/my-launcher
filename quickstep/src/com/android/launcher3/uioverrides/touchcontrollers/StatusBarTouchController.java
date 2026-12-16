@@ -46,8 +46,8 @@ import com.android.quickstep.SystemUiProxy;
 import java.io.PrintWriter;
 import java.lang.reflect.InvocationTargetException;
 
-import app.lawnchair.LawnchairAppKt;
-import app.lawnchair.util.CompatibilityKt;
+import com.mylauncher.LawnchairAppKt;
+import com.mylauncher.util.CompatibilityKt;
 
 /**
  * TouchController for handling touch events that get sent to the StatusBar.

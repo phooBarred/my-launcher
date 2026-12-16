@@ -14,10 +14,12 @@
  * limitations under the License.
  */
 
-package app.lawnchair.ui.preferences.about
+package com.mylauncher.ui.preferences.about
 
 import android.content.Intent
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.ui.res.colorResource
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -31,13 +33,8 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
@@ -48,18 +45,17 @@ import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import app.lawnchair.ui.preferences.LocalIsExpandedScreen
-import app.lawnchair.ui.preferences.components.NavigationActionPreference
-import app.lawnchair.ui.preferences.components.controls.ClickablePreference
-import app.lawnchair.ui.preferences.components.layout.PreferenceDivider
-import app.lawnchair.ui.preferences.components.layout.PreferenceGroupHeading
-import app.lawnchair.ui.preferences.components.layout.PreferenceGroupItem
-import app.lawnchair.ui.preferences.components.layout.PreferenceLayoutLazyColumn
-import app.lawnchair.ui.preferences.components.layout.preferenceGroupItems
-import app.lawnchair.ui.preferences.navigation.AboutLicenses
+import com.mylauncher.ui.preferences.LocalIsExpandedScreen
+import com.mylauncher.ui.preferences.components.NavigationActionPreference
+import com.mylauncher.ui.preferences.components.controls.ClickablePreference
+import com.mylauncher.ui.preferences.components.layout.PreferenceDivider
+import com.mylauncher.ui.preferences.components.layout.PreferenceGroupHeading
+import com.mylauncher.ui.preferences.components.layout.PreferenceGroupItem
+import com.mylauncher.ui.preferences.components.layout.PreferenceLayoutLazyColumn
+import com.mylauncher.ui.preferences.components.layout.preferenceGroupItems
+import com.mylauncher.ui.preferences.navigation.AboutLicenses
 import com.android.launcher3.BuildConfig
 import com.android.launcher3.R
-import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -69,30 +65,6 @@ fun About(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
-
-    val sheetState = rememberModalBottomSheetState(true)
-    var openBottomSheet by remember { mutableStateOf(false) }
-    val scope = rememberCoroutineScope()
-
-    if (openBottomSheet) {
-        val updateState = uiState.updateState
-        if (updateState is UpdateState.Available) {
-            ChangesDialog(
-                changelogState = updateState.changelogState,
-                onDismiss = {
-                    scope.launch {
-                        sheetState.hide()
-                    }.invokeOnCompletion {
-                        openBottomSheet = false
-                    }
-                },
-                onDownload = {
-                    viewModel.downloadUpdate()
-                },
-                sheetState = sheetState,
-            )
-        }
-    }
 
     PreferenceLayoutLazyColumn(
         label = stringResource(id = R.string.about_label),
@@ -109,11 +81,12 @@ fun About(
                 horizontalArrangement = Arrangement.Center,
             ) {
                 Image(
-                    painter = painterResource(id = R.drawable.ic_launcher_home_comp),
+                    painter = painterResource(id = R.drawable.my_launcher_mark),
                     contentDescription = null,
                     modifier = Modifier
                         .size(72.dp)
-                        .clip(CircleShape),
+                        .clip(CircleShape)
+                        .background(colorResource(R.color.my_launcher_sky)),
                 )
             }
         }
@@ -144,7 +117,7 @@ fun About(
                             onClick = {},
                             onLongClick = {
                                 val commitUrl =
-                                    "https://github.com/LawnchairLauncher/lawnchair/commit/${BuildConfig.COMMIT_HASH}"
+                                    "https://github.com/LawnchairLauncher/lawnchair/commit/505dbc40e6154c05158b5d0271c45f6a885a411b"
                                 context.startActivity(Intent(Intent.ACTION_VIEW, commitUrl.toUri()))
                             },
                         ),
@@ -155,17 +128,10 @@ fun About(
             Spacer(modifier = Modifier.height(8.dp))
         }
         item {
-            UpdateSection(
-                updateState = uiState.updateState,
-                onInstall = {
-                    viewModel.installUpdate(it)
-                },
-                onViewChanges = {
-                    openBottomSheet = true
-                    scope.launch {
-                        sheetState.show()
-                    }
-                },
+            Text(
+                text = stringResource(R.string.my_upstream),
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp),
             )
         }
         item {
@@ -177,10 +143,10 @@ fun About(
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp),
             ) {
-                uiState.topLinks.forEach { link ->
+                uiState.topLinks.filter { it.url.contains("github.com/") }.forEach { link ->
                     LawnchairLink(
                         iconResId = link.iconResId,
-                        label = stringResource(id = link.labelResId),
+                        label = "Lawnchair source",
                         modifier = Modifier.weight(weight = 1f),
                         url = link.url,
                     )
@@ -191,7 +157,7 @@ fun About(
             items = uiState.coreTeam,
             key = { _, it -> it.name },
             isFirstChild = false,
-            heading = { stringResource(id = R.string.product) },
+            heading = { "Lawnchair contributors" },
         ) { _, it ->
             ContributorRow(
                 member = it,
@@ -211,7 +177,7 @@ fun About(
             items = uiState.bottomLinks,
             key = { _, it -> it.labelResId },
             isFirstChild = false,
-            heading = { stringResource(id = R.string.community) },
+            heading = { "Lawnchair community" },
         ) { _, it ->
             HorizontalLawnchairLink(
                 iconResId = it.iconResId,
@@ -242,7 +208,7 @@ fun About(
             ) {
                 PreferenceDivider()
                 ClickablePreference(
-                    label = stringResource(id = R.string.privacy_policy),
+                    label = "Lawnchair privacy policy",
                     onClick = {
                         val webpage = PRIVACY_POLICY.toUri()
                         val intent = Intent(Intent.ACTION_VIEW, webpage)

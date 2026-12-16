@@ -1,4 +1,4 @@
-package app.lawnchair.smartspace
+package com.mylauncher.smartspace
 
 import android.annotation.SuppressLint
 import android.content.Context

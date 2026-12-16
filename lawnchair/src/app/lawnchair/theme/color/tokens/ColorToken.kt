@@ -1,13 +1,13 @@
-package app.lawnchair.theme.color.tokens
+package com.mylauncher.theme.color.tokens
 
 import android.content.Context
 import android.util.Log
 import androidx.core.graphics.ColorUtils
-import app.lawnchair.theme.ResourceToken
-import app.lawnchair.theme.ThemeProvider
-import app.lawnchair.theme.UiColorMode
-import app.lawnchair.theme.color.AndroidColor
-import app.lawnchair.theme.toAndroidColor
+import com.mylauncher.theme.ResourceToken
+import com.mylauncher.theme.ThemeProvider
+import com.mylauncher.theme.UiColorMode
+import com.mylauncher.theme.color.AndroidColor
+import com.mylauncher.theme.toAndroidColor
 import com.android.launcher3.R
 import com.android.launcher3.util.Themes
 import com.androidinternal.graphics.cam.Cam

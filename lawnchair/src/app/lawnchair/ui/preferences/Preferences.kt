@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package app.lawnchair.ui.preferences
+package com.mylauncher.ui.preferences
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -40,16 +40,16 @@ import androidx.navigation.NavController
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
 import androidx.window.layout.DisplayFeature
-import app.lawnchair.ui.preferences.destinations.PreferencesDashboard
-import app.lawnchair.ui.preferences.navigation.General
-import app.lawnchair.ui.preferences.navigation.IconPicker
-import app.lawnchair.ui.preferences.navigation.PreferenceNavigation
-import app.lawnchair.ui.preferences.navigation.PreferenceRootRoute
-import app.lawnchair.ui.preferences.navigation.PreferenceRoute
-import app.lawnchair.ui.preferences.navigation.Root
-import app.lawnchair.ui.preferences.navigation.SelectIcon
-import app.lawnchair.ui.util.ProvideBottomSheetHandler
-import app.lawnchair.util.ProvideLifecycleState
+import com.mylauncher.ui.preferences.destinations.PreferencesDashboard
+import com.mylauncher.ui.preferences.navigation.General
+import com.mylauncher.ui.preferences.navigation.IconPicker
+import com.mylauncher.ui.preferences.navigation.PreferenceNavigation
+import com.mylauncher.ui.preferences.navigation.PreferenceRootRoute
+import com.mylauncher.ui.preferences.navigation.PreferenceRoute
+import com.mylauncher.ui.preferences.navigation.Root
+import com.mylauncher.ui.preferences.navigation.SelectIcon
+import com.mylauncher.ui.util.ProvideBottomSheetHandler
+import com.mylauncher.util.ProvideLifecycleState
 import com.google.accompanist.adaptive.HorizontalTwoPaneStrategy
 import com.google.accompanist.adaptive.TwoPane
 

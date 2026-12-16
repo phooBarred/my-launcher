@@ -1,8 +1,8 @@
-package app.lawnchair.search.algorithms.engine.provider.web
+package com.mylauncher.search.algorithms.engine.provider.web
 
 import android.net.Uri
 import android.util.Log
-import app.lawnchair.util.kotlinxJson
+import com.mylauncher.util.kotlinxJson
 import com.android.launcher3.R
 import java.lang.reflect.Type
 import kotlinx.coroutines.Dispatchers

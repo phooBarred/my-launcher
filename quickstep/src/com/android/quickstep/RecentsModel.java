@@ -58,8 +58,8 @@ import java.util.concurrent.Executors;
 import java.util.function.Consumer;
 import java.util.function.Predicate;
 
-import app.lawnchair.LawnchairApp;
-import app.lawnchair.compat.LawnchairQuickstepCompat;
+import com.mylauncher.LawnchairApp;
+import com.mylauncher.compat.LawnchairQuickstepCompat;
 
 /**
  * Singleton class to load and manage recents model.

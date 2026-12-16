@@ -192,8 +192,8 @@ import com.android.systemui.unfold.dagger.UnfoldMain;
 import com.android.systemui.unfold.progress.RemoteUnfoldTransitionReceiver;
 import com.android.systemui.unfold.updates.RotationChangeProvider;
 
-import app.lawnchair.LawnchairApp;
-import app.lawnchair.compat.LawnchairQuickstepCompat;
+import com.mylauncher.LawnchairApp;
+import com.mylauncher.compat.LawnchairQuickstepCompat;
 import kotlin.Unit;
 
 import java.io.FileDescriptor;

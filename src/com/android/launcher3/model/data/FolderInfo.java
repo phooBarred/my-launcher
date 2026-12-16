@@ -68,6 +68,7 @@ public class FolderInfo extends CollectionInfo {
     public static final int FLAG_MULTI_PAGE_ANIMATION = 0x00000004;
 
     public static final int FLAG_MANUAL_FOLDER_NAME = 0x00000008;
+    public static final int FLAG_DRAWER_SNAPSHOT = 0x00000010;
 
     /**
      * Different states of folder label.
@@ -106,6 +107,10 @@ public class FolderInfo extends CollectionInfo {
     private final ArrayList<ItemInfo> contents = new ArrayList<>();
 
     private ArrayList<FolderListener> mListeners = new ArrayList<>();
+
+    // Room identity is separate from the workspace database ID, including while dragging.
+    public int drawerId = NO_ID;
+    public boolean drawerCopy;
 
     public FolderInfo() {
         itemType = LauncherSettings.Favorites.ITEM_TYPE_FOLDER;

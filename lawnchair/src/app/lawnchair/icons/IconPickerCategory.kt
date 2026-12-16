@@ -1,4 +1,4 @@
-package app.lawnchair.icons
+package com.mylauncher.icons
 
 data class IconPickerCategory(
     val title: String,

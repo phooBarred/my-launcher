@@ -1,7 +1,7 @@
-package app.lawnchair.qsb.providers
+package com.mylauncher.qsb.providers
 
 import android.content.Intent
-import app.lawnchair.qsb.ThemingMethod
+import com.mylauncher.qsb.ThemingMethod
 import com.android.launcher3.R
 
 data object Youtube : QsbSearchProvider(

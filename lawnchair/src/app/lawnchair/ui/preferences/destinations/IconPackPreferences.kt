@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package app.lawnchair.ui.preferences.destinations
+package com.mylauncher.ui.preferences.destinations
 
 import android.content.res.Configuration
 import android.graphics.drawable.Drawable
@@ -58,26 +58,26 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import app.lawnchair.preferences.PreferenceAdapter
-import app.lawnchair.preferences.getAdapter
-import app.lawnchair.preferences.preferenceManager
-import app.lawnchair.ui.preferences.LocalPreferenceInteractor
-import app.lawnchair.ui.preferences.components.DummyLauncherBox
-import app.lawnchair.ui.preferences.components.DummyLauncherLayout
-import app.lawnchair.ui.preferences.components.WallpaperPreview
-import app.lawnchair.ui.preferences.components.WithWallpaper
-import app.lawnchair.ui.preferences.components.controls.ListPreference
-import app.lawnchair.ui.preferences.components.controls.ListPreferenceEntry
-import app.lawnchair.ui.preferences.components.controls.SwitchPreference
-import app.lawnchair.ui.preferences.components.invariantDeviceProfile
-import app.lawnchair.ui.preferences.components.layout.Chip
-import app.lawnchair.ui.preferences.components.layout.NestedScrollStretch
-import app.lawnchair.ui.preferences.components.layout.PreferenceGroup
-import app.lawnchair.ui.preferences.components.layout.PreferenceLayout
-import app.lawnchair.ui.theme.preferenceGroupColor
-import app.lawnchair.util.Constants
-import app.lawnchair.util.getThemedIconPacksInstalled
-import app.lawnchair.util.isPackageInstalled
+import com.mylauncher.preferences.PreferenceAdapter
+import com.mylauncher.preferences.getAdapter
+import com.mylauncher.preferences.preferenceManager
+import com.mylauncher.ui.preferences.LocalPreferenceInteractor
+import com.mylauncher.ui.preferences.components.DummyLauncherBox
+import com.mylauncher.ui.preferences.components.DummyLauncherLayout
+import com.mylauncher.ui.preferences.components.WallpaperPreview
+import com.mylauncher.ui.preferences.components.WithWallpaper
+import com.mylauncher.ui.preferences.components.controls.ListPreference
+import com.mylauncher.ui.preferences.components.controls.ListPreferenceEntry
+import com.mylauncher.ui.preferences.components.controls.SwitchPreference
+import com.mylauncher.ui.preferences.components.invariantDeviceProfile
+import com.mylauncher.ui.preferences.components.layout.Chip
+import com.mylauncher.ui.preferences.components.layout.NestedScrollStretch
+import com.mylauncher.ui.preferences.components.layout.PreferenceGroup
+import com.mylauncher.ui.preferences.components.layout.PreferenceLayout
+import com.mylauncher.ui.theme.preferenceGroupColor
+import com.mylauncher.util.Constants
+import com.mylauncher.util.getThemedIconPacksInstalled
+import com.mylauncher.util.isPackageInstalled
 import com.android.launcher3.R
 import com.google.accompanist.drawablepainter.rememberDrawablePainter
 import kotlinx.coroutines.launch

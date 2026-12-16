@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package app.lawnchair.ui.preferences.destinations
+package com.mylauncher.ui.preferences.destinations
 
 import android.content.Context
 import androidx.compose.foundation.Canvas
@@ -47,18 +47,18 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import app.lawnchair.icons.shape.IconShape
-import app.lawnchair.icons.shape.IconShapeManager
-import app.lawnchair.preferences.PreferenceAdapter
-import app.lawnchair.preferences.getAdapter
-import app.lawnchair.preferences2.asState
-import app.lawnchair.preferences2.preferenceManager2
-import app.lawnchair.ui.preferences.LocalNavController
-import app.lawnchair.ui.preferences.components.controls.ListPreferenceEntry
-import app.lawnchair.ui.preferences.components.layout.PreferenceGroup
-import app.lawnchair.ui.preferences.components.layout.PreferenceLayout
-import app.lawnchair.ui.preferences.components.layout.PreferenceTemplate
-import app.lawnchair.ui.preferences.navigation.GeneralCustomIconShapeCreator
+import com.mylauncher.icons.shape.IconShape
+import com.mylauncher.icons.shape.IconShapeManager
+import com.mylauncher.preferences.PreferenceAdapter
+import com.mylauncher.preferences.getAdapter
+import com.mylauncher.preferences2.asState
+import com.mylauncher.preferences2.preferenceManager2
+import com.mylauncher.ui.preferences.LocalNavController
+import com.mylauncher.ui.preferences.components.controls.ListPreferenceEntry
+import com.mylauncher.ui.preferences.components.layout.PreferenceGroup
+import com.mylauncher.ui.preferences.components.layout.PreferenceLayout
+import com.mylauncher.ui.preferences.components.layout.PreferenceTemplate
+import com.mylauncher.ui.preferences.navigation.GeneralCustomIconShapeCreator
 import com.android.launcher3.R
 
 /**

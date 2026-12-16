@@ -1,4 +1,4 @@
-package app.lawnchair.views
+package com.mylauncher.views
 
 import android.annotation.SuppressLint
 import android.appwidget.AppWidgetProviderInfo

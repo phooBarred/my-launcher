@@ -1,4 +1,10 @@
-package app.lawnchair.icons
+package com.mylauncher.icons
+
+import app.lawnchair.icons.shouldTransparentBGIcons
+import app.lawnchair.icons.shouldTintIconPackBackgrounds
+import app.lawnchair.icons.isThemedIconsEnabled
+import app.lawnchair.icons.ClockMetadata
+import app.lawnchair.icons.CustomAdaptiveIconDrawable
 
 import android.annotation.SuppressLint
 import android.content.BroadcastReceiver
@@ -25,12 +31,12 @@ import android.os.UserManager
 import android.util.ArrayMap
 import android.util.Log
 import androidx.core.content.getSystemService
-import app.lawnchair.data.iconoverride.IconOverrideRepository
-import app.lawnchair.preferences.PreferenceManager
-import app.lawnchair.util.Constants.LAWNICONS_PACKAGE_NAME
-import app.lawnchair.util.MultiSafeCloseable
-import app.lawnchair.util.getPackageVersionCode
-import app.lawnchair.util.isPackageInstalled
+import com.mylauncher.data.iconoverride.IconOverrideRepository
+import com.mylauncher.preferences.PreferenceManager
+import com.mylauncher.util.Constants.LAWNICONS_PACKAGE_NAME
+import com.mylauncher.util.MultiSafeCloseable
+import com.mylauncher.util.getPackageVersionCode
+import com.mylauncher.util.isPackageInstalled
 import com.android.launcher3.BuildConfig
 import com.android.launcher3.R
 import com.android.launcher3.Utilities

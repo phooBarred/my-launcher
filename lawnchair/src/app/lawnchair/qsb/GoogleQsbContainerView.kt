@@ -1,4 +1,4 @@
-package app.lawnchair.qsb
+package com.mylauncher.qsb
 
 import android.content.Context
 import android.util.AttributeSet

@@ -1,4 +1,4 @@
-﻿package app.lawnchair.data.folder
+﻿package com.mylauncher.data.folder
 
 import androidx.room.ColumnInfo
 import androidx.room.Entity

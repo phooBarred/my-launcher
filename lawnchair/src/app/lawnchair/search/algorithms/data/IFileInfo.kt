@@ -1,12 +1,12 @@
-package app.lawnchair.search.algorithms.data
+package com.mylauncher.search.algorithms.data
 
 import android.annotation.DrawableRes
-import app.lawnchair.util.androidPkgTypes
-import app.lawnchair.util.archiveFileTypes
-import app.lawnchair.util.audioFileTypes
-import app.lawnchair.util.documentFileTypes
-import app.lawnchair.util.imageFileTypes
-import app.lawnchair.util.videoFileTypes
+import com.mylauncher.util.androidPkgTypes
+import com.mylauncher.util.archiveFileTypes
+import com.mylauncher.util.audioFileTypes
+import com.mylauncher.util.documentFileTypes
+import com.mylauncher.util.imageFileTypes
+import com.mylauncher.util.videoFileTypes
 import com.android.launcher3.R
 
 sealed interface IFileInfo {

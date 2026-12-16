@@ -1,4 +1,4 @@
-package app.lawnchair
+package com.mylauncher
 
 import android.graphics.Insets
 import android.os.Build

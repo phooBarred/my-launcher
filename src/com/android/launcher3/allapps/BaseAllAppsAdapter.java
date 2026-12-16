@@ -248,6 +248,7 @@ public abstract class BaseAllAppsAdapter<T extends Context & ActivityContext> ex
                         : R.layout.all_apps_icon_twoline;
                 BubbleTextView icon = (BubbleTextView) mLayoutInflater.inflate(
                         layout, parent, false);
+                icon.setCenterVertically(true);
                 icon.setLongPressTimeoutFactor(1f);
                 icon.setOnFocusChangeListener(mIconFocusListener);
                 icon.setOnClickListener(mOnIconClickListener);
@@ -272,9 +273,8 @@ public abstract class BaseAllAppsAdapter<T extends Context & ActivityContext> ex
                         R.layout.private_space_header, parent, false));
             case VIEW_TYPE_FOLDER:
                 FrameLayout fl = new FrameLayout(mActivityContext);
-                ViewGroup.MarginLayoutParams lp = new ViewGroup.MarginLayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT,
-                    ViewGroup.LayoutParams.WRAP_CONTENT);
+                fl.setLayoutParams(new RecyclerView.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                        mActivityContext.getDeviceProfile().allAppsCellHeightPx));
                 return new ViewHolder(fl);
             default:
                 if (mAdapterProvider.isViewSupported(viewType)) {

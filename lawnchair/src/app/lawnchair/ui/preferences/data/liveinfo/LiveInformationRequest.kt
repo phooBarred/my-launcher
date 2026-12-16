@@ -1,8 +1,8 @@
-package app.lawnchair.ui.preferences.data.liveinfo
+package com.mylauncher.ui.preferences.data.liveinfo
 
 import android.util.Log
-import app.lawnchair.ui.preferences.data.liveinfo.model.LiveInformation
-import app.lawnchair.util.kotlinxJson
+import com.mylauncher.ui.preferences.data.liveinfo.model.LiveInformation
+import com.mylauncher.util.kotlinxJson
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json

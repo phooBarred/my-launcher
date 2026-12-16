@@ -1,4 +1,4 @@
-package app.lawnchair.theme.drawable
+package com.mylauncher.theme.drawable
 
 import android.content.res.ColorStateList
 import android.graphics.drawable.Drawable
@@ -8,7 +8,7 @@ import android.graphics.drawable.LayerDrawable
 import android.graphics.drawable.RippleDrawable
 import android.graphics.drawable.StateListDrawable
 import androidx.appcompat.content.res.AppCompatResources
-import app.lawnchair.theme.color.tokens.ColorTokens
+import com.mylauncher.theme.color.tokens.ColorTokens
 import com.android.launcher3.R
 
 object DrawableTokens {

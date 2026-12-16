@@ -176,7 +176,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 
-import app.lawnchair.compat.LawnchairQuickstepCompat;
+import com.mylauncher.compat.LawnchairQuickstepCompat;
 
 /**
  * Manages the opening and closing app transitions from Launcher

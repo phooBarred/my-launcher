@@ -1,4 +1,4 @@
-package app.lawnchair.ui.preferences.components.colorpreference.pickers
+package com.mylauncher.ui.preferences.components.colorpreference.pickers
 
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -53,19 +53,19 @@ import androidx.compose.ui.unit.sp
 import androidx.core.graphics.blue
 import androidx.core.graphics.green
 import androidx.core.graphics.red
-import app.lawnchair.theme.color.ColorOption
-import app.lawnchair.ui.preferences.components.colorpreference.HsbColorSlider
-import app.lawnchair.ui.preferences.components.colorpreference.HsbSliderType
-import app.lawnchair.ui.preferences.components.colorpreference.RgbColorSlider
-import app.lawnchair.ui.preferences.components.colorpreference.colorStringToIntColor
-import app.lawnchair.ui.preferences.components.colorpreference.hsvValuesToIntColor
-import app.lawnchair.ui.preferences.components.colorpreference.intColorToColorString
-import app.lawnchair.ui.preferences.components.colorpreference.intColorToHsvColorArray
-import app.lawnchair.ui.preferences.components.layout.Chip
-import app.lawnchair.ui.preferences.components.layout.ClickableIcon
-import app.lawnchair.ui.preferences.components.layout.DividerColumn
-import app.lawnchair.ui.preferences.components.layout.PreferenceGroup
-import app.lawnchair.util.requireSystemService
+import com.mylauncher.theme.color.ColorOption
+import com.mylauncher.ui.preferences.components.colorpreference.HsbColorSlider
+import com.mylauncher.ui.preferences.components.colorpreference.HsbSliderType
+import com.mylauncher.ui.preferences.components.colorpreference.RgbColorSlider
+import com.mylauncher.ui.preferences.components.colorpreference.colorStringToIntColor
+import com.mylauncher.ui.preferences.components.colorpreference.hsvValuesToIntColor
+import com.mylauncher.ui.preferences.components.colorpreference.intColorToColorString
+import com.mylauncher.ui.preferences.components.colorpreference.intColorToHsvColorArray
+import com.mylauncher.ui.preferences.components.layout.Chip
+import com.mylauncher.ui.preferences.components.layout.ClickableIcon
+import com.mylauncher.ui.preferences.components.layout.DividerColumn
+import com.mylauncher.ui.preferences.components.layout.PreferenceGroup
+import com.mylauncher.util.requireSystemService
 import com.android.launcher3.R
 import kotlinx.coroutines.launch
 

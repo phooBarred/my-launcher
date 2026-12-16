@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package app.lawnchair.util
+package com.mylauncher.util
 
 import android.annotation.SuppressLint
 import android.app.AlarmManager
@@ -44,10 +44,10 @@ import android.widget.TextView
 import androidx.core.graphics.ColorUtils
 import androidx.core.graphics.createBitmap
 import androidx.core.os.UserManagerCompat
-import app.lawnchair.preferences.PreferenceManager
-import app.lawnchair.preferences2.PreferenceManager2
-import app.lawnchair.theme.color.ColorOption
-import app.lawnchair.theme.color.tokens.ColorTokens
+import com.mylauncher.preferences.PreferenceManager
+import com.mylauncher.preferences2.PreferenceManager2
+import com.mylauncher.theme.color.ColorOption
+import com.mylauncher.theme.color.tokens.ColorTokens
 import com.android.launcher3.R
 import com.android.launcher3.Utilities
 import com.android.launcher3.util.Executors.MAIN_EXECUTOR

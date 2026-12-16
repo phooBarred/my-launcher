@@ -1,8 +1,8 @@
-package app.lawnchair.qsb.providers
+package com.mylauncher.qsb.providers
 
-import app.lawnchair.animateToAllApps
-import app.lawnchair.preferences.PreferenceManager
-import app.lawnchair.qsb.ThemingMethod
+import com.mylauncher.animateToAllApps
+import com.mylauncher.preferences.PreferenceManager
+import com.mylauncher.qsb.ThemingMethod
 import com.android.launcher3.Launcher
 import com.android.launcher3.R
 

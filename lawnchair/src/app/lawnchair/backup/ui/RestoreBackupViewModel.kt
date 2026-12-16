@@ -1,4 +1,4 @@
-package app.lawnchair.backup.ui
+package com.mylauncher.backup.ui
 
 import android.app.Application
 import android.net.Uri
@@ -6,7 +6,7 @@ import android.util.Log
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
-import app.lawnchair.backup.LawnchairBackup
+import com.mylauncher.backup.LawnchairBackup
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.map
@@ -67,7 +67,7 @@ class RestoreBackupViewModel(
             try {
                 val backup = LawnchairBackup(getApplication(), backupUri)
                 backup.readInfoAndPreview()
-                setBackupContents(backup.info.contents)
+                setBackupContents(backup.info.contents and LawnchairBackup.INCLUDE_LAYOUT_AND_SETTINGS)
                 viewModelState.update { it.copy(backup = backup) }
             } catch (t: Throwable) {
                 Log.e("RestoreBackupViewModel", "failed to parse backup", t)

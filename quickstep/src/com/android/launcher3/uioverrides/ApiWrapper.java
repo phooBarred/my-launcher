@@ -30,7 +30,7 @@ import com.android.quickstep.util.FadeOutRemoteTransition;
 import java.util.Collections;
 import java.util.Map;
 
-import app.lawnchair.util.LawnchairUtilsKt;
+import com.mylauncher.util.LawnchairUtilsKt;
 
 /**
  * A wrapper for the hidden API calls

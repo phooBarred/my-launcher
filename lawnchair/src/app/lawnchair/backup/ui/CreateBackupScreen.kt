@@ -1,4 +1,4 @@
-package app.lawnchair.backup.ui
+package com.mylauncher.backup.ui
 
 import android.app.Activity
 import android.app.WallpaperManager
@@ -35,20 +35,20 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import app.lawnchair.backup.LawnchairBackup
-import app.lawnchair.ui.preferences.LocalIsExpandedScreen
-import app.lawnchair.ui.preferences.LocalNavController
-import app.lawnchair.ui.preferences.components.DummyLauncherBox
-import app.lawnchair.ui.preferences.components.WallpaperAccessPermissionDialog
-import app.lawnchair.ui.preferences.components.WallpaperPreview
-import app.lawnchair.ui.preferences.components.WithWallpaper
-import app.lawnchair.ui.preferences.components.controls.FlagSwitchPreference
-import app.lawnchair.ui.preferences.components.layout.PreferenceGroup
-import app.lawnchair.ui.preferences.components.layout.PreferenceLayout
-import app.lawnchair.util.BackHandler
-import app.lawnchair.util.FileAccessState
-import app.lawnchair.util.hasFlag
-import app.lawnchair.util.removeFlag
+import com.mylauncher.backup.LawnchairBackup
+import com.mylauncher.ui.preferences.LocalIsExpandedScreen
+import com.mylauncher.ui.preferences.LocalNavController
+import com.mylauncher.ui.preferences.components.DummyLauncherBox
+import com.mylauncher.ui.preferences.components.WallpaperAccessPermissionDialog
+import com.mylauncher.ui.preferences.components.WallpaperPreview
+import com.mylauncher.ui.preferences.components.WithWallpaper
+import com.mylauncher.ui.preferences.components.controls.FlagSwitchPreference
+import com.mylauncher.ui.preferences.components.layout.PreferenceGroup
+import com.mylauncher.ui.preferences.components.layout.PreferenceLayout
+import com.mylauncher.util.BackHandler
+import com.mylauncher.util.FileAccessState
+import com.mylauncher.util.hasFlag
+import com.mylauncher.util.removeFlag
 import com.android.launcher3.R
 import kotlinx.coroutines.launch
 

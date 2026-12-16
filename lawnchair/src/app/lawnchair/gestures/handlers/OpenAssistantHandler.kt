@@ -1,4 +1,4 @@
-package app.lawnchair.gestures.handlers
+package com.mylauncher.gestures.handlers
 
 import android.content.ComponentName
 import android.content.Context
@@ -6,7 +6,7 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.provider.Settings
 import android.util.Log
-import app.lawnchair.LawnchairLauncher
+import com.mylauncher.LawnchairLauncher
 
 class OpenAssistantHandler(context: Context) : GestureHandler(context) {
 

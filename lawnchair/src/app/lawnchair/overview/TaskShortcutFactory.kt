@@ -1,3 +1,3 @@
-package app.lawnchair.overview
+package com.mylauncher.overview
 
 object TaskShortcutFactory

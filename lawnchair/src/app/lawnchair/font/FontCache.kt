@@ -15,7 +15,7 @@
  *     along with Lawnchair Launcher.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-package app.lawnchair.font
+package com.mylauncher.font
 
 import android.content.Context
 import android.content.res.AssetManager
@@ -30,10 +30,10 @@ import androidx.compose.ui.text.googlefonts.GoogleFont as ComposeGoogleFont
 import androidx.core.content.res.ResourcesCompat
 import androidx.core.provider.FontRequest
 import androidx.core.provider.FontsContractCompat
-import app.lawnchair.font.googlefonts.GoogleFontsListing
-import app.lawnchair.util.getDisplayName
-import app.lawnchair.util.subscribeFiles
-import app.lawnchair.util.uiHelperHandler
+import com.mylauncher.font.googlefonts.GoogleFontsListing
+import com.mylauncher.util.getDisplayName
+import com.mylauncher.util.subscribeFiles
+import com.mylauncher.util.uiHelperHandler
 import com.android.launcher3.R
 import com.android.launcher3.util.MainThreadInitializedObject
 import com.android.launcher3.util.SafeCloseable

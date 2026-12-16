@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package app.lawnchair;
+package com.mylauncher;
 
 import android.app.WallpaperColors;
 import android.content.Context;
@@ -30,8 +30,8 @@ import com.android.launcher3.widget.LocalColorExtractor;
 
 import java.util.Map;
 
-import app.lawnchair.theme.ThemeProvider;
-import app.lawnchair.theme.color.AndroidColor;
+import com.mylauncher.theme.ThemeProvider;
+import com.mylauncher.theme.color.AndroidColor;
 import dev.kdrag0n.colorkt.Color;
 import dev.kdrag0n.monet.theme.ColorScheme;
 

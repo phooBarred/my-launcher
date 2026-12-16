@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package app.lawnchair.gestures.handlers
+package com.mylauncher.gestures.handlers
 
 import android.accessibilityservice.AccessibilityService
 import android.annotation.TargetApi
@@ -36,11 +36,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import app.lawnchair.LawnchairLauncher
-import app.lawnchair.lawnchairApp
-import app.lawnchair.ui.ModalBottomSheetContent
-import app.lawnchair.util.requireSystemService
-import app.lawnchair.views.ComposeBottomSheet
+import com.mylauncher.LawnchairLauncher
+import com.mylauncher.lawnchairApp
+import com.mylauncher.ui.ModalBottomSheetContent
+import com.mylauncher.util.requireSystemService
+import com.mylauncher.views.ComposeBottomSheet
 import com.android.launcher3.R
 import com.android.launcher3.Utilities
 import com.topjohnwu.superuser.Shell

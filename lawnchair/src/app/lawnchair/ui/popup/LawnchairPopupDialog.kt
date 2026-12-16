@@ -1,4 +1,4 @@
-package app.lawnchair.ui.popup
+package com.mylauncher.ui.popup
 
 import android.content.Context
 import android.util.AttributeSet

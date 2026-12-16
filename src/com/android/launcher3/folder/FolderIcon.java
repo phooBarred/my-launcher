@@ -204,7 +204,7 @@ public class FolderIcon extends FrameLayout implements FolderListener, FloatingI
 
         icon.setClipToPadding(false);
         icon.mFolderName = icon.findViewById(R.id.folder_icon_name);
-        icon.mFolderName.setText(folderInfo.title);
+        icon.mFolderName.applyTitle(folderInfo.title);
         icon.mFolderName.setCompoundDrawablePadding(0);
         FrameLayout.LayoutParams lp = (FrameLayout.LayoutParams) icon.mFolderName.getLayoutParams();
         if (folderInfo.container == ItemInfo.NO_ID) {
@@ -214,6 +214,9 @@ public class FolderIcon extends FrameLayout implements FolderListener, FloatingI
             lp.topMargin = grid.iconSizePx + grid.iconDrawablePaddingPx;
         }
 
+        if (folderInfo.container == ItemInfo.NO_ID) {
+            icon.setOnLongClickListener(v -> com.mylauncher.DrawerDrag.copyToHome(icon, folderInfo));
+        }
         icon.setTag(folderInfo);
         icon.setOnClickListener(activity.getItemOnClickListener());
         icon.mInfo = folderInfo;
@@ -654,14 +657,16 @@ public class FolderIcon extends FrameLayout implements FolderListener, FloatingI
 
     @Override
     protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
-        boolean shouldCenterIcon = mActivity.getDeviceProfile().iconCenterVertically;
-        if (shouldCenterIcon) {
-            int iconSize = mActivity.getDeviceProfile().iconSizePx;
+        if (mActivity.getDeviceProfile().iconCenterVertically || isInAppDrawer()) {
+            int top = ((FrameLayout.LayoutParams) mFolderName.getLayoutParams()).topMargin;
             Paint.FontMetrics fm = mFolderName.getPaint().getFontMetrics();
-            int cellHeightPx = iconSize + mFolderName.getCompoundDrawablePadding()
-                    + (int) Math.ceil(fm.bottom - fm.top);
-            setPadding(getPaddingLeft(), (MeasureSpec.getSize(heightMeasureSpec)
-                    - cellHeightPx) / 2, getPaddingRight(), getPaddingBottom());
+            boolean wrap = isInAppDrawer()
+                    ? com.android.launcher3.config.FeatureFlags.twoLineAllApps(getContext())
+                    : com.android.launcher3.config.FeatureFlags.twoLineHome(getContext());
+            int required = top + (int) Math.ceil(fm.bottom - fm.top)
+                    + (wrap ? mFolderName.getLineHeight() : 0);
+            setPadding(getPaddingLeft(), Math.max(0, (MeasureSpec.getSize(heightMeasureSpec)
+                    - required) / 2), getPaddingRight(), getPaddingBottom());
         }
         super.onMeasure(widthMeasureSpec, heightMeasureSpec);
     }
@@ -737,7 +742,7 @@ public class FolderIcon extends FrameLayout implements FolderListener, FloatingI
 
     @Override
     public void onTitleChanged(CharSequence title) {
-        mFolderName.setText(title);
+        mFolderName.applyTitle(title);
         setContentDescription(getAccessiblityTitle(title));
     }
 

@@ -14,10 +14,10 @@
  * limitations under the License.
  */
 
-package app.lawnchair.preferences2
+package com.mylauncher.preferences2
 
 import android.content.Context
-import app.lawnchair.LawnchairLauncher
+import com.mylauncher.LawnchairLauncher
 import com.android.launcher3.InvariantDeviceProfile
 import com.android.launcher3.LauncherAppState
 import com.android.quickstep.TouchInteractionService

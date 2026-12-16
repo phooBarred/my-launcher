@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package app.lawnchair.ui.preferences.about.acknowledgements
+package com.mylauncher.ui.preferences.about.acknowledgements
 
 import kotlinx.serialization.Serializable
 

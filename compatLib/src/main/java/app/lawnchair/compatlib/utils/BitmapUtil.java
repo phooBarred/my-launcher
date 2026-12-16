@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package app.lawnchair.compatlib.utils;
+package com.mylauncher.compatlib.utils;
 
 import android.graphics.Bitmap;
 import android.graphics.ColorSpace;

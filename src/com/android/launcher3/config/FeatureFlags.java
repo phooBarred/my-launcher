@@ -30,7 +30,7 @@ import com.patrykmichalik.opto.core.PreferenceExtensionsKt;
 import com.android.launcher3.BuildConfig;
 import com.android.launcher3.Flags;
 
-import app.lawnchair.preferences2.PreferenceManager2;
+import com.mylauncher.preferences2.PreferenceManager2;
 
 /**
  * Defines a set of flags used to control various launcher behaviors.
@@ -77,6 +77,10 @@ public final class FeatureFlags {
         public static boolean showMaterialUPopup(Context context) {
                 PreferenceManager2 preferenceManager2 = PreferenceManager2.getInstance(context);
                 return PreferenceExtensionsKt.firstBlocking(preferenceManager2.getEnableMaterialUPopUp());
+        }
+
+        public static boolean twoLineHome(Context context) {
+                return PreferenceExtensionsKt.firstBlocking(PreferenceManager2.getInstance(context).getTwoLineHome());
         }
 
         public static boolean twoLineAllApps(Context context) {

@@ -1,13 +1,13 @@
-package app.lawnchair.search
+package com.mylauncher.search
 
 import android.util.SparseIntArray
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.core.util.contains
-import app.lawnchair.allapps.views.SearchItemDecorator
-import app.lawnchair.allapps.views.SearchResultView
-import app.lawnchair.search.adapter.SearchAdapterItem
+import com.mylauncher.allapps.views.SearchItemDecorator
+import com.mylauncher.allapps.views.SearchResultView
+import com.mylauncher.search.adapter.SearchAdapterItem
 import com.android.app.search.LayoutType
 import com.android.launcher3.DeviceProfile
 import com.android.launcher3.R

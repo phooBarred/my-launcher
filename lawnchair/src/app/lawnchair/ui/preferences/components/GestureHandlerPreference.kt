@@ -1,4 +1,4 @@
-package app.lawnchair.ui.preferences.components
+package com.mylauncher.ui.preferences.components
 
 import android.R as AndroidR
 import android.app.Activity
@@ -24,15 +24,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import app.lawnchair.gestures.config.GestureHandlerConfig
-import app.lawnchair.gestures.config.GestureHandlerOption
-import app.lawnchair.gestures.type.GestureType
-import app.lawnchair.preferences.PreferenceAdapter
-import app.lawnchair.preferences2.preferenceManager2
-import app.lawnchair.ui.ModalBottomSheetContent
-import app.lawnchair.ui.preferences.components.layout.PreferenceDivider
-import app.lawnchair.ui.preferences.components.layout.PreferenceTemplate
-import app.lawnchair.ui.util.LocalBottomSheetHandler
+import com.mylauncher.gestures.config.GestureHandlerConfig
+import com.mylauncher.gestures.config.GestureHandlerOption
+import com.mylauncher.gestures.type.GestureType
+import com.mylauncher.preferences.PreferenceAdapter
+import com.mylauncher.preferences2.preferenceManager2
+import com.mylauncher.ui.ModalBottomSheetContent
+import com.mylauncher.ui.preferences.components.layout.PreferenceDivider
+import com.mylauncher.ui.preferences.components.layout.PreferenceTemplate
+import com.mylauncher.ui.util.LocalBottomSheetHandler
 import com.android.launcher3.util.ComponentKey
 import com.patrykmichalik.opto.core.firstBlocking
 import kotlinx.coroutines.launch

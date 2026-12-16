@@ -1,4 +1,4 @@
-package app.lawnchair.ui.preferences.destinations
+package com.mylauncher.ui.preferences.destinations
 
 import android.app.Activity
 import android.content.Intent
@@ -11,17 +11,17 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.core.graphics.drawable.toBitmap
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import app.lawnchair.data.iconoverride.IconOverrideRepository
-import app.lawnchair.icons.IconPickerItem
-import app.lawnchair.ui.preferences.LocalNavController
-import app.lawnchair.ui.preferences.LocalPreferenceInteractor
-import app.lawnchair.ui.preferences.components.AppItem
-import app.lawnchair.ui.preferences.components.controls.ClickablePreference
-import app.lawnchair.ui.preferences.components.layout.PreferenceLayoutLazyColumn
-import app.lawnchair.ui.preferences.components.layout.preferenceGroupItems
-import app.lawnchair.ui.preferences.navigation.IconPicker
-import app.lawnchair.ui.util.OnResult
-import app.lawnchair.util.requireSystemService
+import com.mylauncher.data.iconoverride.IconOverrideRepository
+import com.mylauncher.icons.IconPickerItem
+import com.mylauncher.ui.preferences.LocalNavController
+import com.mylauncher.ui.preferences.LocalPreferenceInteractor
+import com.mylauncher.ui.preferences.components.AppItem
+import com.mylauncher.ui.preferences.components.controls.ClickablePreference
+import com.mylauncher.ui.preferences.components.layout.PreferenceLayoutLazyColumn
+import com.mylauncher.ui.preferences.components.layout.preferenceGroupItems
+import com.mylauncher.ui.preferences.navigation.IconPicker
+import com.mylauncher.ui.util.OnResult
+import com.mylauncher.util.requireSystemService
 import com.android.launcher3.LauncherAppState
 import com.android.launcher3.R
 import com.android.launcher3.util.ComponentKey

@@ -1,9 +1,9 @@
-package app.lawnchair.views
+package com.mylauncher.views
 
 import android.content.Context
 import android.graphics.Color
 import android.util.AttributeSet
-import app.lawnchair.preferences.PreferenceManager
+import com.mylauncher.preferences.PreferenceManager
 import com.android.launcher3.R
 import com.android.launcher3.util.SystemUiController
 import com.android.launcher3.util.Themes

@@ -1,13 +1,13 @@
-package app.lawnchair.deck
+package com.mylauncher.deck
 
 import android.content.Context
 import android.util.Log
-import app.lawnchair.LawnchairLauncher
-import app.lawnchair.flowerpot.Flowerpot
-import app.lawnchair.launcher
-import app.lawnchair.launcherNullable
-import app.lawnchair.util.categorizeAppsWithSystemAndGoogle
-import app.lawnchair.util.restartLauncher
+import com.mylauncher.LawnchairLauncher
+import com.mylauncher.flowerpot.Flowerpot
+import com.mylauncher.launcher
+import com.mylauncher.launcherNullable
+import com.mylauncher.util.categorizeAppsWithSystemAndGoogle
+import com.mylauncher.util.restartLauncher
 import com.android.launcher3.InvariantDeviceProfile
 import com.android.launcher3.LauncherAppState
 import com.android.launcher3.LauncherSettings

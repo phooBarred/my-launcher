@@ -1,4 +1,4 @@
-package app.lawnchair.ui.preferences.about
+package com.mylauncher.ui.preferences.about
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth

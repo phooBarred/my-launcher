@@ -1,17 +1,17 @@
-package app.lawnchair.compat
+package com.mylauncher.compat
 
 import android.os.Build
 import androidx.annotation.ChecksSdkIntAtLeast
-import app.lawnchair.compatlib.ActivityManagerCompat
-import app.lawnchair.compatlib.ActivityOptionsCompat
-import app.lawnchair.compatlib.QuickstepCompatFactory
-import app.lawnchair.compatlib.RemoteTransitionCompat
-import app.lawnchair.compatlib.eleven.QuickstepCompatFactoryVR
-import app.lawnchair.compatlib.fifteen.QuickstepCompatFactoryVV
-import app.lawnchair.compatlib.fourteen.QuickstepCompatFactoryVU
-import app.lawnchair.compatlib.ten.QuickstepCompatFactoryVQ
-import app.lawnchair.compatlib.thirteen.QuickstepCompatFactoryVT
-import app.lawnchair.compatlib.twelve.QuickstepCompatFactoryVS
+import com.mylauncher.compatlib.ActivityManagerCompat
+import com.mylauncher.compatlib.ActivityOptionsCompat
+import com.mylauncher.compatlib.QuickstepCompatFactory
+import com.mylauncher.compatlib.RemoteTransitionCompat
+import com.mylauncher.compatlib.eleven.QuickstepCompatFactoryVR
+import com.mylauncher.compatlib.fifteen.QuickstepCompatFactoryVV
+import com.mylauncher.compatlib.fourteen.QuickstepCompatFactoryVU
+import com.mylauncher.compatlib.ten.QuickstepCompatFactoryVQ
+import com.mylauncher.compatlib.thirteen.QuickstepCompatFactoryVT
+import com.mylauncher.compatlib.twelve.QuickstepCompatFactoryVS
 
 object LawnchairQuickstepCompat {
 

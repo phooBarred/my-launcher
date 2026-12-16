@@ -1,10 +1,10 @@
-package app.lawnchair.theme.color
+package com.mylauncher.theme.color
 
 import android.graphics.Color
 import androidx.compose.ui.res.stringResource
-import app.lawnchair.ui.preferences.components.colorpreference.ColorPreferenceEntry
-import app.lawnchair.ui.theme.getSystemAccent
-import app.lawnchair.wallpaper.WallpaperManagerCompat
+import com.mylauncher.ui.preferences.components.colorpreference.ColorPreferenceEntry
+import com.mylauncher.ui.theme.getSystemAccent
+import com.mylauncher.wallpaper.WallpaperManagerCompat
 import com.android.launcher3.R
 import com.android.launcher3.Utilities
 

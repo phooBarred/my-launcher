@@ -14,9 +14,9 @@
  * limitations under the License.
  */
 
-package app.lawnchair.ui.preferences
+package com.mylauncher.ui.preferences
 
-import app.lawnchair.ui.preferences.destinations.IconPackInfo
+import com.mylauncher.ui.preferences.destinations.IconPackInfo
 import kotlinx.coroutines.flow.StateFlow
 
 sealed interface PreferenceInteractor {

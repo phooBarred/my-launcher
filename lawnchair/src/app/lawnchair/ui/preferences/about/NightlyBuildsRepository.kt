@@ -1,4 +1,4 @@
-package app.lawnchair.ui.preferences.about
+package com.mylauncher.ui.preferences.about
 
 import android.content.Context
 import android.content.Intent

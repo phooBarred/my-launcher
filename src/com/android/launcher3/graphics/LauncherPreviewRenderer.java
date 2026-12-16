@@ -112,15 +112,15 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentLinkedQueue;
 
-import app.lawnchair.DeviceProfileOverrides;
-import app.lawnchair.data.iconoverride.IconOverrideRepository;
-import app.lawnchair.font.FontCache;
-import app.lawnchair.font.FontManager;
-import app.lawnchair.icons.IconPackProvider;
-import app.lawnchair.preferences.PreferenceManager;
-import app.lawnchair.preferences2.PreferenceManager2;
-import app.lawnchair.smartspace.provider.SmartspaceProvider;
-import app.lawnchair.theme.ThemeProvider;
+import com.mylauncher.DeviceProfileOverrides;
+import com.mylauncher.data.iconoverride.IconOverrideRepository;
+import com.mylauncher.font.FontCache;
+import com.mylauncher.font.FontManager;
+import com.mylauncher.icons.IconPackProvider;
+import com.mylauncher.preferences.PreferenceManager;
+import com.mylauncher.preferences2.PreferenceManager2;
+import com.mylauncher.smartspace.provider.SmartspaceProvider;
+import com.mylauncher.theme.ThemeProvider;
 
 /**
  * Utility class for generating the preview of Launcher for a given

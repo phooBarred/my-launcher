@@ -1,7 +1,7 @@
-package app.lawnchair.ui.preferences.navigation
+package com.mylauncher.ui.preferences.navigation
 
-import app.lawnchair.ui.preferences.components.search.SearchProviderId
-import app.lawnchair.ui.preferences.destinations.SearchRoute
+import com.mylauncher.ui.preferences.components.search.SearchProviderId
+import com.mylauncher.ui.preferences.destinations.SearchRoute
 import kotlinx.serialization.Serializable
 
 /**

@@ -1,4 +1,4 @@
-package app.lawnchair.icons
+package com.mylauncher.icons
 
 import android.annotation.SuppressLint
 import android.content.ComponentName

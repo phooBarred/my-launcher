@@ -90,8 +90,8 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.stream.IntStream;
 
-import app.lawnchair.LawnchairApp;
-import app.lawnchair.compat.LawnchairQuickstepCompat;
+import com.mylauncher.LawnchairApp;
+import com.mylauncher.compat.LawnchairQuickstepCompat;
 
 /**
  * Model delegate which loads prediction items

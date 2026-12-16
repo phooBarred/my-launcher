@@ -15,6 +15,6 @@
  *     along with Lawnchair Launcher.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-package app.lawnchair.flowerpot
+package com.mylauncher.flowerpot
 
 class FlowerpotFormatException(message: String?) : RuntimeException(message)

@@ -1,4 +1,4 @@
-package app.lawnchair.ui.preferences.components.controls
+package com.mylauncher.ui.preferences.components.controls
 
 import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.clickable
@@ -17,9 +17,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import app.lawnchair.preferences.PreferenceAdapter
-import app.lawnchair.ui.preferences.components.layout.ExpandAndShrink
-import app.lawnchair.ui.preferences.components.layout.PreferenceTemplate
+import com.mylauncher.preferences.PreferenceAdapter
+import com.mylauncher.ui.preferences.components.layout.ExpandAndShrink
+import com.mylauncher.ui.preferences.components.layout.PreferenceTemplate
 
 /**
  * A toggle to enable a list of preferences.

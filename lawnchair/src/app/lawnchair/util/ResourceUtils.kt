@@ -1,4 +1,4 @@
-package app.lawnchair.util
+package com.mylauncher.util
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember

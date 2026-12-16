@@ -1,0 +1,7 @@
+<resources>
+    <color name="my_launcher_sky">#142D48</color>
+    <string name="drawer_pages">Swipe between pages</string>
+    <string name="drawer_pages_hint">Swipe left or right to see more apps. Drag an app to a folder or up to Home.</string>
+    <string name="my_updates">Updates</string>
+    <string name="my_upstream">Based on Lawnchair 15 Beta 3 and Android Launcher3</string>
+</resources>

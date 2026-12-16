@@ -1,4 +1,4 @@
-package app.lawnchair.smartspace
+package com.mylauncher.smartspace
 
 import android.content.Context
 import android.graphics.Rect
@@ -8,11 +8,11 @@ import android.view.LayoutInflater
 import android.view.MotionEvent
 import android.view.View
 import android.widget.FrameLayout
-import app.lawnchair.LawnchairLauncher
-import app.lawnchair.launcher
-import app.lawnchair.launcherNullable
-import app.lawnchair.ui.preferences.PreferenceActivity
-import app.lawnchair.ui.preferences.navigation.Smartspace
+import com.mylauncher.LawnchairLauncher
+import com.mylauncher.launcher
+import com.mylauncher.launcherNullable
+import com.mylauncher.ui.preferences.PreferenceActivity
+import com.mylauncher.ui.preferences.navigation.Smartspace
 import com.android.launcher3.CheckLongPressHelper
 import com.android.launcher3.R
 import com.android.launcher3.logging.StatsLogManager

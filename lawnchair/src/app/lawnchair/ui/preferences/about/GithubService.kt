@@ -1,6 +1,6 @@
-package app.lawnchair.ui.preferences.about
+package com.mylauncher.ui.preferences.about
 
-import app.lawnchair.util.kotlinxJson
+import com.mylauncher.util.kotlinxJson
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import okhttp3.MediaType.Companion.toMediaType

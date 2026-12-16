@@ -15,10 +15,10 @@
  *     along with Lawnchair Launcher.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-package app.lawnchair.flowerpot.rules
+package com.mylauncher.flowerpot.rules
 
 import android.content.pm.ApplicationInfo
-import app.lawnchair.util.hasFlag
+import com.mylauncher.util.hasFlag
 import com.android.launcher3.Utilities
 
 sealed class CodeRules(vararg val args: String) {

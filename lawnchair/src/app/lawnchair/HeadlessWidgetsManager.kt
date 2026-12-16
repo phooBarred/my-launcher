@@ -1,4 +1,4 @@
-package app.lawnchair
+package com.mylauncher
 
 import android.annotation.SuppressLint
 import android.appwidget.AppWidgetHost

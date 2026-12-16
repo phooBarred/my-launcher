@@ -1,9 +1,9 @@
-package app.lawnchair.smartspace
+package com.mylauncher.smartspace
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
-import app.lawnchair.ui.preferences.PreferenceActivity
-import app.lawnchair.ui.preferences.navigation.SmartspaceWidget
+import com.mylauncher.ui.preferences.PreferenceActivity
+import com.mylauncher.ui.preferences.navigation.SmartspaceWidget
 
 class SmartspacePreferencesShortcut : ComponentActivity() {
 

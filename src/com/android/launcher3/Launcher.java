@@ -287,7 +287,7 @@ import java.util.function.Supplier;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-import app.lawnchair.LawnchairApp;
+import com.mylauncher.LawnchairApp;
 
 /**
  * Default launcher application.

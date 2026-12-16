@@ -39,7 +39,7 @@ import java.util.Set;
 import java.util.WeakHashMap;
 import java.util.function.IntConsumer;
 
-import app.lawnchair.LawnchairAppWidgetHostView;
+import com.mylauncher.LawnchairAppWidgetHostView;
 
 /**
  * Specific {@link AppWidgetHost} that creates our

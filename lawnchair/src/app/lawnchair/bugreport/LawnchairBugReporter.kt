@@ -1,13 +1,13 @@
-package app.lawnchair.bugreport
+package com.mylauncher.bugreport
 
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.content.Context
 import android.os.Build
 import android.util.Log
-import app.lawnchair.LawnchairApp
-import app.lawnchair.util.MainThreadInitializedObject
-import app.lawnchair.util.requireSystemService
+import com.mylauncher.LawnchairApp
+import com.mylauncher.util.MainThreadInitializedObject
+import com.mylauncher.util.requireSystemService
 import com.android.launcher3.BuildConfig
 import com.android.launcher3.R
 import java.io.File

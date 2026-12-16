@@ -1,4 +1,7 @@
-package app.lawnchair.icons
+package com.mylauncher.icons
+
+import app.lawnchair.icons.ClockMetadata
+import app.lawnchair.icons.ExtendedBitmapDrawable
 
 import android.annotation.SuppressLint
 import android.content.ComponentName

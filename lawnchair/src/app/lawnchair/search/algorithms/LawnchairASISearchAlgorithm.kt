@@ -1,4 +1,4 @@
-package app.lawnchair.search.algorithms
+package com.mylauncher.search.algorithms
 
 import android.app.search.Query
 import android.app.search.SearchContext
@@ -9,11 +9,11 @@ import android.content.Context
 import android.os.Bundle
 import android.os.Handler
 import androidx.core.os.bundleOf
-import app.lawnchair.compat.LawnchairQuickstepCompat
-import app.lawnchair.preferences.PreferenceChangeListener
-import app.lawnchair.preferences.PreferenceManager
-import app.lawnchair.search.adapter.SearchTargetCompat
-import app.lawnchair.util.requireSystemService
+import com.mylauncher.compat.LawnchairQuickstepCompat
+import com.mylauncher.preferences.PreferenceChangeListener
+import com.mylauncher.preferences.PreferenceManager
+import com.mylauncher.search.adapter.SearchTargetCompat
+import com.mylauncher.util.requireSystemService
 import com.android.launcher3.LauncherAppState
 import com.android.launcher3.allapps.BaseAllAppsAdapter
 import com.android.launcher3.search.SearchCallback

@@ -1,4 +1,4 @@
-package app.lawnchair.ui.preferences.destinations
+package com.mylauncher.ui.preferences.destinations
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
@@ -31,22 +31,22 @@ import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import app.lawnchair.preferences.getAdapter
-import app.lawnchair.preferences2.preferenceManager2
-import app.lawnchair.ui.popup.LauncherOptionPopupItem
-import app.lawnchair.ui.popup.LauncherOptionsPopup
-import app.lawnchair.ui.popup.toLauncherOptions
-import app.lawnchair.ui.popup.toOptionOrderString
-import app.lawnchair.ui.preferences.LocalIsExpandedScreen
-import app.lawnchair.ui.preferences.LocalNavController
-import app.lawnchair.ui.preferences.components.controls.ClickablePreference
-import app.lawnchair.ui.preferences.components.layout.PreferenceGroupHeading
-import app.lawnchair.ui.preferences.components.layout.PreferenceLayout
-import app.lawnchair.ui.preferences.components.reorderable.ReorderableDragHandle
-import app.lawnchair.ui.preferences.components.reorderable.ReorderablePreferenceGroup
-import app.lawnchair.ui.preferences.components.reorderable.ReorderableSwitchPreference
-import app.lawnchair.ui.preferences.navigation.HomeScreenPopupEditor
-import app.lawnchair.ui.theme.isSelectedThemeDark
+import com.mylauncher.preferences.getAdapter
+import com.mylauncher.preferences2.preferenceManager2
+import com.mylauncher.ui.popup.LauncherOptionPopupItem
+import com.mylauncher.ui.popup.LauncherOptionsPopup
+import com.mylauncher.ui.popup.toLauncherOptions
+import com.mylauncher.ui.popup.toOptionOrderString
+import com.mylauncher.ui.preferences.LocalIsExpandedScreen
+import com.mylauncher.ui.preferences.LocalNavController
+import com.mylauncher.ui.preferences.components.controls.ClickablePreference
+import com.mylauncher.ui.preferences.components.layout.PreferenceGroupHeading
+import com.mylauncher.ui.preferences.components.layout.PreferenceLayout
+import com.mylauncher.ui.preferences.components.reorderable.ReorderableDragHandle
+import com.mylauncher.ui.preferences.components.reorderable.ReorderablePreferenceGroup
+import com.mylauncher.ui.preferences.components.reorderable.ReorderableSwitchPreference
+import com.mylauncher.ui.preferences.navigation.HomeScreenPopupEditor
+import com.mylauncher.ui.theme.isSelectedThemeDark
 import com.android.launcher3.R
 
 @Composable

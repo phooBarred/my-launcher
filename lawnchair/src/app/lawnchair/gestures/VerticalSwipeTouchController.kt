@@ -1,10 +1,10 @@
-package app.lawnchair.gestures
+package com.mylauncher.gestures
 
 import android.graphics.PointF
 import android.view.MotionEvent
 import androidx.lifecycle.lifecycleScope
-import app.lawnchair.LawnchairLauncher
-import app.lawnchair.preferences2.PreferenceManager2
+import com.mylauncher.LawnchairLauncher
+import com.mylauncher.preferences2.PreferenceManager2
 import com.android.launcher3.AbstractFloatingView
 import com.android.launcher3.LauncherState
 import com.android.launcher3.Utilities

@@ -1,4 +1,4 @@
-package app.lawnchair.smartspace.model
+package com.mylauncher.smartspace.model
 
 import android.app.PendingIntent
 import android.content.Intent

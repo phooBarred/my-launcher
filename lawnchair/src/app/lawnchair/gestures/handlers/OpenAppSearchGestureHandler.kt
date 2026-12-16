@@ -1,7 +1,7 @@
-package app.lawnchair.gestures.handlers
+package com.mylauncher.gestures.handlers
 
 import android.content.Context
-import app.lawnchair.LawnchairLauncher
+import com.mylauncher.LawnchairLauncher
 
 class OpenAppSearchGestureHandler(context: Context) : OpenAppDrawerGestureHandler(context) {
 

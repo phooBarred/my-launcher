@@ -1,9 +1,9 @@
-package app.lawnchair.ui.popup
+package com.mylauncher.ui.popup
 
 import android.view.View
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
-import app.lawnchair.preferences2.PreferenceManager2.Companion.getInstance
+import com.mylauncher.preferences2.PreferenceManager2.Companion.getInstance
 import com.android.launcher3.Launcher
 import com.android.launcher3.R
 import com.android.launcher3.Utilities

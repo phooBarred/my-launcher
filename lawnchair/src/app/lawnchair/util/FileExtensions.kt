@@ -1,8 +1,8 @@
-package app.lawnchair.util
+package com.mylauncher.util
 
 import android.net.Uri
 import androidx.core.content.FileProvider
-import app.lawnchair.LawnchairApp
+import com.mylauncher.LawnchairApp
 import java.io.File
 import okio.FileMetadata
 import okio.FileSystem

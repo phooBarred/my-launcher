@@ -1,13 +1,13 @@
-package app.lawnchair.search.algorithms.engine.provider
+package com.mylauncher.search.algorithms.engine.provider
 
 import android.content.Context
 import android.provider.Settings
 import android.util.Log
-import app.lawnchair.preferences.PreferenceManager
-import app.lawnchair.preferences2.PreferenceManager2
-import app.lawnchair.search.algorithms.data.SettingInfo
-import app.lawnchair.search.algorithms.engine.SearchProvider
-import app.lawnchair.search.algorithms.engine.SearchResult
+import com.mylauncher.preferences.PreferenceManager
+import com.mylauncher.preferences2.PreferenceManager2
+import com.mylauncher.search.algorithms.data.SettingInfo
+import com.mylauncher.search.algorithms.engine.SearchProvider
+import com.mylauncher.search.algorithms.engine.SearchResult
 import com.patrykmichalik.opto.core.firstBlocking
 import java.lang.reflect.Modifier
 import kotlinx.coroutines.CoroutineExceptionHandler

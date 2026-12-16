@@ -45,7 +45,7 @@ import com.android.launcher3.icons.FastBitmapDrawable;
 import com.android.launcher3.icons.LauncherIcons;
 import com.android.launcher3.icons.RoundDrawableWrapper;
 
-import app.lawnchair.LawnchairAppWidgetHostView;
+import com.mylauncher.LawnchairAppWidgetHostView;
 
 /**
  * Extension of {@link DragPreviewProvider} with logic specific to pending

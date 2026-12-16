@@ -1,13 +1,13 @@
-﻿package app.lawnchair.data.wallpaper.service
+﻿package com.mylauncher.data.wallpaper.service
 
 import android.app.WallpaperManager
 import android.content.Context
 import android.graphics.drawable.BitmapDrawable
 import android.util.Log
 import androidx.core.graphics.drawable.toBitmap
-import app.lawnchair.data.AppDatabase
-import app.lawnchair.data.wallpaper.Wallpaper
-import app.lawnchair.util.bitmapToByteArray
+import com.mylauncher.data.AppDatabase
+import com.mylauncher.data.wallpaper.Wallpaper
+import com.mylauncher.util.bitmapToByteArray
 import com.android.launcher3.util.MainThreadInitializedObject
 import com.android.launcher3.util.SafeCloseable
 import java.io.File

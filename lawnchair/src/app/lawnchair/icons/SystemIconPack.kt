@@ -1,11 +1,13 @@
-package app.lawnchair.icons
+package com.mylauncher.icons
+
+import app.lawnchair.icons.ClockMetadata
 
 import android.content.ComponentName
 import android.content.Context
 import android.content.pm.LauncherApps
 import android.graphics.drawable.Drawable
 import android.os.Process
-import app.lawnchair.util.requireSystemService
+import com.mylauncher.util.requireSystemService
 import com.android.launcher3.R
 import com.android.launcher3.pm.UserCache
 import com.android.launcher3.util.ComponentKey

@@ -1,10 +1,10 @@
-package app.lawnchair.smartspace.model
+package com.mylauncher.smartspace.model
 
 import android.content.Context
 import android.os.Build
 import androidx.annotation.LayoutRes
 import androidx.annotation.StringRes
-import app.lawnchair.util.isPackageInstalledAndEnabled
+import com.mylauncher.util.isPackageInstalledAndEnabled
 import com.android.launcher3.R
 
 sealed class SmartspaceMode(

@@ -93,12 +93,12 @@ import java.text.NumberFormat;
 import java.util.HashMap;
 import java.util.Locale;
 
-import app.lawnchair.LawnchairApp;
-import app.lawnchair.font.FontManager;
-import app.lawnchair.gestures.IconGestureListener;
-import app.lawnchair.preferences.PreferenceManager;
-import app.lawnchair.preferences2.PreferenceManager2;
-import app.lawnchair.util.LawnchairUtilsKt;
+import com.mylauncher.LawnchairApp;
+import com.mylauncher.font.FontManager;
+import com.mylauncher.gestures.IconGestureListener;
+import com.mylauncher.preferences.PreferenceManager;
+import com.mylauncher.preferences2.PreferenceManager2;
+import com.mylauncher.util.LawnchairUtilsKt;
 
 /**
  * TextView that draws a bubble behind the text. We cannot use a
@@ -315,7 +315,7 @@ public class BubbleTextView extends TextView implements ItemInfoUpdateReceiver,
     protected void onFocusChanged(boolean focused, int direction, Rect previouslyFocusedRect) {
         // Disable marques when not focused to that, so that updating text does not
         // cause relayout.
-        setEllipsize(focused ? TruncateAt.MARQUEE : TruncateAt.END);
+        setEllipsize(focused && getMaxLines() == 1 ? TruncateAt.MARQUEE : TruncateAt.END);
         resetIconScale(true);
         super.onFocusChanged(focused, direction, previouslyFocusedRect);
     }
@@ -490,25 +490,28 @@ public class BubbleTextView extends TextView implements ItemInfoUpdateReceiver,
      * be effective.
      */
     protected boolean shouldUseTwoLine() {
-        return (com.android.launcher3.config.FeatureFlags.twoLineAllApps(this.getContext()) && mDisplay == DISPLAY_ALL_APPS)
+        return (mDisplay == DISPLAY_ALL_APPS && com.android.launcher3.config.FeatureFlags.twoLineAllApps(getContext()))
+                || (mDisplay == DISPLAY_WORKSPACE && com.android.launcher3.config.FeatureFlags.twoLineHome(getContext()))
                 || (com.android.launcher3.config.FeatureFlags.ENABLE_TWOLINE_DEVICESEARCH.get()
                         && mDisplay == DISPLAY_SEARCH_RESULT);
     }
 
     @UiThread
     public void applyLabel(ItemInfo info) {
-        CharSequence label = info.title;
-        if (label != null) {
-            mLastOriginalText = label;
-            mLastModifiedText = mLastOriginalText;
-            mBreakPointsIntArray = StringMatcherUtility.getListOfBreakpoints(label, MATCHER);
-            setText(label);
-        }
+        applyTitle(info.title);
         if (info.contentDescription != null) {
             setContentDescription(info.isDisabled()
                     ? getContext().getString(R.string.disabled_app_label, info.contentDescription)
                     : info.contentDescription);
         }
+    }
+
+    public void applyTitle(CharSequence title) {
+        CharSequence label = title == null ? "" : title;
+        mLastOriginalText = label;
+        mLastModifiedText = label;
+        mBreakPointsIntArray = StringMatcherUtility.getListOfBreakpoints(label, MATCHER);
+        setText(label);
     }
 
     /** This is used for testing to forcefully set the display. */
@@ -801,38 +804,38 @@ public class BubbleTextView extends TextView implements ItemInfoUpdateReceiver,
     @Override
     protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
         int height = MeasureSpec.getSize(heightMeasureSpec);
-        if (mCenterVertically) {
+        // A folder title is already below its preview. A regular icon is a compound drawable.
+        boolean folderLabel = getId() == R.id.folder_icon_name;
+        boolean wrap = mLastOriginalText != null && shouldUseTwoLine();
+        if (mCenterVertically && !folderLabel) {
             Paint.FontMetrics fm = getPaint().getFontMetrics();
             int cellHeightPx = mIconSize + getCompoundDrawablePadding() +
-                    (int) Math.ceil(fm.bottom - fm.top);
-            setPadding(getPaddingLeft(), (height - cellHeightPx) / 2, getPaddingRight(),
+                    (int) Math.ceil(fm.bottom - fm.top) + (wrap ? getLineHeight() : 0);
+            setPadding(getPaddingLeft(), Math.max(0, (height - cellHeightPx) / 2), getPaddingRight(),
                     getPaddingBottom());
         }
-        // Only apply two line for all_apps and device search only if necessary.
-        if (shouldUseTwoLine() && (mLastOriginalText != null)) {
-            int allowedVerticalSpace = height - getPaddingTop() - getPaddingBottom()
-                    - mDeviceProfile.allAppsIconSizePx
-                    - mDeviceProfile.allAppsIconDrawablePaddingPx;
-            CharSequence modifiedString = modifyTitleToSupportMultiLine(
-                    MeasureSpec.getSize(widthMeasureSpec) - getCompoundPaddingLeft()
-                            - getCompoundPaddingRight(),
-                    allowedVerticalSpace,
-                    mLastOriginalText,
-                    getPaint(),
-                    mBreakPointsIntArray,
-                    getLineSpacingMultiplier(),
-                    getLineSpacingExtra());
-            if (!TextUtils.equals(modifiedString, mLastModifiedText)) {
-                mLastModifiedText = modifiedString;
-                setText(modifiedString);
-                // if text contains NEW_LINE, set max lines to 2
-                if (TextUtils.indexOf(modifiedString, NEW_LINE) != -1) {
-                    setSingleLine(false);
-                    setMaxLines(2);
-                } else {
-                    setSingleLine(true);
-                    setMaxLines(1);
-                }
+        if (wrap && (mDisplay == DISPLAY_ALL_APPS || mDisplay == DISPLAY_WORKSPACE)) {
+            int room = height - getPaddingTop() - getPaddingBottom()
+                    - (folderLabel ? 0 : mIconSize + getCompoundDrawablePadding());
+            int lines = (room >= 2 * getLineHeight() || MeasureSpec.getMode(heightMeasureSpec)
+                    == MeasureSpec.UNSPECIFIED) ? 2 : 1;
+            if (getMaxLines() != lines || getMinLines() > lines) {
+                setSingleLine(false);
+                setMinLines(1);
+                setMaxLines(lines);
+                setEllipsize(TruncateAt.END);
+                setBreakStrategy(android.text.Layout.BREAK_STRATEGY_BALANCED);
+                setHyphenationFrequency(android.text.Layout.HYPHENATION_FREQUENCY_NORMAL);
+            }
+        } else if (wrap) {
+            CharSequence modified = modifyTitleToSupportMultiLine(
+                    MeasureSpec.getSize(widthMeasureSpec) - getCompoundPaddingLeft() - getCompoundPaddingRight(),
+                    height - getCompoundPaddingTop() - getCompoundPaddingBottom(), mLastOriginalText,
+                    getPaint(), mBreakPointsIntArray, getLineSpacingMultiplier(), getLineSpacingExtra());
+            if (!TextUtils.equals(modified, mLastModifiedText)) {
+                setText(mLastModifiedText = modified);
+                setSingleLine(false);
+                setMaxLines(2);
             }
         }
         super.onMeasure(widthMeasureSpec, heightMeasureSpec);

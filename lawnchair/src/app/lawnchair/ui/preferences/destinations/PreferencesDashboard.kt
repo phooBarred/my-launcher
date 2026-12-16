@@ -1,4 +1,4 @@
-package app.lawnchair.ui.preferences.destinations
+package com.mylauncher.ui.preferences.destinations
 
 import android.app.Activity
 import android.content.ComponentName
@@ -39,44 +39,42 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.content.getSystemService
-import app.lawnchair.LawnchairApp
-import app.lawnchair.LawnchairLauncher
-import app.lawnchair.backup.ui.restoreBackupOpener
-import app.lawnchair.backup.ui.restoreNovaBackupOpener
-import app.lawnchair.preferences.getAdapter
-import app.lawnchair.preferences.observeAsState
-import app.lawnchair.preferences.preferenceManager
-import app.lawnchair.preferences2.preferenceManager2
-import app.lawnchair.ui.OverflowMenu
-import app.lawnchair.ui.preferences.LocalNavController
-import app.lawnchair.ui.preferences.components.AnnouncementPreference
-import app.lawnchair.ui.preferences.components.controls.PreferenceCategory
-import app.lawnchair.ui.preferences.components.controls.WarningPreference
-import app.lawnchair.ui.preferences.components.layout.ClickableIcon
-import app.lawnchair.ui.preferences.components.layout.DividerColumn
-import app.lawnchair.ui.preferences.components.layout.PreferenceDivider
-import app.lawnchair.ui.preferences.components.layout.PreferenceLayout
-import app.lawnchair.ui.preferences.components.layout.PreferenceTemplate
-import app.lawnchair.ui.preferences.data.liveinfo.SyncLiveInformation
-import app.lawnchair.ui.preferences.navigation.About
-import app.lawnchair.ui.preferences.navigation.AppDrawer
-import app.lawnchair.ui.preferences.navigation.CreateBackup
-import app.lawnchair.ui.preferences.navigation.DebugMenu
-import app.lawnchair.ui.preferences.navigation.Dock
-import app.lawnchair.ui.preferences.navigation.ExperimentalFeatures
-import app.lawnchair.ui.preferences.navigation.Folders
-import app.lawnchair.ui.preferences.navigation.General
-import app.lawnchair.ui.preferences.navigation.Gestures
-import app.lawnchair.ui.preferences.navigation.HomeScreen
-import app.lawnchair.ui.preferences.navigation.PreferenceRootRoute
-import app.lawnchair.ui.preferences.navigation.Quickstep
-import app.lawnchair.ui.preferences.navigation.Search
-import app.lawnchair.ui.preferences.navigation.Smartspace
-import app.lawnchair.ui.theme.isSelectedThemeDark
-import app.lawnchair.ui.theme.preferenceGroupColor
-import app.lawnchair.ui.util.addIf
-import app.lawnchair.util.isDefaultLauncher
-import app.lawnchair.util.restartLauncher
+import com.mylauncher.LawnchairApp
+import com.mylauncher.LawnchairLauncher
+import com.mylauncher.backup.ui.restoreBackupOpener
+import com.mylauncher.backup.ui.restoreNovaBackupOpener
+import com.mylauncher.preferences.getAdapter
+import com.mylauncher.preferences.observeAsState
+import com.mylauncher.preferences.preferenceManager
+import com.mylauncher.preferences2.preferenceManager2
+import com.mylauncher.ui.OverflowMenu
+import com.mylauncher.ui.preferences.LocalNavController
+import com.mylauncher.ui.preferences.components.controls.PreferenceCategory
+import com.mylauncher.ui.preferences.components.controls.WarningPreference
+import com.mylauncher.ui.preferences.components.layout.ClickableIcon
+import com.mylauncher.ui.preferences.components.layout.DividerColumn
+import com.mylauncher.ui.preferences.components.layout.PreferenceDivider
+import com.mylauncher.ui.preferences.components.layout.PreferenceLayout
+import com.mylauncher.ui.preferences.components.layout.PreferenceTemplate
+import com.mylauncher.ui.preferences.navigation.About
+import com.mylauncher.ui.preferences.navigation.AppDrawer
+import com.mylauncher.ui.preferences.navigation.CreateBackup
+import com.mylauncher.ui.preferences.navigation.DebugMenu
+import com.mylauncher.ui.preferences.navigation.Dock
+import com.mylauncher.ui.preferences.navigation.ExperimentalFeatures
+import com.mylauncher.ui.preferences.navigation.Folders
+import com.mylauncher.ui.preferences.navigation.General
+import com.mylauncher.ui.preferences.navigation.Gestures
+import com.mylauncher.ui.preferences.navigation.HomeScreen
+import com.mylauncher.ui.preferences.navigation.PreferenceRootRoute
+import com.mylauncher.ui.preferences.navigation.Quickstep
+import com.mylauncher.ui.preferences.navigation.Search
+import com.mylauncher.ui.preferences.navigation.Smartspace
+import com.mylauncher.ui.theme.isSelectedThemeDark
+import com.mylauncher.ui.theme.preferenceGroupColor
+import com.mylauncher.ui.util.addIf
+import com.mylauncher.util.isDefaultLauncher
+import com.mylauncher.util.restartLauncher
 import com.android.launcher3.BuildConfig
 import com.android.launcher3.R
 
@@ -87,7 +85,7 @@ fun PreferencesDashboard(
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
-    SyncLiveInformation()
+
     val pref2 = preferenceManager2()
 
     PreferenceLayout(
@@ -97,7 +95,7 @@ fun PreferencesDashboard(
         backArrowVisible = false,
         actions = { PreferencesOverflowMenu(currentRoute = currentRoute, onNavigate = onNavigate) },
     ) {
-        AnnouncementPreference()
+
 
         if (BuildConfig.APPLICATION_ID.contains("nightly") || BuildConfig.DEBUG) {
             PreferencesDebugWarning()
@@ -187,6 +185,14 @@ fun PreferencesDashboard(
                 )
             }
 
+            PreferenceCategory(
+                label = stringResource(R.string.my_updates),
+                description = "My Launcher " + BuildConfig.VERSION_NAME,
+                iconResource = R.drawable.my_update,
+                onNavigate = {
+                    context.startActivity(android.content.Intent(context, com.mylauncher.UpdatesActivity::class.java))
+                },
+            )
             PreferenceCategory(
                 label = stringResource(R.string.about_label),
                 description = "${context.getString(R.string.derived_app_name)} ${BuildConfig.MAJOR_VERSION}",

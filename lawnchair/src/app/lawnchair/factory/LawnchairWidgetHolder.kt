@@ -1,4 +1,4 @@
-package app.lawnchair.factory
+package com.mylauncher.factory
 
 import android.appwidget.AppWidgetHost
 import android.content.Context

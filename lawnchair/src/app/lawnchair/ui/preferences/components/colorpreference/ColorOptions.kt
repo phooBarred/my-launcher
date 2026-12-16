@@ -1,6 +1,6 @@
-package app.lawnchair.ui.preferences.components.colorpreference
+package com.mylauncher.ui.preferences.components.colorpreference
 
-import app.lawnchair.theme.color.ColorOption
+import com.mylauncher.theme.color.ColorOption
 
 val staticColors: List<ColorPreferenceEntry<ColorOption>> = sequenceOf(
     ColorOption.CustomColor(0xFFF32020),

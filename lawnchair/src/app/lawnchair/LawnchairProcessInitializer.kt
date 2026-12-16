@@ -1,10 +1,10 @@
-package app.lawnchair
+package com.mylauncher
 
 import android.content.Context
 import androidx.annotation.Keep
 import androidx.arch.core.util.Function
-import app.lawnchair.bugreport.LawnchairBugReporter
-import app.lawnchair.theme.color.tokens.ColorTokens
+import com.mylauncher.bugreport.LawnchairBugReporter
+import com.mylauncher.theme.color.tokens.ColorTokens
 import com.android.launcher3.Utilities
 import com.android.launcher3.icons.ThemedIconDrawable
 import com.android.quickstep.QuickstepProcessInitializer

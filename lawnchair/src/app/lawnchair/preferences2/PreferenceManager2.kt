@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package app.lawnchair.preferences2
+package com.mylauncher.preferences2
 
 import android.content.Context
 import android.util.Log
@@ -28,30 +28,30 @@ import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
-import app.lawnchair.data.Converters
-import app.lawnchair.font.FontCache
-import app.lawnchair.gestures.config.GestureHandlerConfig
-import app.lawnchair.gestures.type.GestureType
-import app.lawnchair.hotseat.HotseatMode
+import com.mylauncher.data.Converters
+import com.mylauncher.font.FontCache
+import com.mylauncher.gestures.config.GestureHandlerConfig
+import com.mylauncher.gestures.type.GestureType
+import com.mylauncher.hotseat.HotseatMode
 import app.lawnchair.icons.CustomAdaptiveIconDrawable
-import app.lawnchair.icons.shape.IconShape
-import app.lawnchair.icons.shape.IconShapeManager
-import app.lawnchair.preferences.PreferenceManager as LawnchairPreferenceManager
-import app.lawnchair.qsb.providers.QsbSearchProvider
-import app.lawnchair.search.algorithms.LawnchairSearchAlgorithm
-import app.lawnchair.search.algorithms.engine.provider.web.WebSearchProvider
-import app.lawnchair.smartspace.model.SmartspaceCalendar
-import app.lawnchair.smartspace.model.SmartspaceMode
-import app.lawnchair.smartspace.model.SmartspaceTimeFormat
-import app.lawnchair.theme.color.ColorMode
-import app.lawnchair.theme.color.ColorOption
-import app.lawnchair.theme.color.ColorStyle
-import app.lawnchair.ui.popup.LauncherOptionsPopup
-import app.lawnchair.ui.popup.toOptionOrderString
-import app.lawnchair.ui.preferences.components.HiddenAppsInSearch
-import app.lawnchair.ui.preferences.data.liveinfo.LiveInformationManager
-import app.lawnchair.util.kotlinxJson
-import app.lawnchair.views.overlay.FullScreenOverlayMode
+import com.mylauncher.icons.shape.IconShape
+import com.mylauncher.icons.shape.IconShapeManager
+import com.mylauncher.preferences.PreferenceManager as LawnchairPreferenceManager
+import com.mylauncher.qsb.providers.QsbSearchProvider
+import com.mylauncher.search.algorithms.LawnchairSearchAlgorithm
+import com.mylauncher.search.algorithms.engine.provider.web.WebSearchProvider
+import com.mylauncher.smartspace.model.SmartspaceCalendar
+import com.mylauncher.smartspace.model.SmartspaceMode
+import com.mylauncher.smartspace.model.SmartspaceTimeFormat
+import com.mylauncher.theme.color.ColorMode
+import com.mylauncher.theme.color.ColorOption
+import com.mylauncher.theme.color.ColorStyle
+import com.mylauncher.ui.popup.LauncherOptionsPopup
+import com.mylauncher.ui.popup.toOptionOrderString
+import com.mylauncher.ui.preferences.components.HiddenAppsInSearch
+import com.mylauncher.ui.preferences.data.liveinfo.LiveInformationManager
+import com.mylauncher.util.kotlinxJson
+import com.mylauncher.views.overlay.FullScreenOverlayMode
 import com.android.launcher3.InvariantDeviceProfile
 import com.android.launcher3.InvariantDeviceProfile.INDEX_DEFAULT
 import com.android.launcher3.LauncherAppState
@@ -577,9 +577,21 @@ class PreferenceManager2 private constructor(private val context: Context) :
         onSet = { reloadHelper.recreate() },
     )
 
+    val drawerPages = preference(
+        key = booleanPreferencesKey(name = "my_launcher_drawer_pages"),
+        defaultValue = true,
+        onSet = { reloadHelper.recreate() },
+    )
+
+    val twoLineHome = preference(
+        key = booleanPreferencesKey(name = "my_launcher_two_line_home"),
+        defaultValue = true,
+        onSet = { reloadHelper.recreate() },
+    )
+
     val twoLineAllApps = preference(
         key = booleanPreferencesKey(name = "two_line_all_apps"),
-        defaultValue = context.resources.getBoolean(R.bool.config_default_enable_two_line_allapps),
+        defaultValue = true,
         onSet = { reloadHelper.recreate() },
     )
 

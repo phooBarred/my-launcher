@@ -104,12 +104,12 @@ import java.util.Optional;
 import java.util.function.Predicate;
 import java.util.stream.Stream;
 
-import app.lawnchair.allapps.LawnchairAlphabeticalAppsList;
-import app.lawnchair.font.FontManager;
-import app.lawnchair.preferences.PreferenceManager;
-import app.lawnchair.preferences2.PreferenceManager2;
-import app.lawnchair.theme.color.tokens.ColorTokens;
-import app.lawnchair.ui.StretchRecyclerViewContainer;
+import com.mylauncher.allapps.LawnchairAlphabeticalAppsList;
+import com.mylauncher.font.FontManager;
+import com.mylauncher.preferences.PreferenceManager;
+import com.mylauncher.preferences2.PreferenceManager2;
+import com.mylauncher.theme.color.tokens.ColorTokens;
+import com.mylauncher.ui.StretchRecyclerViewContainer;
 
 /**
  * All apps container view with search support for use in a dragging activity.
@@ -284,7 +284,8 @@ public class ActivityAllAppsContainerView<T extends Context & ActivityContext>
      * onFinishInflate -> onPostCreate
      */
     protected void initContent() {
-        showFastScroller = PreferenceExtensionsKt.firstBlocking(pref2.getShowScrollbar());
+        showFastScroller = PreferenceExtensionsKt.firstBlocking(pref2.getShowScrollbar())
+                && !PreferenceExtensionsKt.firstBlocking(pref2.getDrawerPages());
 
         mMainAdapterProvider = mSearchUiDelegate.createMainAdapterProvider();
 
@@ -1647,7 +1648,11 @@ public class ActivityAllAppsContainerView<T extends Context & ActivityContext>
             mRecyclerView.bindFastScrollbar(mFastScroller);
             mRecyclerView.setEdgeEffectFactory(createEdgeEffectFactory());
             mRecyclerView.setApps(mAppsList);
-            mRecyclerView.setLayoutManager(mLayoutManager);
+            if (isMain() && PreferenceExtensionsKt.firstBlocking(pref2.getDrawerPages())) {
+                com.mylauncher.DrawerPages.install(mRecyclerView, mActivityContext);
+            } else {
+                mRecyclerView.setLayoutManager(mLayoutManager);
+            }
             mRecyclerView.setAdapter(mAdapter);
             mRecyclerView.setHasFixedSize(true);
             // No animations will occur when changes occur to the items in this

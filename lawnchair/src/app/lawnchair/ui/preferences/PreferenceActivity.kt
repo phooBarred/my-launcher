@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package app.lawnchair.ui.preferences
+package com.mylauncher.ui.preferences
 
 import android.content.Context
 import android.content.Intent
@@ -24,9 +24,9 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.material3.windowsizeclass.ExperimentalMaterial3WindowSizeClassApi
 import androidx.compose.material3.windowsizeclass.calculateWindowSizeClass
-import app.lawnchair.ui.preferences.navigation.PreferenceRoute
-import app.lawnchair.ui.theme.EdgeToEdge
-import app.lawnchair.ui.theme.LawnchairTheme
+import com.mylauncher.ui.preferences.navigation.PreferenceRoute
+import com.mylauncher.ui.theme.EdgeToEdge
+import com.mylauncher.ui.theme.LawnchairTheme
 import com.google.accompanist.adaptive.calculateDisplayFeatures
 import kotlinx.serialization.json.Json
 
@@ -58,7 +58,7 @@ class PreferenceActivity : ComponentActivity() {
 
     companion object {
 
-        private const val EXTRA_DESTINATION_ROUTE = "app.lawnchair.ui.preferences.DESTINATION_ROUTE"
+        private const val EXTRA_DESTINATION_ROUTE = "com.mylauncher.ui.preferences.DESTINATION_ROUTE"
 
         fun createIntent(context: Context, destination: PreferenceRoute): Intent {
             val intent = Intent(context, PreferenceActivity::class.java)

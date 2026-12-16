@@ -1,4 +1,4 @@
-package app.lawnchair.views
+package com.mylauncher.views
 
 import android.animation.Animator
 import android.animation.AnimatorListenerAdapter
@@ -25,8 +25,8 @@ import androidx.core.graphics.createBitmap
 import androidx.dynamicanimation.animation.DynamicAnimation
 import androidx.dynamicanimation.animation.SpringAnimation
 import androidx.dynamicanimation.animation.SpringForce
-import app.lawnchair.LawnchairLauncher
-import app.lawnchair.launcher
+import com.mylauncher.LawnchairLauncher
+import com.mylauncher.launcher
 import com.android.app.animation.Interpolators
 import com.android.launcher3.AbstractFloatingView
 import com.android.launcher3.CellLayout

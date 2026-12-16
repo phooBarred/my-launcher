@@ -1,16 +1,16 @@
-package app.lawnchair.allapps.views
+package com.mylauncher.allapps.views
 
 import android.content.Context
 import android.util.AttributeSet
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.view.ViewCompat
-import app.lawnchair.font.FontManager
-import app.lawnchair.launcher
-import app.lawnchair.search.adapter.SPACE
-import app.lawnchair.search.adapter.SPACE_MINI
-import app.lawnchair.search.adapter.SearchTargetCompat
-import app.lawnchair.theme.color.tokens.ColorTokens
+import com.mylauncher.font.FontManager
+import com.mylauncher.launcher
+import com.mylauncher.search.adapter.SPACE
+import com.mylauncher.search.adapter.SPACE_MINI
+import com.mylauncher.search.adapter.SearchTargetCompat
+import com.mylauncher.theme.color.tokens.ColorTokens
 import com.android.launcher3.R
 
 class SearchResultText(context: Context, attrs: AttributeSet?) :

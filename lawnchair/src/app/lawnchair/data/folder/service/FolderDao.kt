@@ -1,4 +1,4 @@
-﻿package app.lawnchair.data.folder.service
+﻿package com.mylauncher.data.folder.service
 
 import androidx.room.Dao
 import androidx.room.Embedded
@@ -9,8 +9,8 @@ import androidx.room.RawQuery
 import androidx.room.Relation
 import androidx.room.Transaction
 import androidx.sqlite.db.SupportSQLiteQuery
-import app.lawnchair.data.folder.FolderInfoEntity
-import app.lawnchair.data.folder.FolderItemEntity
+import com.mylauncher.data.folder.FolderInfoEntity
+import com.mylauncher.data.folder.FolderItemEntity
 import kotlinx.coroutines.flow.Flow
 
 @Dao
@@ -29,7 +29,43 @@ interface FolderDao {
     @Transaction
     suspend fun getItems(folderId: Int): List<FolderItemEntity>
 
-    @Query("SELECT * FROM Folders")
+    @Query("SELECT * FROM FolderItems WHERE item_info = :key")
+    suspend fun memberships(key: String): List<FolderItemEntity>
+
+    @Query("DELETE FROM FolderItems WHERE item_info = :key")
+    suspend fun removeMemberships(key: String)
+
+    @Query("UPDATE FolderItems SET rank = :rank WHERE id = :id")
+    suspend fun setRank(id: Int, rank: Int)
+
+    @Query("UPDATE Folders SET timestamp = :now WHERE id = :id")
+    suspend fun touch(id: Int, now: Long)
+
+    // Move just this component. Never rebuild a folder from the visible (installed) subset.
+    @Transaction
+    suspend fun move(key: String, source: Int?, target: Int?): Boolean {
+        val old = memberships(key)
+        if (source != null && old.none { it.folderId == source }) return false
+        if (target != null && getFolderWithItems(target) == null) return false
+        if (target == null && source == null) return false
+        if (old.any { it.folderId == target }) return false
+        removeMemberships(key)
+        val touched = old.map { it.folderId }.toMutableSet()
+        if (target != null) {
+            val last = getFolderWithItems(target)!!.items.maxOfOrNull { it.rank } ?: -1
+            insertFolderItems(listOf(FolderItemEntity(folderId = target, rank = last + 1, componentKey = key)))
+            touched.add(target)
+        }
+        touched.forEach { id ->
+            getFolderWithItems(id)?.items?.sortedBy { it.rank }?.forEachIndexed { rank, item ->
+                if (item.rank != rank) setRank(item.id, rank)
+            }
+            touch(id, System.currentTimeMillis())
+        }
+        return true
+    }
+
+    @Query("SELECT * FROM Folders ORDER BY rank, id")
     fun getAllFolders(): Flow<List<FolderInfoEntity>>
 
     @Transaction

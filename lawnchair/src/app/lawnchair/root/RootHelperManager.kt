@@ -1,12 +1,12 @@
-package app.lawnchair.root
+package com.mylauncher.root
 
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.ServiceConnection
 import android.os.IBinder
-import app.lawnchair.preferences.PreferenceManager
-import app.lawnchair.util.MainThreadInitializedObject
+import com.mylauncher.preferences.PreferenceManager
+import com.mylauncher.util.MainThreadInitializedObject
 import com.topjohnwu.superuser.Shell
 import com.topjohnwu.superuser.ipc.RootService
 import kotlin.coroutines.resume

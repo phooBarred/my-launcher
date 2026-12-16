@@ -15,12 +15,12 @@
  *     along with Lawnchair Launcher.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-package app.lawnchair.font.googlefonts
+package com.mylauncher.font.googlefonts
 
 import android.content.Context
 import android.content.res.Resources
-import app.lawnchair.preferences2.PreferenceManager2
-import app.lawnchair.util.toArrayList
+import com.mylauncher.preferences2.PreferenceManager2
+import com.mylauncher.util.toArrayList
 import com.android.launcher3.util.MainThreadInitializedObject
 import com.android.launcher3.util.SafeCloseable
 import kotlinx.coroutines.CoroutineName

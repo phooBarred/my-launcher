@@ -1,8 +1,8 @@
-package app.lawnchair.ui.preferences.components.controls
+package com.mylauncher.ui.preferences.components.controls
 
 import androidx.compose.runtime.Composable
-import app.lawnchair.util.hasFlag
-import app.lawnchair.util.setFlag
+import com.mylauncher.util.hasFlag
+import com.mylauncher.util.setFlag
 
 @Composable
 fun FlagSwitchPreference(

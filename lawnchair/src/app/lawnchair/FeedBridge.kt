@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package app.lawnchair
+package com.mylauncher
 
 import android.content.Context
 import android.content.Intent
@@ -24,11 +24,11 @@ import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Process
 import android.util.Log
-import app.lawnchair.preferences.PreferenceManager
-import app.lawnchair.util.SingletonHolder
-import app.lawnchair.util.ensureOnMainThread
-import app.lawnchair.util.getSignatureHash
-import app.lawnchair.util.useApplicationContext
+import com.mylauncher.preferences.PreferenceManager
+import com.mylauncher.util.SingletonHolder
+import com.mylauncher.util.ensureOnMainThread
+import com.mylauncher.util.getSignatureHash
+import com.mylauncher.util.useApplicationContext
 import com.android.launcher3.BuildConfig
 import com.android.launcher3.R
 import com.android.launcher3.Utilities

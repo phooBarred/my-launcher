@@ -1,4 +1,4 @@
-package app.lawnchair.ui.preferences.data.liveinfo
+package com.mylauncher.ui.preferences.data.liveinfo
 
 import android.content.Context
 import androidx.compose.runtime.Composable
@@ -6,9 +6,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
-import app.lawnchair.ui.preferences.data.liveinfo.model.AnnouncementId
-import app.lawnchair.ui.preferences.data.liveinfo.model.LiveInformation
-import app.lawnchair.util.MainThreadInitializedObject
+import com.mylauncher.ui.preferences.data.liveinfo.model.AnnouncementId
+import com.mylauncher.ui.preferences.data.liveinfo.model.LiveInformation
+import com.mylauncher.util.MainThreadInitializedObject
 import com.android.launcher3.R
 import com.patrykmichalik.opto.core.PreferenceManager
 import kotlinx.serialization.encodeToString

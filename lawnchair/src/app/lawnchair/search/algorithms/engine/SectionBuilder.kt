@@ -1,10 +1,10 @@
-package app.lawnchair.search.algorithms.engine
+package com.mylauncher.search.algorithms.engine
 
 import android.content.Context
-import app.lawnchair.preferences2.PreferenceManager2
-import app.lawnchair.search.adapter.SPACE
-import app.lawnchair.search.adapter.SearchTargetCompat
-import app.lawnchair.search.adapter.SearchTargetFactory
+import com.mylauncher.preferences2.PreferenceManager2
+import com.mylauncher.search.adapter.SPACE
+import com.mylauncher.search.adapter.SearchTargetCompat
+import com.mylauncher.search.adapter.SearchTargetFactory
 import com.android.launcher3.R
 import com.patrykmichalik.opto.core.firstBlocking
 

@@ -1,4 +1,4 @@
-package app.lawnchair.ui.preferences.components
+package com.mylauncher.ui.preferences.components
 
 import android.R as AndroidR
 import androidx.compose.foundation.clickable
@@ -12,12 +12,12 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import app.lawnchair.preferences.PreferenceAdapter
-import app.lawnchair.ui.ModalBottomSheetContent
-import app.lawnchair.ui.preferences.components.layout.PreferenceDivider
-import app.lawnchair.ui.preferences.components.layout.PreferenceTemplate
-import app.lawnchair.ui.util.LocalBottomSheetHandler
-import app.lawnchair.views.overlay.FullScreenOverlayMode
+import com.mylauncher.preferences.PreferenceAdapter
+import com.mylauncher.ui.ModalBottomSheetContent
+import com.mylauncher.ui.preferences.components.layout.PreferenceDivider
+import com.mylauncher.ui.preferences.components.layout.PreferenceTemplate
+import com.mylauncher.ui.util.LocalBottomSheetHandler
+import com.mylauncher.views.overlay.FullScreenOverlayMode
 import kotlinx.coroutines.launch
 
 val overlayOptions = listOf(

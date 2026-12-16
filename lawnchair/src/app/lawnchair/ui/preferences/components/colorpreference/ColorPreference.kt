@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package app.lawnchair.ui.preferences.components.colorpreference
+package com.mylauncher.ui.preferences.components.colorpreference
 
 import androidx.compose.foundation.clickable
 import androidx.compose.material3.Text
@@ -23,12 +23,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.datastore.preferences.core.Preferences
-import app.lawnchair.preferences.PreferenceAdapter
-import app.lawnchair.preferences.getAdapter
-import app.lawnchair.theme.color.ColorOption
-import app.lawnchair.ui.preferences.LocalNavController
-import app.lawnchair.ui.preferences.components.layout.PreferenceTemplate
-import app.lawnchair.ui.preferences.navigation.ColorSelection as ColorSelectionRoute
+import com.mylauncher.preferences.PreferenceAdapter
+import com.mylauncher.preferences.getAdapter
+import com.mylauncher.theme.color.ColorOption
+import com.mylauncher.ui.preferences.LocalNavController
+import com.mylauncher.ui.preferences.components.layout.PreferenceTemplate
+import com.mylauncher.ui.preferences.navigation.ColorSelection as ColorSelectionRoute
 import com.patrykmichalik.opto.domain.Preference
 
 /**

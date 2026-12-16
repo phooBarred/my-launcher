@@ -14,15 +14,15 @@
  * limitations under the License.
  */
 
-package app.lawnchair.gestures
+package com.mylauncher.gestures
 
 import androidx.lifecycle.lifecycleScope
-import app.lawnchair.LawnchairApp
-import app.lawnchair.LawnchairLauncher
-import app.lawnchair.gestures.config.GestureHandlerConfig
-import app.lawnchair.gestures.handlers.GestureHandler
-import app.lawnchair.gestures.handlers.NoOpGestureHandler
-import app.lawnchair.preferences2.PreferenceManager2
+import com.mylauncher.LawnchairApp
+import com.mylauncher.LawnchairLauncher
+import com.mylauncher.gestures.config.GestureHandlerConfig
+import com.mylauncher.gestures.handlers.GestureHandler
+import com.mylauncher.gestures.handlers.NoOpGestureHandler
+import com.mylauncher.preferences2.PreferenceManager2
 import com.android.launcher3.util.VibratorWrapper
 import com.patrykmichalik.opto.domain.Preference
 import kotlinx.coroutines.MainScope

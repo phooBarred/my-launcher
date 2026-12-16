@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package app.lawnchair.ui.theme
+package com.mylauncher.ui.theme
 
 import android.graphics.Color
 import androidx.activity.ComponentActivity
@@ -35,14 +35,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalInspectionMode
-import app.lawnchair.preferences.observeAsState
-import app.lawnchair.preferences.preferenceManager
-import app.lawnchair.preferences2.asState
-import app.lawnchair.preferences2.preferenceManager2
-import app.lawnchair.theme.ThemeProvider
-import app.lawnchair.theme.toComposeColorScheme
-import app.lawnchair.ui.preferences.components.ThemeChoice
-import app.lawnchair.wallpaper.WallpaperManagerCompat
+import com.mylauncher.preferences.observeAsState
+import com.mylauncher.preferences.preferenceManager
+import com.mylauncher.preferences2.asState
+import com.mylauncher.preferences2.preferenceManager2
+import com.mylauncher.theme.ThemeProvider
+import com.mylauncher.theme.toComposeColorScheme
+import com.mylauncher.ui.preferences.components.ThemeChoice
+import com.mylauncher.wallpaper.WallpaperManagerCompat
 import com.android.launcher3.Utilities
 
 @Composable

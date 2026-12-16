@@ -1,9 +1,9 @@
-package app.lawnchair
+package com.mylauncher
 
 import android.os.CancellationSignal
 import android.view.WindowInsets
 import androidx.core.view.WindowInsetsCompat
-import app.lawnchair.preferences2.PreferenceManager2
+import com.mylauncher.preferences2.PreferenceManager2
 import com.android.app.animation.Interpolators
 import com.android.launcher3.LauncherState
 import com.android.launcher3.Utilities

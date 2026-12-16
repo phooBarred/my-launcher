@@ -1,4 +1,4 @@
-package app.lawnchair.bugreport
+package com.mylauncher.bugreport
 
 import android.app.Notification
 import android.app.NotificationManager
@@ -14,7 +14,7 @@ import android.graphics.drawable.Icon
 import android.net.Uri
 import android.widget.Toast
 import androidx.core.content.ContextCompat
-import app.lawnchair.util.requireSystemService
+import com.mylauncher.util.requireSystemService
 import com.android.launcher3.BuildConfig
 import com.android.launcher3.R
 

@@ -65,8 +65,8 @@ import com.android.launcher3.util.Themes;
 import com.android.launcher3.util.TraceHelper;
 import com.android.launcher3.widget.custom.CustomWidgetManager;
 
-import app.lawnchair.LawnchairAppKt;
-import app.lawnchair.icons.LawnchairIconProvider;
+import com.mylauncher.LawnchairAppKt;
+import com.mylauncher.icons.LawnchairIconProvider;
 
 public class LauncherAppState implements SafeCloseable {
 

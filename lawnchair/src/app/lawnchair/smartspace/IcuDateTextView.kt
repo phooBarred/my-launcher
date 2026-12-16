@@ -1,4 +1,4 @@
-package app.lawnchair.smartspace
+package com.mylauncher.smartspace
 
 import android.content.Context
 import android.content.Intent
@@ -8,12 +8,12 @@ import android.icu.text.DisplayContext
 import android.os.SystemClock
 import android.text.format.DateFormat.is24HourFormat
 import android.util.AttributeSet
-import app.lawnchair.preferences2.PreferenceManager2
-import app.lawnchair.smartspace.model.SmartspaceCalendar
-import app.lawnchair.smartspace.model.SmartspaceTimeFormat
-import app.lawnchair.util.broadcastReceiverFlow
-import app.lawnchair.util.repeatOnAttached
-import app.lawnchair.util.subscribeBlocking
+import com.mylauncher.preferences2.PreferenceManager2
+import com.mylauncher.smartspace.model.SmartspaceCalendar
+import com.mylauncher.smartspace.model.SmartspaceTimeFormat
+import com.mylauncher.util.broadcastReceiverFlow
+import com.mylauncher.util.repeatOnAttached
+import com.mylauncher.util.subscribeBlocking
 import com.android.launcher3.R
 import com.patrykmichalik.opto.core.firstBlocking
 import java.util.Locale

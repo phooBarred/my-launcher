@@ -1,4 +1,4 @@
-package app.lawnchair.nexuslauncher
+package com.mylauncher.nexuslauncher
 
 import android.annotation.SuppressLint
 import android.content.Context
@@ -10,8 +10,8 @@ import android.view.MotionEvent
 import android.view.View
 import android.view.View.OnLongClickListener
 import android.view.ViewGroup
-import app.lawnchair.LawnchairLauncher
-import app.lawnchair.util.unsafeLazy
+import com.mylauncher.LawnchairLauncher
+import com.mylauncher.util.unsafeLazy
 import com.android.launcher3.CheckLongPressHelper
 import com.android.launcher3.Launcher
 import com.android.launcher3.R

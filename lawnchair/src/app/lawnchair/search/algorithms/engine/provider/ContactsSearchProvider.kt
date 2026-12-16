@@ -1,16 +1,16 @@
-package app.lawnchair.search.algorithms.engine.provider
+package com.mylauncher.search.algorithms.engine.provider
 
 import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
 import android.provider.ContactsContract
 import android.util.Log
-import app.lawnchair.preferences.PreferenceManager
-import app.lawnchair.preferences2.PreferenceManager2
-import app.lawnchair.search.algorithms.data.ContactInfo
-import app.lawnchair.search.algorithms.engine.SearchPermission
-import app.lawnchair.search.algorithms.engine.SearchProvider
-import app.lawnchair.search.algorithms.engine.SearchResult
+import com.mylauncher.preferences.PreferenceManager
+import com.mylauncher.preferences2.PreferenceManager2
+import com.mylauncher.search.algorithms.data.ContactInfo
+import com.mylauncher.search.algorithms.engine.SearchPermission
+import com.mylauncher.search.algorithms.engine.SearchProvider
+import com.mylauncher.search.algorithms.engine.SearchResult
 import com.patrykmichalik.opto.core.firstBlocking
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.Dispatchers

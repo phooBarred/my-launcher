@@ -1,7 +1,7 @@
-package app.lawnchair.util
+package com.mylauncher.util
 
 import android.content.Context
-import app.lawnchair.flowerpot.Flowerpot
+import com.mylauncher.flowerpot.Flowerpot
 import com.android.launcher3.model.data.AppInfo
 import com.android.launcher3.util.PackageManagerHelper
 

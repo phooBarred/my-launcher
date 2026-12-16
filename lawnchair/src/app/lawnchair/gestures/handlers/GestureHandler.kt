@@ -14,10 +14,10 @@
  * limitations under the License.
  */
 
-package app.lawnchair.gestures.handlers
+package com.mylauncher.gestures.handlers
 
 import android.content.Context
-import app.lawnchair.LawnchairLauncher
+import com.mylauncher.LawnchairLauncher
 
 sealed class GestureHandler(val context: Context) {
     abstract suspend fun onTrigger(launcher: LawnchairLauncher)

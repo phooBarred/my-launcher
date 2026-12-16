@@ -1,12 +1,12 @@
-package app.lawnchair.nexuslauncher
+package com.mylauncher.nexuslauncher
 
 import android.app.Activity
 import android.content.Context
 import android.content.pm.ApplicationInfo
 import android.os.Bundle
-import app.lawnchair.FeedBridge
-import app.lawnchair.LawnchairLauncher
-import app.lawnchair.preferences2.PreferenceManager2
+import com.mylauncher.FeedBridge
+import com.mylauncher.LawnchairLauncher
+import com.mylauncher.preferences2.PreferenceManager2
 import com.android.launcher3.Launcher
 import com.android.launcher3.Utilities
 import com.android.systemui.plugins.shared.LauncherOverlayManager

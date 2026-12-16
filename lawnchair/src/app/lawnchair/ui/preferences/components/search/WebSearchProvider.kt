@@ -1,4 +1,4 @@
-package app.lawnchair.ui.preferences.components.search
+package com.mylauncher.ui.preferences.components.search
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
@@ -21,11 +21,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
-import app.lawnchair.preferences.PreferenceAdapter
-import app.lawnchair.search.algorithms.engine.provider.web.WebSearchProvider
-import app.lawnchair.ui.preferences.components.controls.ListPreference
-import app.lawnchair.ui.preferences.components.controls.ListPreferenceEntry
-import app.lawnchair.ui.preferences.components.layout.PreferenceTemplate
+import com.mylauncher.preferences.PreferenceAdapter
+import com.mylauncher.search.algorithms.engine.provider.web.WebSearchProvider
+import com.mylauncher.ui.preferences.components.controls.ListPreference
+import com.mylauncher.ui.preferences.components.controls.ListPreferenceEntry
+import com.mylauncher.ui.preferences.components.layout.PreferenceTemplate
 import com.android.launcher3.R
 
 @Composable

@@ -1,12 +1,12 @@
-package app.lawnchair.smartspace.provider
+package com.mylauncher.smartspace.provider
 
 import android.app.Activity
 import android.content.Context
-import app.lawnchair.smartspace.model.SmartspaceAction
-import app.lawnchair.smartspace.model.SmartspaceTarget
-import app.lawnchair.ui.preferences.PreferenceActivity
-import app.lawnchair.ui.preferences.navigation.Smartspace
-import app.lawnchair.util.dropWhileBusy
+import com.mylauncher.smartspace.model.SmartspaceAction
+import com.mylauncher.smartspace.model.SmartspaceTarget
+import com.mylauncher.ui.preferences.PreferenceActivity
+import com.mylauncher.ui.preferences.navigation.Smartspace
+import com.mylauncher.util.dropWhileBusy
 import com.android.launcher3.R
 import com.android.launcher3.util.MainThreadInitializedObject
 import com.android.launcher3.util.SafeCloseable

@@ -80,7 +80,7 @@ import com.android.systemui.unfold.util.ScopedUnfoldTransitionProgressProvider;
 import java.io.PrintWriter;
 import java.util.StringJoiner;
 
-import app.lawnchair.LawnchairApp;
+import com.mylauncher.LawnchairApp;
 
 /**
  * Class to manage taskbar lifecycle

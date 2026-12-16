@@ -81,12 +81,12 @@ import java.io.PrintWriter;
 import java.util.Locale;
 import java.util.function.Consumer;
 
-import app.lawnchair.DeviceProfileOverrides;
-import app.lawnchair.LawnchairApp;
-import app.lawnchair.LawnchairAppKt;
-import app.lawnchair.hotseat.HotseatMode;
-import app.lawnchair.preferences2.PreferenceManager2;
-import app.lawnchair.theme.color.ColorOption;
+import com.mylauncher.DeviceProfileOverrides;
+import com.mylauncher.LawnchairApp;
+import com.mylauncher.LawnchairAppKt;
+import com.mylauncher.hotseat.HotseatMode;
+import com.mylauncher.preferences2.PreferenceManager2;
+import com.mylauncher.theme.color.ColorOption;
 
 @SuppressLint("NewApi")
 public class DeviceProfile {
@@ -1375,6 +1375,11 @@ public class DeviceProfile {
             allAppsCellHeightPx += Utilities.calculateTextHeight(allAppsIconTextSizePx);
         }
 
+        int lines = com.android.launcher3.config.FeatureFlags.twoLineAllApps(context) ? 2 : 1;
+        allAppsCellHeightPx = Math.max(allAppsCellHeightPx, allAppsIconSizePx
+                + Math.max(0, allAppsIconDrawablePaddingPx)
+                + lines * Utilities.calculateTextHeight(allAppsIconTextSizePx)
+                + Math.round(10 * mMetrics.density));
         updateHotseatSizes(iconSizePx);
 
         // Folder icon

@@ -1,4 +1,4 @@
-package app.lawnchair.backup
+package com.mylauncher.backup
 
 import android.annotation.SuppressLint
 import android.app.WallpaperManager
@@ -7,19 +7,17 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
 import androidx.core.graphics.drawable.toBitmap
-import app.lawnchair.LawnchairProto.BackupInfo
-import app.lawnchair.util.hasFlag
-import app.lawnchair.util.scaleDownTo
-import app.lawnchair.util.scaleDownToDisplaySize
-import app.lawnchair.wallpaper.WallpaperColorsCompat
-import app.lawnchair.wallpaper.WallpaperManagerCompat
+import com.mylauncher.LawnchairProto.BackupInfo
+import com.mylauncher.util.hasFlag
+import com.mylauncher.util.scaleDownTo
+import com.mylauncher.util.scaleDownToDisplaySize
+import com.mylauncher.wallpaper.WallpaperColorsCompat
+import com.mylauncher.wallpaper.WallpaperManagerCompat
 import com.android.launcher3.BuildConfig
 import com.android.launcher3.LauncherAppState
 import com.android.launcher3.LauncherFiles
 import com.android.launcher3.R
 import com.android.launcher3.model.DeviceGridState
-import com.android.launcher3.model.ModelDbController
-import com.android.launcher3.provider.RestoreDbTask
 import com.google.protobuf.Timestamp
 import java.io.File
 import java.io.FileInputStream
@@ -52,37 +50,46 @@ class LawnchairBackup(
                 WALLPAPER_FILE_NAME to { tmpWallpaper = BitmapFactory.decodeStream(it) },
             ),
         )
+        require(info.backupVersion == BACKUP_VERSION)
         val size = max(info.previewWidth, info.previewHeight).coerceAtMost(4000)
         screenshot = tmpScreenshot?.scaleDownTo(size)
         wallpaper = tmpWallpaper?.scaleDownToDisplaySize(context)
     }
 
     suspend fun restore(selectedContents: Int) {
-        val handlers = mutableMapOf<String, suspend (InputStream) -> Unit>()
         val contents = selectedContents and info.contents
         if (contents.hasFlag(INCLUDE_LAYOUT_AND_SETTINGS)) {
-            handlers.putAll(
-                getFiles(context, forRestore = true).mapValues { entry ->
-                    {
-                        val file = entry.value
-                        file.parentFile?.mkdirs()
-                        it.copyTo(file.outputStream())
+            withContext(Dispatchers.IO) {
+                val stage = File(context.noBackupFilesDir, "incoming")
+                stage.deleteRecursively()
+                check(stage.mkdirs())
+                val names = getFiles(context, forRestore = true).keys
+                readZip(names.associateWith { name ->
+                    { input: InputStream ->
+                        val file = File(stage, name)
+                        require(file.createNewFile())
+                        file.outputStream().use { out ->
+                            val buffer = ByteArray(32768)
+                            var total = 0
+                            while (true) {
+                                val n = input.read(buffer)
+                                if (n < 0) break
+                                total += n
+                                require(total <= 64 * 1024 * 1024)
+                                out.write(buffer, 0, n)
+                            }
+                        }
                     }
-                },
-            )
-        }
-        if (contents.hasFlag(INCLUDE_WALLPAPER)) {
-            handlers[WALLPAPER_FILE_NAME] = {
-                val wallpaperManager = WallpaperManager.getInstance(context)
-                wallpaperManager.setBitmap(BitmapFactory.decodeStream(it))
+                })
+                require(names.all { File(stage, it).length() > 0 })
+                com.mylauncher.ImportLayout.validate(context, stage)
+                File(stage, "grid").writeBytes(info.gridState.toByteArray())
+                check(File(stage, "ready").createNewFile())
             }
         }
-        context.getDatabasePath(LAUNCHER_DB_FILE_NAME).parentFile?.deleteRecursively()
-        DeviceGridState(info.gridState).writeToPrefs(context, true)
-        readZip(handlers)
-
-        var dbController = ModelDbController(context)
-        RestoreDbTask.performRestore(context, dbController)
+        if (contents.hasFlag(INCLUDE_WALLPAPER) && wallpaper != null) {
+            WallpaperManager.getInstance(context).setBitmap(requireNotNull(wallpaper))
+        }
     }
 
     private suspend fun readZip(handlers: Map<String, suspend (InputStream) -> Unit>) {
@@ -127,7 +134,7 @@ class LawnchairBackup(
         )
 
         fun generateBackupFileName(): String {
-            val fileName = "Lawnchair_Backup ${SimpleDateFormat.getDateTimeInstance().format(Date())}"
+            val fileName = "My Launcher Backup ${SimpleDateFormat.getDateTimeInstance().format(Date())}"
             return "$fileName.lawnchairbackup"
         }
 
@@ -161,7 +168,7 @@ class LawnchairBackup(
             val pfd = context.contentResolver.openFileDescriptor(fileUri, "w")!!
             withContext(Dispatchers.IO) {
                 pfd.use {
-                    ZipOutputStream(FileOutputStream(pfd.fileDescriptor).buffered()).use { out ->
+                    ZipOutputStream(FileOutputStream(pfd.fileDescriptor).buffered()).use archive@{ out ->
                         out.putNextEntry(ZipEntry(INFO_FILE_NAME))
                         info.writeTo(out)
 
@@ -178,10 +185,12 @@ class LawnchairBackup(
                             screenshotBitmap.compress(Bitmap.CompressFormat.PNG, 85, out)
                         }
 
+                        if (!contents.hasFlag(INCLUDE_LAYOUT_AND_SETTINGS)) return@archive
+                        com.mylauncher.data.AppDatabase.INSTANCE.get(context).checkpoint()
                         getFiles(context, forRestore = false).entries.forEach {
                             if (!it.value.exists()) return@forEach
                             out.putNextEntry(ZipEntry(it.key))
-                            it.value.inputStream().copyTo(out)
+                            it.value.inputStream().use { input -> input.copyTo(out) }
                         }
                     }
                 }

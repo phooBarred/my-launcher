@@ -1,12 +1,12 @@
-package app.lawnchair.search.algorithms
+package com.mylauncher.search.algorithms
 
 import android.content.Context
 import android.os.Handler
-import app.lawnchair.preferences2.PreferenceManager2
-import app.lawnchair.search.adapter.SPACE
-import app.lawnchair.search.adapter.SearchTargetCompat
-import app.lawnchair.search.adapter.SearchTargetFactory
-import app.lawnchair.util.isDefaultLauncher
+import com.mylauncher.preferences2.PreferenceManager2
+import com.mylauncher.search.adapter.SPACE
+import com.mylauncher.search.adapter.SearchTargetCompat
+import com.mylauncher.search.adapter.SearchTargetFactory
+import com.mylauncher.util.isDefaultLauncher
 import com.android.launcher3.LauncherAppState
 import com.android.launcher3.LauncherModel
 import com.android.launcher3.allapps.BaseAllAppsAdapter

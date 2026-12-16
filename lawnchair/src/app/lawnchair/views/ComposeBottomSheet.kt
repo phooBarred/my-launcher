@@ -1,4 +1,4 @@
-package app.lawnchair.views
+package com.mylauncher.views
 
 import android.content.Context
 import android.util.FloatProperty
@@ -32,10 +32,10 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
-import app.lawnchair.theme.color.tokens.ColorTokens
-import app.lawnchair.ui.theme.LawnchairTheme
-import app.lawnchair.util.ProvideLifecycleState
-import app.lawnchair.util.minus
+import com.mylauncher.theme.color.tokens.ColorTokens
+import com.mylauncher.ui.theme.LawnchairTheme
+import com.mylauncher.util.ProvideLifecycleState
+import com.mylauncher.util.minus
 import com.android.launcher3.Launcher
 import com.android.launcher3.anim.PendingAnimation
 import com.android.launcher3.util.SystemUiController

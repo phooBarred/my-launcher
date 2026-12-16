@@ -220,6 +220,10 @@ public class AllAppsRecyclerView extends FastScrollRecyclerView {
      */
     @Override
     public void onUpdateScrollbar(int dy) {
+        if (getLayoutManager() instanceof com.mylauncher.DrawerPages) {
+            if (mScrollbar != null) mScrollbar.setThumbOffsetY(-1);
+            return;
+        }
         if (mApps == null) {
             return;
         }

@@ -1,4 +1,4 @@
-package app.lawnchair.smartspace
+package com.mylauncher.smartspace
 
 import android.content.Context
 import android.content.Intent
@@ -7,12 +7,12 @@ import android.graphics.RectF
 import android.util.AttributeSet
 import android.view.View
 import androidx.viewpager.widget.ViewPager
-import app.lawnchair.LawnchairLauncher
-import app.lawnchair.launcher
-import app.lawnchair.preferences2.PreferenceManager2
-import app.lawnchair.preferences2.subscribeBlocking
-import app.lawnchair.ui.preferences.PreferenceActivity
-import app.lawnchair.ui.preferences.navigation.Smartspace
+import com.mylauncher.LawnchairLauncher
+import com.mylauncher.launcher
+import com.mylauncher.preferences2.PreferenceManager2
+import com.mylauncher.preferences2.subscribeBlocking
+import com.mylauncher.ui.preferences.PreferenceActivity
+import com.mylauncher.ui.preferences.navigation.Smartspace
 import com.android.launcher3.R
 import com.android.launcher3.logging.StatsLogManager
 import com.android.launcher3.views.OptionsPopupView

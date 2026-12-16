@@ -1,4 +1,4 @@
-package app.lawnchair.compatlib;
+package com.mylauncher.compatlib;
 
 import android.app.ActivityOptions;
 import android.content.Context;

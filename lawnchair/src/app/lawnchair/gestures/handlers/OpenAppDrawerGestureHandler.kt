@@ -1,8 +1,8 @@
-package app.lawnchair.gestures.handlers
+package com.mylauncher.gestures.handlers
 
 import android.content.Context
-import app.lawnchair.LawnchairLauncher
-import app.lawnchair.animateToAllApps
+import com.mylauncher.LawnchairLauncher
+import com.mylauncher.animateToAllApps
 
 open class OpenAppDrawerGestureHandler(context: Context) : GestureHandler(context) {
 

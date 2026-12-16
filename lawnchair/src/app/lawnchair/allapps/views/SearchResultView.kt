@@ -1,15 +1,15 @@
-package app.lawnchair.allapps.views
+package com.mylauncher.allapps.views
 
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast
-import app.lawnchair.search.adapter.CONTACT
-import app.lawnchair.search.adapter.FILES
-import app.lawnchair.search.adapter.MARKET_STORE
-import app.lawnchair.search.adapter.START_PAGE
-import app.lawnchair.search.adapter.SearchTargetCompat
-import app.lawnchair.search.adapter.WEB_SUGGESTION
+import com.mylauncher.search.adapter.CONTACT
+import com.mylauncher.search.adapter.FILES
+import com.mylauncher.search.adapter.MARKET_STORE
+import com.mylauncher.search.adapter.START_PAGE
+import com.mylauncher.search.adapter.SearchTargetCompat
+import com.mylauncher.search.adapter.WEB_SUGGESTION
 import com.android.app.search.LayoutType
 
 sealed interface SearchResultView {

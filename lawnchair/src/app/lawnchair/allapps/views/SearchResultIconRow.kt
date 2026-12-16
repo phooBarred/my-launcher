@@ -1,4 +1,4 @@
-package app.lawnchair.allapps.views
+package com.mylauncher.allapps.views
 
 import android.content.Context
 import android.util.AttributeSet
@@ -7,14 +7,14 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.view.ViewCompat
 import androidx.core.view.isVisible
-import app.lawnchair.allapps.views.SearchResultView.Companion.FLAG_HIDE_SUBTITLE
-import app.lawnchair.font.FontManager
-import app.lawnchair.search.adapter.CALCULATOR
-import app.lawnchair.search.adapter.HISTORY
-import app.lawnchair.search.adapter.SETTINGS
-import app.lawnchair.search.adapter.SearchTargetCompat
-import app.lawnchair.search.adapter.WEB_SUGGESTION
-import app.lawnchair.util.copyToClipboard
+import com.mylauncher.allapps.views.SearchResultView.Companion.FLAG_HIDE_SUBTITLE
+import com.mylauncher.font.FontManager
+import com.mylauncher.search.adapter.CALCULATOR
+import com.mylauncher.search.adapter.HISTORY
+import com.mylauncher.search.adapter.SETTINGS
+import com.mylauncher.search.adapter.SearchTargetCompat
+import com.mylauncher.search.adapter.WEB_SUGGESTION
+import com.mylauncher.util.copyToClipboard
 import com.android.app.search.LayoutType
 import com.android.launcher3.R
 import com.android.launcher3.views.BubbleTextHolder

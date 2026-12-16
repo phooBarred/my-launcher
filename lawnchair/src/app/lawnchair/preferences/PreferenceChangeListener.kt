@@ -1,4 +1,4 @@
-package app.lawnchair.preferences
+package com.mylauncher.preferences
 
 fun interface PreferenceChangeListener {
     fun onPreferenceChange()

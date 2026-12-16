@@ -1,4 +1,4 @@
-package app.lawnchair.ui.preferences.components
+package com.mylauncher.ui.preferences.components
 
 import android.annotation.SuppressLint
 import android.app.WallpaperManager
@@ -32,10 +32,10 @@ import androidx.core.graphics.drawable.toBitmap
 import androidx.core.graphics.drawable.toDrawable
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import app.lawnchair.ui.util.isPlayStoreFlavor
-import app.lawnchair.util.FileAccessManager
-import app.lawnchair.util.FileAccessState
-import app.lawnchair.util.scaleDownToDisplaySize
+import com.mylauncher.ui.util.isPlayStoreFlavor
+import com.mylauncher.util.FileAccessManager
+import com.mylauncher.util.FileAccessState
+import com.mylauncher.util.scaleDownToDisplaySize
 import com.android.launcher3.R
 import com.google.accompanist.drawablepainter.rememberDrawablePainter
 import kotlinx.coroutines.Dispatchers
