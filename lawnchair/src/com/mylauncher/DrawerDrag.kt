@@ -3,6 +3,8 @@ package com.mylauncher
 import android.graphics.Color
 import android.graphics.Rect
 import android.graphics.drawable.GradientDrawable
+import android.os.Process
+import android.text.TextUtils
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
@@ -11,6 +13,8 @@ import android.widget.Toast
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.RecyclerView
 import com.android.launcher3.AbstractFloatingView
+import com.android.launcher3.BubbleTextView
+import com.android.launcher3.R
 import com.android.launcher3.DropTarget.DragObject
 import com.android.launcher3.Launcher
 import com.android.launcher3.LauncherSettings.Favorites
@@ -23,6 +27,9 @@ import com.android.launcher3.model.data.AppInfo
 import com.android.launcher3.model.data.FolderInfo
 import com.android.launcher3.touch.ItemLongClickListener
 import com.mylauncher.data.AppDatabase
+import com.mylauncher.preferences.PreferenceManager
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 /** Stay in All Apps until the pointer reaches Home. Only ACTION_UP commits a drawer change. */
@@ -42,6 +49,9 @@ class DrawerDrag(
         gravity = Gravity.CENTER
         setTextColor(Color.WHITE)
         textSize = 15f
+        setSingleLine()
+        ellipsize = TextUtils.TruncateAt.END
+        setPadding((12 * density).toInt(), 0, (12 * density).toInt(), 0)
         background = GradientDrawable().apply {
             setColor(Color.rgb(20, 45, 72))
             cornerRadius = 24 * density
@@ -49,13 +59,22 @@ class DrawerDrag(
     }
     private var active = false
     private var home = false
-    private var over: FolderIcon? = null
+    private val manualFolders = PreferenceManager.getInstance(launcher).drawerList.get()
+    private val halo = GradientDrawable().apply {
+        shape = GradientDrawable.OVAL
+        setStroke((2.5f * density).toInt(), Color.rgb(67, 201, 173))
+    }
+    private val area = Rect()
+    private val origin = IntArray(2)
+    private val screen = IntArray(2)
+    private var over: View? = null
     private var side = 0
     private var moved = false
     private val advance = object : Runnable {
         override fun run() {
             if (!active || side == 0) return
             val pages = list.layoutManager as? DrawerPages
+            highlight(null)
             if (pages == null) list.smoothScrollBy(0, list.height / 2 * side) else pages.turn(side)
             layer.postDelayed(this, 800)
         }
@@ -67,28 +86,81 @@ class DrawerDrag(
 
     override fun shouldStartDrag(distanceDragged: Double) = home
 
-    private fun hit(view: View, x: Int, y: Int): Boolean {
-        val rect = Rect()
-        val origin = IntArray(2)
+    private fun target(x: Int, y: Int): View? {
+        if (!manualFolders || list.scrollState != RecyclerView.SCROLL_STATE_IDLE) return null
         layer.getLocationOnScreen(origin)
-        return view.isShown && view.getGlobalVisibleRect(rect) && rect.contains(x + origin[0], y + origin[1])
-    }
-
-    private fun target(x: Int, y: Int): FolderIcon? {
+        val sx = x + origin[0]
+        val sy = y + origin[1]
         for (index in 0 until list.childCount) {
-            val container = list.getChildAt(index) as? ViewGroup ?: continue
-            val icon = container.getChildAt(0) as? FolderIcon ?: continue
-            val id = (icon.tag as FolderInfo).drawerId
-            if (id > 0 && id != sourceId && hit(icon, x, y)) return icon
+            val cell = list.getChildAt(index)
+            if (!cell.isShown || !cell.getGlobalVisibleRect(area) || !area.contains(sx, sy)) continue
+            if (cell is BubbleTextView) {
+                val app = cell.tag as? AppInfo ?: continue
+                if (app.user != Process.myUserHandle() || app.toComponentKey().toString() == key) continue
+                // The rows can be quite tall. Limit the drop zone to the icon and a small touch margin.
+                cell.getLocationOnScreen(screen)
+                cell.getIconBounds(area)
+                val margin = (10 * density).toInt()
+                area.inset(-margin, -margin)
+                if (area.contains(sx - screen[0], sy - screen[1])) return cell
+            } else if (cell is ViewGroup) {
+                val folder = cell.getChildAt(0) as? FolderIcon ?: continue
+                val id = (folder.tag as? FolderInfo)?.drawerId ?: continue
+                if (id > 0 && id != sourceId && folder.getGlobalVisibleRect(area) && area.contains(sx, sy)) {
+                    return folder
+                }
+            }
         }
         return null
     }
 
-    private fun highlight(icon: FolderIcon?) {
+    private fun highlight(icon: View?) {
         if (over === icon) return
-        over?.apply { scaleX = 1f; scaleY = 1f }
+        over?.overlay?.remove(halo)
+        (over as? FolderIcon)?.apply { scaleX = 1f; scaleY = 1f }
         over = icon
-        icon?.apply { scaleX = 1.14f; scaleY = 1.14f }
+        if (icon is BubbleTextView) {
+            icon.getIconBounds(area)
+            val padding = (5 * density).toInt()
+            area.inset(-padding, -padding)
+            halo.bounds = area
+            icon.overlay.add(halo)
+        } else if (icon is FolderIcon) {
+            icon.scaleX = 1.14f
+            icon.scaleY = 1.14f
+        }
+    }
+
+    // The adapter and its visible children can be replaced on separate frames after a Room write.
+    // Wait for the actual bound icon, even if the recycler bounds never change.
+    private suspend fun showNewFolder(id: Int) {
+        var scrolled = false
+        repeat(30) {
+            delay(if (it == 0) 200L else 65L)
+            val drawer = launcher.appsView
+            val current = drawer.activeRecyclerView ?: return
+            if (!current.isShown || !current.hasWindowFocus() || drawer.isSearching ||
+                launcher.dragController.isDragging || Folder.getOpen(launcher) != null ||
+                current.scrollState != RecyclerView.SCROLL_STATE_IDLE
+            ) return
+            if (current.isComputingLayout || current.hasPendingAdapterUpdates()) return@repeat
+
+            for (i in 0 until current.childCount) {
+                val cell = current.getChildAt(i) as? ViewGroup ?: continue
+                val icon = cell.getChildAt(0) as? FolderIcon ?: continue
+                if ((icon.tag as? FolderInfo)?.drawerId == id && icon.isShown) {
+                    icon.performClick()
+                    return
+                }
+            }
+            if (!scrolled) {
+                val position = current.apps.adapterItems.indexOfFirst { it.folderInfo?.drawerId == id }
+                if (position >= 0) {
+                    scrolled = true
+                    current.scrollToPosition(position)
+                }
+            }
+        }
     }
 
     fun move(x: Int, y: Int, distance: Int) {
@@ -109,11 +181,13 @@ class DrawerDrag(
         highlight(if (top) null else target(x, y))
         bar.text = when {
             remove -> "Release to take out of folder"
-            over != null -> "Move to " + (over!!.tag as FolderInfo).title
+            over?.tag is AppInfo -> launcher.getString(R.string.drawer_create_with, (over?.tag as AppInfo).title)
+            over?.tag is FolderInfo -> "Move to " + (over?.tag as FolderInfo).title
             locked && sourceId != null -> "Take out of folder"
-            locked -> "Drop on a folder"
+            locked -> launcher.getString(R.string.drawer_drop_hint)
             sourceId != null -> "↑  Home                 Take out of folder"
-            else -> "↑  Home     •     Drop on a folder"
+            !manualFolders -> "↑  Home"
+            else -> "↑  Home   •   " + launcher.getString(R.string.drawer_drop_hint)
         }
         val next = when {
             top -> 0
@@ -137,14 +211,26 @@ class DrawerDrag(
         if (!active || home || list.scrollState != RecyclerView.SCROLL_STATE_IDLE) return
         if (x !in 0 until layer.width || y !in 0 until layer.height) return
         val remove = sourceId != null && y < bar.y + 52 * density && (x > layer.width / 2 || locked)
-        val to = if (remove) null else (target(x, y)?.tag as? FolderInfo)?.drawerId ?: return
+        val drop = if (remove) null else target(x, y)?.tag ?: return
+        val to = (drop as? FolderInfo)?.drawerId
+        val other = (drop as? AppInfo)?.toComponentKey()?.toString()
+        if (!remove && to == null && other == null) return
         val dao = AppDatabase.INSTANCE.get(launcher).folderDao()
         launcher.lifecycleScope.launch {
             val message = try {
-                if (!dao.move(key, sourceId, to)) "No change"
+                if (other != null) {
+                    val id = dao.groupApps(key, sourceId, other, launcher.getString(R.string.drawer_new_folder))
+                    if (id != null) {
+                        showNewFolder(id)
+                        return@launch
+                    }
+                    launcher.getString(R.string.drawer_pair_filed)
+                } else if (!dao.move(key, sourceId, to)) "No change"
                 else if (remove) "Taken out of folder" else "Moved to folder"
+            } catch (cancelled: CancellationException) {
+                throw cancelled
             } catch (error: Exception) {
-                "Could not save the move"
+                if (other == null) "Could not save the move" else launcher.getString(R.string.drawer_pair_error)
             }
             Toast.makeText(launcher, message, Toast.LENGTH_SHORT).show()
         }

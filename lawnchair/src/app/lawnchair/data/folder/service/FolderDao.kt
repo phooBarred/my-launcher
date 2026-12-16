@@ -61,6 +61,38 @@ interface FolderDao {
         }
     }
 
+    @Insert
+    suspend fun createFolder(folder: FolderInfoEntity): Long
+
+    @Query("SELECT COALESCE(MAX(rank), -1) + 1 FROM Folders")
+    suspend fun nextFolderRank(): Int
+
+    @Query("SELECT title FROM Folders")
+    suspend fun folderNames(): List<String>
+
+    /** Recheck membership inside the write transaction, even after a long drag or page turn. */
+    @Transaction
+    suspend fun groupApps(dragged: String, source: Int?, target: String, defaultTitle: String): Int? {
+        if (dragged == target || memberships(target).isNotEmpty()) return null
+        val old = memberships(dragged)
+        if (source == null && old.isNotEmpty()) return null
+        if (source != null && old.singleOrNull()?.folderId != source) return null
+
+        val names = folderNames().toSet()
+        var title = defaultTitle
+        var suffix = 2
+        while (title in names) title = "$defaultTitle ${suffix++}"
+        val id = createFolder(FolderInfoEntity(title = title, rank = nextFolderRank())).toInt()
+        if (source != null) check(move(dragged, source, null))
+        insertFolderItems(
+            listOf(
+                FolderItemEntity(folderId = id, rank = 0, componentKey = target),
+                FolderItemEntity(folderId = id, rank = 1, componentKey = dragged),
+            ),
+        )
+        return id
+    }
+
     // Move just this component. Never rebuild a folder from the visible (installed) subset.
     @Transaction
     suspend fun move(key: String, source: Int?, target: Int?): Boolean {

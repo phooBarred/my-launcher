@@ -3,7 +3,7 @@ param(
     [Parameter(Mandatory)][string]$Version,
     [string]$Notes = "",
     [string]$ApkUrl = "",
-    [string]$UpdateFeed = "",
+    [string]$UpdateFeed = "https://github.com/phooBarred/my-launcher/releases/latest/download/update.json",
     [Parameter(Mandatory)][string]$KeyDirectory,
     [Parameter(Mandatory)][string]$OutputDirectory,
     [switch]$AlreadyBuilt

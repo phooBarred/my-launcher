@@ -3630,7 +3630,8 @@ public class Workspace<T extends View & PageIndicator> extends PagedView<T>
                 || updatedDots.test(packageUserKey);
 
         ItemOperator op = (info, v) -> {
-            if (info instanceof WorkspaceItemInfo && v instanceof BubbleTextView) {
+            if ((info instanceof WorkspaceItemInfo || info instanceof com.android.launcher3.model.data.AppInfo)
+                    && v instanceof BubbleTextView) {
                 if (matcher.test(info)) {
                     ((BubbleTextView) v).applyDotState(info, true /* animate */);
                 }

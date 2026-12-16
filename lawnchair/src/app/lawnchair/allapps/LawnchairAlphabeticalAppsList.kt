@@ -15,6 +15,7 @@ import com.mylauncher.util.categorizeAppsWithSystemAndGoogle
 import com.android.launcher3.InvariantDeviceProfile.OnIDPChangeListener
 import com.android.launcher3.allapps.AllAppsStore
 import com.android.launcher3.allapps.AlphabeticalAppsList
+import com.android.launcher3.allapps.AppInfoComparator
 import com.android.launcher3.allapps.BaseAllAppsAdapter.AdapterItem
 import com.android.launcher3.allapps.PrivateProfileManager
 import com.android.launcher3.allapps.WorkProfileManager
@@ -42,6 +43,7 @@ class LawnchairAlphabeticalAppsList<T>(
     private val viewModel: FolderViewModel by (context as ComponentActivity).viewModels()
     private var folderList = mutableListOf<FolderInfo>()
     private val filteredList = mutableListOf<AppInfo>()
+    private val appOrder = AppInfoComparator(context)
 
     private val folderOrder = FolderOrderUtils.stringToIntList(prefs.drawerListOrder.get())
 
@@ -95,7 +97,9 @@ class LawnchairAlphabeticalAppsList<T>(
                 } else {
                     val folderInfo = FolderInfo().apply {
                         title = category
-                        apps.forEach { add(it) }
+                        apps.sortedWith(appOrder).forEachIndexed { index, app ->
+                            add(AppInfo(app).apply { rank = index })
+                        }
                     }
                     mAdapterItems.add(AdapterItem.asFolder(folderInfo))
                 }
@@ -104,7 +108,11 @@ class LawnchairAlphabeticalAppsList<T>(
         } else {
             val visible = appList.filterNotNull().associateBy { it.componentKey }
             folderList.forEach { folder ->
-                val members = folder.getContents().mapNotNull { visible[it.componentKey] }.distinctBy { it.componentKey }
+                // Display the live labels in drawer order without rewriting stored ranks or Home copies.
+                val members = folder.getContents()
+                    .mapNotNull { visible[it.componentKey] }
+                    .distinctBy { it.componentKey }
+                    .sortedWith(appOrder)
                 if (members.isNotEmpty()) {
                     val folderInfo = FolderInfo().apply {
                         drawerId = folder.id

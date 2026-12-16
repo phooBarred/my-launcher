@@ -226,11 +226,7 @@ public class FolderIcon extends FrameLayout implements FolderListener, FloatingI
         icon.setContentDescription(icon.getAccessiblityTitle(folderInfo.title));
 
         // Keep the notification dot up to date with the sum of all the content's dots.
-        FolderDotInfo folderDotInfo = new FolderDotInfo();
-        for (ItemInfo si : folderInfo.getContents()) {
-            folderDotInfo.addDotInfo(activity.getDotInfoForItem(si));
-        }
-        icon.setDotInfo(folderDotInfo);
+        icon.refreshNotificationDots();
 
         icon.setAccessibilityDelegate(activity.getAccessibilityDelegate());
 
@@ -510,6 +506,15 @@ public class FolderIcon extends FrameLayout implements FolderListener, FloatingI
                 itemReturnedOnFailedDrop ? item.rank : mInfo.getContents().size(),
                 itemReturnedOnFailedDrop
         );
+    }
+
+    /** Recompute from current per-app notifications, including when the last one is dismissed. */
+    public void refreshNotificationDots() {
+        FolderDotInfo total = new FolderDotInfo();
+        for (ItemInfo member : mInfo.getContents()) {
+            total.addDotInfo(mActivity.getDotInfoForItem(member));
+        }
+        setDotInfo(total);
     }
 
     public void setDotInfo(FolderDotInfo dotInfo) {

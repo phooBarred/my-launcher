@@ -35,6 +35,7 @@ import com.android.launcher3.recyclerview.AllAppsRecyclerViewPool;
 import com.android.launcher3.util.ComponentKey;
 import com.android.launcher3.util.PackageUserKey;
 import com.android.launcher3.views.ActivityContext;
+import com.android.launcher3.folder.FolderIcon;
 
 import java.io.PrintWriter;
 import java.util.ArrayList;
@@ -225,7 +226,7 @@ public class AllAppsStore<T extends Context & ActivityContext> {
                     child.applyDotState(info, true /* animate */);
                 }
             }
-        });
+        }, FolderIcon::refreshNotificationDots);
     }
 
     /**
@@ -252,6 +253,10 @@ public class AllAppsStore<T extends Context & ActivityContext> {
     }
 
     private void updateAllIcons(Consumer<BubbleTextView> action) {
+        updateAllIcons(action, null);
+    }
+
+    private void updateAllIcons(Consumer<BubbleTextView> action, Consumer<FolderIcon> folderAction) {
         for (int i = mIconContainers.size() - 1; i >= 0; i--) {
             ViewGroup parent = mIconContainers.get(i);
             int childCount = parent.getChildCount();
@@ -260,6 +265,9 @@ public class AllAppsStore<T extends Context & ActivityContext> {
                 View child = parent.getChildAt(j);
                 if (child instanceof BubbleTextView) {
                     action.accept((BubbleTextView) child);
+                } else if (folderAction != null && child instanceof ViewGroup group
+                        && group.getChildAt(0) instanceof FolderIcon folder) {
+                    folderAction.accept(folder);
                 }
             }
         }

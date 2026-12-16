@@ -27,6 +27,40 @@ existing stored mode keys. Lawnfeed, Lawnicons, the icon pack action and the
 separate SystemUI icon loader retain their original external package names.
 No private backup or private signing material belongs in source control.
 
+## Creating a folder in the app drawer
+
+Starting with 0.3, long press one app in the default personal drawer, then
+move it over a second app. A ring and the text “Create folder with …”
+identify the target. Release there to make a folder, then tap its title to
+rename it. New folders start with “New folder”, “New folder 2” and so on.
+Drop on a folder to add to it, or drag toward the top to take an app to Home.
+The automatic category layout, search results and work or private profiles
+are excluded from manual folder creation.
+
+App labels inside drawer folders follow the same locale-aware alphabetical
+order as the app drawer. This is a display rule. It preserves saved member
+ranks, custom folder order and manually arranged Home folders. If the
+drawer also shows filed apps as individual icons, drag from inside a folder
+to move an app that already belongs to it. This avoids duplicate membership.
+
+The badge on the folder counts active notifications across its apps.
+The badges inside the folder identify which app has a notification. The
+Android notification listener must have access for this feature.
+
+The emulator test in verification/check_drawer_pair.py checks English UI
+Automator captures. The fixture starts with an unsorted Other utilities
+folder and unfiled Amazon Alexa and Badge Test icons (pairInitial). Drag
+Amazon Alexa onto Badge Test (pairOpen), then close the folder (pairClosed).
+Reopen and capture one active notification (withBadge), dismiss it
+(withoutBadge), then post it again (badgeLive). Close and reopen (afterLive).
+Restart and capture Other utilities (orderOtherutilities). Drop Camera/Pics/Video
+onto the new folder and reopen it (orderNewfolder). Capture the drawer before
+dragging Google (beforeInvalid), after dropping in the gap below Gemini
+(afterGap), and after cancelling over Gemini (afterCancel). Swipe to page two
+(page2Before) and drag Test 55 onto Test 59 (page2Grouped). Use an .xml
+extension for each capture and run
+`python verification/check_drawer_pair.py <capture-directory>`.
+
 ## Using the drawer
 
 Open Home settings > App drawer. Swipe between pages is on by default. The
@@ -93,14 +127,25 @@ The included PowerShell script is for a Windows release environment. Pass explic
 
 ## Update feed
 
-The GitHub release is available for manual installation. There is no polling job. Updates
-is available directly in Settings. Once a host is approved, pass -UpdateFeed
-with the stable HTTPS metadata URL and -ApkUrl with the HTTPS URL of that
-version's APK to release.ps1. The first feed-enabled APK must be installed
-manually over 0.2. Alternatively future APKs can always be sideloaded with
-the same signing identity. The script never publishes. It creates a template
-when the APK URL is absent. With an APK URL, serve the generated update.json
-only after the matching APK is available. The JSON fields are
+Version 0.3 checks the following address when the user taps Check for updates
+in Settings > Updates. No polling job runs in the background.
+
+<https://github.com/phooBarred/my-launcher/releases/latest/download/update.json>
+
+Builds up through 0.2 require one manual upgrade to enable the feed.
+Use the same application ID and signing key for all updates. The script can
+generate update.json when passed the exact versioned HTTPS URL via -ApkUrl.
+Use -UpdateFeed to change the discovery URL. Leave the feed empty for an
+independent distribution with no release host. The script never uploads.
+
+Publish the matching APK and metadata together as a draft release. Check
+the uploaded sizes and SHA-256 digests first, then publish as latest. If
+an upload fails, retry the draft instead of replacing a previous release.
+A typical release uses two assets and about 32 MB. This is within the
+[GitHub release limits](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases)
+of 1,000 assets per release, each under 2 GiB, with no total release size
+or bandwidth cap. Keep the previous release available for recovery.
+The JSON fields are
 
 * package — com.mylauncher
 * versionCode — positive integer, strictly higher than the installed code

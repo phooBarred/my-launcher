@@ -1,4 +1,4 @@
-"""Check UI Automator captures from the 0.2 portrait regression fixture."""
+"""Check UI Automator captures from the portrait regression fixture, sorted as of 0.3."""
 import argparse
 from pathlib import Path
 from xml.etree import ElementTree
@@ -34,10 +34,12 @@ def verify(directory):
     assert len(set(b[0] for b in grid)) == 4 and len(set(b[1] for b in grid)) == 4
     assert all(grid[i][3] <= grid[i + 4][1] for i in range(12))
     assert all(grid[i][2] <= grid[i + 1][0] for i in range(15) if (i + 1) % 4)
-    assert regular["Camera"] == grid[0]
+    expected = ["Calendar", "Camera", "Chrome", "Clock", "Contacts", "Drive", "Files",
+                "Maps", "Photos", "Settings"]
+    assert [regular[label] for label in expected] == grid[:len(expected)]
     assert small["YouTube"] in grid[:2]
     assert small["YT Music"] in grid[:2]
-    print("Same controls and origin, 4 x 4 cells, no overlap, 16 + 2 across pages.")
+    print("Sorted grid, aligned controls, 4 x 4 cells, no overlap, 16 + 2 across pages.")
 
 
 if __name__ == "__main__":
