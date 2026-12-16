@@ -41,6 +41,26 @@ interface FolderDao {
     @Query("UPDATE Folders SET timestamp = :now WHERE id = :id")
     suspend fun touch(id: Int, now: Long)
 
+    @Query("UPDATE Folders SET title = :title, timestamp = :now WHERE id = :id")
+    suspend fun rename(id: Int, title: String, now: Long): Int
+
+    @Query("SELECT item_info FROM FolderItems WHERE item_info IS NOT NULL")
+    suspend fun filedComponents(): List<String>
+
+    @Transaction
+    suspend fun appendUnfiled(target: Int, keys: List<String>) {
+        val current = requireNotNull(getFolderWithItems(target))
+        val taken = filedComponents().toSet()
+        val start = (current.items.maxOfOrNull { it.rank } ?: -1) + 1
+        val items = keys.distinct().filterNot { it in taken }.mapIndexed { i, key ->
+            FolderItemEntity(folderId = target, rank = start + i, componentKey = key)
+        }
+        if (items.isNotEmpty()) {
+            insertFolderItems(items)
+            touch(target, System.currentTimeMillis())
+        }
+    }
+
     // Move just this component. Never rebuild a folder from the visible (installed) subset.
     @Transaction
     suspend fun move(key: String, source: Int?, target: Int?): Boolean {

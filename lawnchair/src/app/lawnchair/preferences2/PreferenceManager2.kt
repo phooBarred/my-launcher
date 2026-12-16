@@ -611,6 +611,12 @@ class PreferenceManager2 private constructor(private val context: Context) :
         onSet = { reloadHelper.reloadGrid() },
     )
 
+    val expandedFolders = preference(
+        key = booleanPreferencesKey(name = "my_launcher_expanded_folders"),
+        defaultValue = true,
+        onSet = { reloadHelper.recreate() },
+    )
+
     val folderColumns = idpPreference(
         key = intPreferencesKey(name = "folder_columns"),
         defaultSelector = { numFolderColumns[INDEX_DEFAULT] },

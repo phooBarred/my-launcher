@@ -84,7 +84,7 @@ public class FolderPagedView extends PagedView<PageIndicatorDots> implements Cli
 
     @Thunk final ArrayMap<View, Runnable> mPendingAnimations = new ArrayMap<>();
 
-    private final FolderGridOrganizer mOrganizer;
+    private FolderGridOrganizer mOrganizer;
     private final ViewCache mViewCache;
 
     private int mAllocatedContentSize;
@@ -114,6 +114,10 @@ public class FolderPagedView extends PagedView<PageIndicatorDots> implements Cli
         mViewCache = activityContext.getViewCache();
     }
 
+    void useFixedGrid(int columns, int rows) {
+        mOrganizer = new FolderGridOrganizer(columns, rows);
+    }
+
     public void setFolder(Folder folder) {
         mFolder = folder;
         mPageIndicator = folder.findViewById(R.id.folder_page_indicator);
@@ -125,7 +129,8 @@ public class FolderPagedView extends PagedView<PageIndicatorDots> implements Cli
      */
     private void setupContentDimensions(int count) {
         mAllocatedContentSize = count;
-        mOrganizer.setContentSize(count);
+        // The expanded surface keeps every slot, including on a sparse last page.
+        mOrganizer.setContentSize(mFolder.isExpandedPanel() ? itemsPerPage() : count);
         mGridCountX = mOrganizer.getCountX();
         mGridCountY = mOrganizer.getCountY();
 
@@ -236,6 +241,7 @@ public class FolderPagedView extends PagedView<PageIndicatorDots> implements Cli
             }
         }
 
+        if (icon instanceof BubbleTextView label) label.setCenterVertically(mFolder.isExpandedPanel());
         icon.setOnClickListener(mFolder.mActivityContext.getItemOnClickListener());
         icon.setOnLongClickListener(mFolder);
         icon.setOnFocusChangeListener(mFocusIndicatorHelper);
@@ -285,7 +291,13 @@ public class FolderPagedView extends PagedView<PageIndicatorDots> implements Cli
         width -= (getPaddingLeft() + getPaddingRight());
         height -= (getPaddingTop() + getPaddingBottom());
         for (int i = getChildCount() - 1; i >= 0; i --) {
-            ((CellLayout) getChildAt(i)).setFixedSize(width, height);
+            CellLayout page = getPageAt(i);
+            if (mFolder.isExpandedPanel()) {
+                android.graphics.Point gap = mFolder.mActivityContext.getDeviceProfile().folderCellLayoutBorderSpacePx;
+                page.setCellDimensions((width - gap.x * (mGridCountX - 1)) / mGridCountX,
+                        (height - gap.y * (mGridCountY - 1)) / mGridCountY);
+            }
+            page.setFixedSize(width, height);
         }
     }
 
@@ -368,6 +380,10 @@ public class FolderPagedView extends PagedView<PageIndicatorDots> implements Cli
         // Update footer
         mPageIndicator.setVisibility(getPageCount() > 1 ? View.VISIBLE : View.GONE);
         // Set the gravity as LEFT or RIGHT instead of START, as START depends on the actual text.
+        if (mFolder.isExpandedPanel()) {
+            mFolder.mFolderName.setGravity(Gravity.CENTER);
+            return;
+        }
         mFolder.mFolderName.setGravity(getPageCount() > 1 ?
                 (mIsRtl ? Gravity.RIGHT : Gravity.LEFT) : Gravity.CENTER_HORIZONTAL);
     }

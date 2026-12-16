@@ -490,7 +490,9 @@ public class BubbleTextView extends TextView implements ItemInfoUpdateReceiver,
      * be effective.
      */
     protected boolean shouldUseTwoLine() {
-        return (mDisplay == DISPLAY_ALL_APPS && com.android.launcher3.config.FeatureFlags.twoLineAllApps(getContext()))
+        return ((mDisplay == DISPLAY_ALL_APPS || mDisplay == DISPLAY_DRAWER_FOLDER)
+                    && com.android.launcher3.config.FeatureFlags.twoLineAllApps(getContext()))
+                || (mDisplay == DISPLAY_FOLDER && com.android.launcher3.config.FeatureFlags.twoLineHome(getContext()))
                 || (mDisplay == DISPLAY_WORKSPACE && com.android.launcher3.config.FeatureFlags.twoLineHome(getContext()))
                 || (com.android.launcher3.config.FeatureFlags.ENABLE_TWOLINE_DEVICESEARCH.get()
                         && mDisplay == DISPLAY_SEARCH_RESULT);
@@ -814,7 +816,8 @@ public class BubbleTextView extends TextView implements ItemInfoUpdateReceiver,
             setPadding(getPaddingLeft(), Math.max(0, (height - cellHeightPx) / 2), getPaddingRight(),
                     getPaddingBottom());
         }
-        if (wrap && (mDisplay == DISPLAY_ALL_APPS || mDisplay == DISPLAY_WORKSPACE)) {
+        if (wrap && (mDisplay == DISPLAY_ALL_APPS || mDisplay == DISPLAY_WORKSPACE
+                || mDisplay == DISPLAY_FOLDER || mDisplay == DISPLAY_DRAWER_FOLDER)) {
             int room = height - getPaddingTop() - getPaddingBottom()
                     - (folderLabel ? 0 : mIconSize + getCompoundDrawablePadding());
             int lines = (room >= 2 * getLineHeight() || MeasureSpec.getMode(heightMeasureSpec)

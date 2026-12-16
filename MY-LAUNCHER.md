@@ -44,6 +44,32 @@ empty spot on Home and release. Pause at the edge to change Home pages.
 The copy contains the folder’s installed apps at drop time. Changes to that
 copy and to the original drawer folder are independent.
 
+## Large folders in 0.2
+
+Large folders is on by default for portrait phones. The title is above a
+four-column panel. Apps start at the upper left and the panel stays the
+same size on sparse pages. Swipe on the panel to change pages. Rows adapt
+to the available height and the size of the icons and text. Landscape,
+tablets and very short windows use the compact folder layout. To use the
+original row and column preferences in portrait, turn off Large folders in
+Home settings > Folders. Those saved values are unchanged.
+
+Tap the title to rename, the circle to choose a color, or + to select apps.
+The picker lists visible apps from the owner profile. In the drawer, the
+picker leaves out apps already filed in another folder. Drag an app to
+move it between folders. On Home, adding an app creates a shortcut in
+that independent copy. A locked Home layout disables the add action.
+
+The portrait layout check in verification/check_folder_layout.py reads four
+local UI Automator hierarchy captures. The English Pixel 9 Pro test layout
+uses Music with YT Music and YouTube (newMusic.xml), Other utilities with
+Camera, Chrome, Calendar, Clock, Drive, Maps, Contacts, Photos, Files and
+Settings (newPanel.xml) and a folder with sample labels Test 11 through
+Test 28 (newMany.xml and newMore.xml for the first and second pages).
+Run `python verification/check_folder_layout.py <capture-directory>` at
+normal system font size. The script checks the actions, the first cell,
+the four-by-four grid and the second page. Keep captures outside Git.
+
 ## Check a backup locally
 
 With Python 3.11 or later and SQLite deserialization support, run
@@ -71,7 +97,7 @@ The GitHub release is available for manual installation. There is no polling job
 is available directly in Settings. Once a host is approved, pass -UpdateFeed
 with the stable HTTPS metadata URL and -ApkUrl with the HTTPS URL of that
 version's APK to release.ps1. The first feed-enabled APK must be installed
-manually over 0.1. Alternatively future APKs can always be sideloaded with
+manually over 0.2. Alternatively future APKs can always be sideloaded with
 the same signing identity. The script never publishes. It creates a template
 when the APK URL is absent. With an APK URL, serve the generated update.json
 only after the matching APK is available. The JSON fields are

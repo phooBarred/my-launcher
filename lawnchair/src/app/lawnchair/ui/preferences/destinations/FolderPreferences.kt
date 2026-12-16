@@ -43,6 +43,11 @@ fun FolderPreferences(
         val prefs = preferenceManager()
         val prefs2 = preferenceManager2()
         PreferenceGroup(heading = stringResource(id = R.string.general_label)) {
+            SwitchPreference(
+                label = stringResource(id = R.string.expanded_folders),
+                description = stringResource(id = R.string.expanded_folders_hint),
+                adapter = prefs2.expandedFolders.getAdapter(),
+            )
             ColorPreference(preference = prefs2.folderColor)
             SliderPreference(
                 label = stringResource(id = R.string.folder_preview_bg_opacity_label),
@@ -59,7 +64,7 @@ fun FolderPreferences(
                 showAsPercentage = true,
             )
         }
-        PreferenceGroup(heading = stringResource(id = R.string.grid)) {
+        PreferenceGroup(heading = stringResource(id = R.string.compact_folder_grid)) {
             SliderPreference(
                 label = stringResource(id = R.string.max_folder_columns),
                 adapter = prefs2.folderColumns.getAdapter(),
