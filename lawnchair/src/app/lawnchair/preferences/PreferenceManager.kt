@@ -120,6 +120,8 @@ class PreferenceManager private constructor(private val context: Context) :
     val wallpaperBlur = IntPref("pref_wallpaperBlur", 25, recreate)
     val wallpaperBlurFactorThreshold = FloatPref("pref_wallpaperBlurFactor", 3.0F, recreate)
 
+    val customDrawer = BoolPref("pref_customDrawer", false)
+    val drawerSlots = StringPref("pref_drawerSlots", "")
     val sortDrawerFolders = BoolPref("pref_sortDrawerFolders", true, reloadGrid)
     val drawerListOrder = StringPref("pref_drawerListOrder", "", reloadGrid)
     val drawerList = BoolPref("pref_drawerList", true, recreate)

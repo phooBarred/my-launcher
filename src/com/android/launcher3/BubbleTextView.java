@@ -641,6 +641,8 @@ public class BubbleTextView extends TextView implements ItemInfoUpdateReceiver,
         }
         setLetterSpacing(0);
 
+        // Never squeeze a two-line title to try to make it fit a single line.
+        if (getMaxLines() == 2 && shouldUseTwoLine()) return;
         String text = getText().toString();
         TextPaint paint = getPaint();
         if (paint.measureText(text) < width) {
@@ -827,7 +829,8 @@ public class BubbleTextView extends TextView implements ItemInfoUpdateReceiver,
                 setMinLines(1);
                 setMaxLines(lines);
                 setEllipsize(TruncateAt.END);
-                setBreakStrategy(android.text.Layout.BREAK_STRATEGY_BALANCED);
+                setLetterSpacing(0);
+                setBreakStrategy(android.text.Layout.BREAK_STRATEGY_HIGH_QUALITY);
                 setHyphenationFrequency(android.text.Layout.HYPHENATION_FREQUENCY_NORMAL);
             }
         } else if (wrap) {

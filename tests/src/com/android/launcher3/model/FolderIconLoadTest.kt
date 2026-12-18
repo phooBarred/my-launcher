@@ -81,8 +81,7 @@ class FolderIconLoadTest {
     fun folderLoadedWithHighRes_3x2() {
         val items = setupAndLoadFolder(6)
         assertThat(items.size).isEqualTo(6)
-        verifyHighRes(items, 0, 1, 3, 4)
-        verifyLowRes(items, 2, 5)
+        verifyHighRes(items, 0, 1, 2, 3, 4, 5)
     }
 
     @Test
@@ -94,8 +93,8 @@ class FolderIconLoadTest {
         recreateSupportedDeviceProfiles()
 
         val items = setupAndLoadFolder(14)
-        verifyHighRes(items, 0, 1, 3, 4)
-        verifyLowRes(items, 2, 5, 6, 7, 8, 9, 10, 11, 12, 13)
+        verifyHighRes(items, 0, 1, 2, 3, 4, 5, 6, 7, 8)
+        verifyLowRes(items, 9, 10, 11, 12, 13)
     }
 
     @Test
@@ -107,8 +106,8 @@ class FolderIconLoadTest {
         recreateSupportedDeviceProfiles()
 
         val items = setupAndLoadFolder(14)
-        verifyHighRes(items, 0, 1, 4, 5)
-        verifyLowRes(items, 2, 3, 6, 7, 8, 9, 10, 11, 12, 13)
+        verifyHighRes(items, 0, 1, 2, 3, 4, 5, 6, 7, 8)
+        verifyLowRes(items, 9, 10, 11, 12, 13)
     }
 
     @Test
@@ -120,8 +119,8 @@ class FolderIconLoadTest {
         recreateSupportedDeviceProfiles()
 
         val items = setupAndLoadFolder(14)
-        verifyHighRes(items, 0, 1, 3, 4, 5)
-        verifyLowRes(items, 2, 6, 7, 8, 9, 10, 11, 12, 13)
+        verifyHighRes(items, 0, 1, 2, 3, 4, 5, 6, 7, 8)
+        verifyLowRes(items, 9, 10, 11, 12, 13)
     }
 
     @Throws(Exception::class)

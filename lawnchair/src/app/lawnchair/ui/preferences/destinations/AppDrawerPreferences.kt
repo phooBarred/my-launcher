@@ -108,6 +108,13 @@ fun AppDrawerPreferences(
                 description = stringResource(R.string.drawer_pages_hint),
                 adapter = prefs2.drawerPages.getAdapter(),
             )
+            if (drawerListAdapter.state.value && prefs2.drawerPages.getAdapter().state.value) {
+                SwitchPreference(
+                    label = stringResource(R.string.drawer_custom_title),
+                    description = stringResource(R.string.drawer_custom_description),
+                    adapter = prefs.customDrawer.getAdapter(),
+                )
+            }
             SliderPreference(
                 label = stringResource(id = R.string.app_drawer_columns),
                 adapter = prefs2.drawerColumns.getAdapter(),

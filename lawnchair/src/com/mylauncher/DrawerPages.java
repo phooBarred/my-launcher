@@ -4,6 +4,8 @@ import static com.android.launcher3.allapps.BaseAllAppsAdapter.VIEW_TYPE_MASK_IC
 
 import android.graphics.Canvas;
 import android.graphics.Paint;
+import android.graphics.Rect;
+import android.os.Process;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.accessibility.AccessibilityNodeInfo;
@@ -11,7 +13,14 @@ import android.os.Bundle;
 import androidx.recyclerview.widget.RecyclerView;
 import com.android.launcher3.DeviceProfile;
 import com.android.launcher3.views.ActivityContext;
+import com.android.launcher3.allapps.AllAppsRecyclerView;
+import com.android.launcher3.allapps.BaseAllAppsAdapter;
+import com.android.launcher3.allapps.BaseAllAppsAdapter.AdapterItem;
+import com.mylauncher.preferences.PreferenceManager;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 /** Pages the existing adapter in reading order. Profile headers occupy a whole row. */
 public final class DrawerPages extends RecyclerView.LayoutManager {
@@ -22,11 +31,24 @@ public final class DrawerPages extends RecyclerView.LayoutManager {
     private int[] slots = new int[0];
     private int offset, previousWidth, columns, rows, gridHeight, pending = -1;
     private int dragStart;
+    private final PreferenceManager prefs;
+    private DrawerOrder order;
+    // Display indices include holes. RecyclerView positions always address real, bound items.
+    private int[] positions = new int[0];
+    private boolean extraPage;
+    private boolean wasCustom;
+    private int personalLimit;
+    private final Rect drop = new Rect();
+    private final Paint outline = new Paint(Paint.ANTI_ALIAS_FLAG);
 
     private DrawerPages(RecyclerView list, ActivityContext activity) {
         this.activity = activity;
         this.list = list;
         density = list.getResources().getDisplayMetrics().density;
+        prefs = PreferenceManager.getInstance(list.getContext());
+        outline.setStyle(Paint.Style.STROKE);
+        outline.setStrokeWidth(2 * density);
+        outline.setColor(0xff43c9ad);
     }
 
     public static void install(RecyclerView list, ActivityContext activity) {
@@ -43,6 +65,11 @@ public final class DrawerPages extends RecyclerView.LayoutManager {
             final Paint dot = new Paint(Paint.ANTI_ALIAS_FLAG);
             @Override public void onDrawOver(Canvas canvas, RecyclerView rv, RecyclerView.State state) {
                 pages.drawDots(canvas, dot);
+                if (!pages.drop.isEmpty()) {
+                    Rect box = pages.drop;
+                    canvas.drawRoundRect(box.left, box.top, box.right, box.bottom,
+                            16 * pages.density, 16 * pages.density, pages.outline);
+                }
             }
         });
     }
@@ -50,11 +77,127 @@ public final class DrawerPages extends RecyclerView.LayoutManager {
     private int sign() { return getLayoutDirection() == View.LAYOUT_DIRECTION_RTL ? -1 : 1; }
     private int page() { return Math.round((float) offset / Math.max(1, getWidth())); }
     private int clamp(int page) { return Math.max(0, Math.min(starts.size() - 1, page)); }
-    public int firstPosition() { return starts.isEmpty() ? 0 : starts.get(clamp(page())); }
+    public int firstPosition() {
+        if (starts.isEmpty() || page() == 0) return 0;
+        for (int i = starts.get(clamp(page())); i < positions.length; i++) {
+            if (positions[i] >= 0) return positions[i];
+        }
+        return 0;
+    }
+
+    public boolean isCustom() {
+        return prefs.getDrawerList().get() && prefs.getCustomDrawer().get();
+    }
+
+    public void setCustom(boolean custom) {
+        if (custom == isCustom()) return;
+        if (custom && prefs.getDrawerSlots().get().isEmpty()) {
+            DrawerOrder initial = readOrder(new HashMap<>());
+            if (initial != null) prefs.getDrawerSlots().set(initial.encode());
+        }
+        prefs.getCustomDrawer().set(custom);
+        scrollToPosition(0);
+    }
+
+    public void clean() {
+        if (order == null || !isCustom() || list.hasPendingAdapterUpdates()) return;
+        order.clean();
+        prefs.getDrawerSlots().set(order.encode());
+        requestLayout();
+    }
+
+    // Only the personal icon section is movable. Leave headers, work and Private Space alone.
+    private DrawerOrder readOrder(Map<String, Integer> indices) {
+        List<AdapterItem> items = ((AllAppsRecyclerView) list).getApps().getAdapterItems();
+        ArrayList<String> keys = new ArrayList<>();
+        for (AdapterItem item : items) {
+            String key;
+            if (item.viewType == BaseAllAppsAdapter.VIEW_TYPE_FOLDER && item.folderInfo.drawerId > 0) {
+                key = "folder:" + item.folderInfo.drawerId;
+            } else if (item.viewType == BaseAllAppsAdapter.VIEW_TYPE_ICON
+                    && Process.myUserHandle().equals(item.itemInfo.user)) {
+                key = item.itemInfo.toComponentKey().toString();
+            } else {
+                break;
+            }
+            if (indices.put(key, keys.size()) != null) return null;
+            keys.add(key);
+        }
+        if (keys.isEmpty()) return null;
+        return new DrawerOrder(prefs.getDrawerSlots().get(), keys);
+    }
+
+    private void arrange(int count) {
+        Map<String, Integer> indices = new HashMap<>();
+        order = isCustom() ? readOrder(indices) : null;
+        if (order == null || indices.size() > count) {
+            order = null;
+            positions = new int[count];
+            for (int i = 0; i < count; i++) positions[i] = i;
+            return;
+        }
+        int capacity = columns * rows;
+        int end = ((order.size() + capacity - 1) / capacity) * capacity;
+        boolean hasProfiles = indices.size() != count;
+        personalLimit = hasProfiles ? order.size() : end + (extraPage ? capacity : 0);
+        int displaySize = hasProfiles ? order.size() : personalLimit;
+        positions = new int[displaySize + count - indices.size()];
+        for (int i = 0; i < displaySize; i++) {
+            positions[i] = indices.getOrDefault(order.at(i), -1);
+        }
+        for (int i = indices.size(); i < count; i++) positions[displaySize++] = i;
+    }
+
+    /** Input coordinates are relative to the recycler. */
+    public int target(int x, int y, boolean show) {
+        int width = getWidth() - getPaddingLeft() - getPaddingRight();
+        int left = x - getPaddingLeft();
+        int top = y - getPaddingTop();
+        if (order == null || width <= 0 || offset != page() * getWidth()
+                || left < 0 || left >= width || top < 0 || top >= gridHeight) return -1;
+        int column = left * columns / width;
+        int row = top * rows / gridHeight;
+        int slot = (page() * rows + row) * columns + (sign() > 0 ? column : columns - 1 - column);
+        if (slot >= personalLimit) return -1;
+        if (show) {
+            drop.set(getPaddingLeft() + column * width / columns, getPaddingTop() + row * gridHeight / rows,
+                    getPaddingLeft() + (column + 1) * width / columns, getPaddingTop() + (row + 1) * gridHeight / rows);
+            drop.inset(Math.round(3 * density), Math.round(6 * density));
+            list.invalidate();
+        }
+        return slot;
+    }
+
+    public void clearTarget() {
+        if (!drop.isEmpty()) {
+            drop.setEmpty();
+            list.invalidate();
+        }
+    }
+
+    public void move(String key, int slot) {
+        if (order == null || !isCustom() || list.hasPendingAdapterUpdates()) return;
+        if (order.move(key, slot, personalLimit)) {
+            prefs.getDrawerSlots().set(order.encode());
+            requestLayout();
+        }
+    }
+
+    public void endMove() {
+        clearTarget();
+        if (extraPage) {
+            extraPage = false;
+            requestLayout();
+        }
+    }
 
     @Override public RecyclerView.LayoutParams generateDefaultLayoutParams() {
         return new RecyclerView.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT);
+    }
+    @Override public void onAttachedToWindow(RecyclerView view) {
+        super.onAttachedToWindow(view);
+        requestLayout();
     }
     @Override public boolean canScrollHorizontally() { return starts.size() > 1; }
     @Override public int computeHorizontalScrollOffset(RecyclerView.State state) { return offset; }
@@ -68,31 +211,46 @@ public final class DrawerPages extends RecyclerView.LayoutManager {
         snap(pageFor(position));
     }
     private int pageFor(int position) {
+        if (position == 0 && order == null) return 0;
+        for (int i = 0; i < positions.length; i++) {
+            if (positions[i] == position) return pageForDisplay(i);
+        }
+        return 0;
+    }
+    private int pageForDisplay(int index) {
         int page = 0;
-        while (page + 1 < starts.size() && starts.get(page + 1) <= position) page++;
+        while (page + 1 < starts.size() && starts.get(page + 1) <= index) page++;
         return page;
     }
     @Override public void onLayoutChildren(RecyclerView.Recycler recycler, RecyclerView.State state) {
         if (state.isPreLayout()) return;
         DeviceProfile dp = activity.getDeviceProfile();
-        int anchor = pending >= 0 ? pending : starts.isEmpty() ? 0 :
+        int anchor = starts.isEmpty() ? 0 :
                 starts.get(clamp(Math.round(offset / (float) Math.max(previousWidth, 1))));
+        int requested = pending;
+        if (wasCustom != isCustom()) {
+            wasCustom = isCustom();
+            requested = 0;
+        }
         previousWidth = getWidth();
         pending = -1;
         columns = Math.max(1, dp.numShownAllAppsColumns);
         gridHeight = Math.max(1, getHeight() - getPaddingTop() - getPaddingBottom() - Math.round(26 * density));
         rows = Math.max(1, Math.min(6, gridHeight / Math.max(1, dp.allAppsCellHeightPx)));
         starts.clear();
-        slots = new int[state.getItemCount()];
+        arrange(state.getItemCount());
+        slots = new int[positions.length];
         int cell = 0;
         for (int i = 0; i < slots.length; i++) {
-            boolean full = (list.getAdapter().getItemViewType(i) & VIEW_TYPE_MASK_ICON) == 0;
+            boolean full = positions[i] >= 0
+                    && (list.getAdapter().getItemViewType(positions[i]) & VIEW_TYPE_MASK_ICON) == 0;
             if (full && cell % columns != 0) cell += columns - cell % columns;
             if (cell % (rows * columns) == 0) starts.add(i);
             slots[i] = cell % (rows * columns);
             cell += full ? columns : 1;
         }
-        offset = pageFor(anchor) * getWidth();
+        offset = (requested < 0 ? pageForDisplay(anchor)
+                : requested == 0 ? 0 : pageFor(requested)) * getWidth();
         fill(recycler);
     }
     private void fill(RecyclerView.Recycler recycler) {
@@ -104,9 +262,10 @@ public final class DrawerPages extends RecyclerView.LayoutManager {
         for (int p = offset / w; p < starts.size() && p * w < offset + w; p++) {
             int end = p + 1 == starts.size() ? slots.length : starts.get(p + 1);
             for (int i = starts.get(p); i < end; i++) {
-                View v = recycler.getViewForPosition(i);
+                if (positions[i] < 0) continue;
+                View v = recycler.getViewForPosition(positions[i]);
                 addView(v);
-                boolean full = (list.getAdapter().getItemViewType(i) & VIEW_TYPE_MASK_ICON) == 0;
+                boolean full = (list.getAdapter().getItemViewType(positions[i]) & VIEW_TYPE_MASK_ICON) == 0;
                 int r = slots[i] / columns;
                 int c = full ? 0 : sign() > 0 ? slots[i] % columns : columns - slots[i] % columns - 1;
                 int x = getPaddingLeft() + sign() * (p * w - offset) + c * available / columns;
@@ -138,7 +297,19 @@ public final class DrawerPages extends RecyclerView.LayoutManager {
         if (state == RecyclerView.SCROLL_STATE_DRAGGING) dragStart = page();
         if (state == RecyclerView.SCROLL_STATE_IDLE) snap(page());
     }
-    public void turn(int direction) { snap(page() + sign() * direction); }
+    public void turn(int direction, boolean arranging) {
+        int next = page() + sign() * direction;
+        if (arranging && order != null && next == starts.size() && !extraPage
+                && personalLimit == positions.length) {
+            extraPage = true;
+            requestLayout();
+            list.postDelayed(() -> {
+                if (extraPage) snap(next);
+            }, 90);
+        } else {
+            snap(next);
+        }
+    }
     private void snap(int index) {
         int dx = sign() * (clamp(index) * getWidth() - offset);
         if (dx != 0) list.smoothScrollBy(dx, 0);

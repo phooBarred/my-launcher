@@ -693,6 +693,10 @@ public class FolderIcon extends FrameLayout implements FolderListener, FloatingI
      * Returns the list of items which should be visible in the preview
      */
     public List<ItemInfo> getPreviewItemsOnPage(int page) {
+        if (page == 0) {
+            List<ItemInfo> items = mInfo.getContents();
+            return new ArrayList<>(items.subList(0, Math.min(items.size(), MAX_NUM_ITEMS_IN_PREVIEW)));
+        }
         return mPreviewVerifier.setFolderInfo(mInfo).previewItemsForPage(page, mInfo.getContents());
     }
 
@@ -840,7 +844,7 @@ public class FolderIcon extends FrameLayout implements FolderListener, FloatingI
      */
     public String getAccessiblityTitle(CharSequence title) {
         int size = mInfo.getContents().size();
-        if (size < MAX_NUM_ITEMS_IN_PREVIEW) {
+        if (size <= MAX_NUM_ITEMS_IN_PREVIEW) {
             return getContext().getString(R.string.folder_name_format_exact, title, size);
         } else {
             return getContext().getString(R.string.folder_name_format_overflow, title,

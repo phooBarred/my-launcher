@@ -36,6 +36,7 @@ import com.mylauncher.data.folder.model.FolderOrderUtils
 import com.mylauncher.data.folder.model.FolderViewModel
 import com.mylauncher.preferences.getAdapter
 import com.mylauncher.preferences.preferenceManager
+import com.mylauncher.preferences2.preferenceManager2
 import com.mylauncher.ui.ModalBottomSheetContent
 import com.mylauncher.ui.preferences.LocalNavController
 import com.mylauncher.ui.preferences.components.controls.ClickablePreference
@@ -119,7 +120,8 @@ fun AppDrawerFoldersPreference(
     val folderOrderAdapter = prefs.drawerListOrder.getAdapter()
 
     val alphabeticalAdapter = prefs.sortDrawerFolders.getAdapter()
-    val alphabetical by alphabeticalAdapter.state
+    val paged by preferenceManager2().drawerPages.getAdapter().state
+    val alphabetical = paged || alphabeticalAdapter.state.value
     val savedOrder by folderOrderAdapter.state
     val sortedDisplayList = remember(folders, alphabetical, savedOrder) {
         FolderOrderUtils.ordered(folders, alphabetical, savedOrder)
@@ -159,11 +161,13 @@ fun AppDrawerFoldersPreference(
             PreferenceGroup(
                 heading = stringResource(R.string.settings),
             ) {
-                SwitchPreference(
-                    adapter = alphabeticalAdapter,
-                    label = stringResource(R.string.sort_drawer_folders),
-                    description = if (alphabetical) stringResource(R.string.sort_drawer_folders_hint) else null,
-                )
+                if (!paged) {
+                    SwitchPreference(
+                        adapter = alphabeticalAdapter,
+                        label = stringResource(R.string.sort_drawer_folders),
+                        description = if (alphabetical) stringResource(R.string.sort_drawer_folders_hint) else null,
+                    )
+                }
                 SwitchPreference(
                     adapter = prefs.folderApps.getAdapter(),
                     label = stringResource(id = R.string.apps_in_folder_label),

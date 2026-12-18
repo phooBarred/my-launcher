@@ -36,7 +36,7 @@
             android:layout_width="fill_parent"
             android:layout_height="fill_parent"
             android:layout_marginStart="28dp"
-            android:layout_marginEnd="28dp"
+            android:layout_marginEnd="48dp"
             android:clickable="false"
             android:ellipsize="end"
             android:gravity="start|center"
@@ -51,7 +51,7 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:layout_marginStart="28dp"
-            android:layout_marginEnd="28dp"
+            android:layout_marginEnd="48dp"
             android:background="@android:color/transparent"
             android:ellipsize="end"
             android:focusableInTouchMode="true"
@@ -124,6 +124,16 @@
             android:scaleType="center"
             android:src="@drawable/ic_remove_no_shadow"
             app:tint="?android:textColorSecondary" />
+
+        <ImageButton
+            android:id="@+id/drawer_menu"
+            android:layout_width="48dp"
+            android:layout_height="match_parent"
+            android:background="@drawable/pill_ripple"
+            android:contentDescription="@string/drawer_menu_button"
+            android:scaleType="center"
+            android:src="@drawable/ic_drawer_menu"
+            android:tint="?android:textColorSecondary" />
     </LinearLayout>
 
 </com.mylauncher.allapps.AllAppsSearchInput>

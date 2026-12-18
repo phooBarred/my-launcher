@@ -25,6 +25,7 @@ import com.android.launcher3.model.data.ItemInfo
 import com.android.launcher3.util.LabelComparator
 import com.android.launcher3.views.ActivityContext
 import com.patrykmichalik.opto.core.onEach
+import com.patrykmichalik.opto.core.firstBlocking
 import java.util.function.Predicate
 
 @Suppress("SYNTHETIC_PROPERTY_WITHOUT_JAVA_ORIGIN")
@@ -114,7 +115,7 @@ class LawnchairAlphabeticalAppsList<T>(
             val visible = appList.filterNotNull().associateBy { it.componentKey }
             FolderOrderUtils.ordered(
                 folderList,
-                prefs.sortDrawerFolders.get(),
+                prefs.sortDrawerFolders.get() || prefs2.drawerPages.firstBlocking(),
                 prefs.drawerListOrder.get(),
             ).forEach { folder ->
                 // Display the live labels in drawer order without rewriting stored ranks or Home copies.

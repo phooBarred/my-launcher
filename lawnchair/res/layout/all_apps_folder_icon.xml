@@ -22,8 +22,8 @@
     android:layout_height="match_parent"
     android:layout_gravity="center"
     android:orientation="vertical"
-    android:paddingLeft="@dimen/dynamic_grid_cell_padding_x"
-    android:paddingRight="@dimen/dynamic_grid_cell_padding_x"
+    android:paddingLeft="2dp"
+    android:paddingRight="2dp"
     android:focusable="true" >
     <com.android.launcher3.BubbleTextView
         style="@style/BaseIcon"

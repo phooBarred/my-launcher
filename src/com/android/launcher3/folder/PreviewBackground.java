@@ -292,7 +292,7 @@ public class PreviewBackground extends DelegatedCellDrawing {
     }
 
     private ShapeDelegate getShape() {
-        return IconShape.INSTANCE.get(mContext).getShape();
+        return IconShape.FOLDER_PREVIEW;
     }
 
     public void drawShadow(Canvas canvas) {

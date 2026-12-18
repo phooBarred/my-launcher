@@ -68,6 +68,7 @@ public final class IconShape implements SafeCloseable {
             IconShape::new);
 
     private static ShapeDelegate mDelegate = new Circle();
+    public static final ShapeDelegate FOLDER_PREVIEW = new RoundedSquare(0.54f);
     private float mNormalizationScale = ICON_VISIBLE_AREA_FACTOR;
 
     private IconShape(Context context) {

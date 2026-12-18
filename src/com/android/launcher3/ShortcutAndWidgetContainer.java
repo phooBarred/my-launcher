@@ -199,6 +199,13 @@ public class ShortcutAndWidgetContainer extends ViewGroup implements FolderIcon.
                     : mContainerType == WORKSPACE
                             ? dp.workspaceCellPaddingXPx
                             : (int) (dp.edgeMarginPx / 2f);
+            // The old 8dp inset on both sides forced natural two-word names into three
+            // lines on a five-column phone. Keep a small gutter within each measured cell.
+            if (mContainerType == WORKSPACE && (child instanceof BubbleTextView
+                    || child instanceof FolderIcon)
+                    && com.android.launcher3.config.FeatureFlags.twoLineHome(getContext())) {
+                cellPaddingX = Math.min(cellPaddingX, Math.round(2 * getResources().getDisplayMetrics().density));
+            }
             child.setPadding(cellPaddingX, cellPaddingY, cellPaddingX, 0);
         }
         int childWidthMeasureSpec = MeasureSpec.makeMeasureSpec(lp.width, MeasureSpec.EXACTLY);

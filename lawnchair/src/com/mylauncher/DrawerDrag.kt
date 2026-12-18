@@ -25,6 +25,7 @@ import com.android.launcher3.folder.FolderIcon
 import com.android.launcher3.graphics.DragPreviewProvider
 import com.android.launcher3.model.data.AppInfo
 import com.android.launcher3.model.data.FolderInfo
+import com.android.launcher3.model.data.ItemInfo
 import com.android.launcher3.touch.ItemLongClickListener
 import com.mylauncher.data.AppDatabase
 import com.mylauncher.preferences.PreferenceManager
@@ -35,15 +36,21 @@ import kotlinx.coroutines.launch
 /** Stay in All Apps until the pointer reaches Home. Only ACTION_UP commits a drawer change. */
 class DrawerDrag(
     private val launcher: Launcher,
-    app: AppInfo,
+    item: ItemInfo,
     private val source: Folder?,
     private val popup: DragOptions.PreDragCondition?,
     private val locked: Boolean,
 ) : DragOptions.PreDragCondition {
-    private val key = app.toComponentKey().toString()
+    private val movingFolder = item is FolderInfo
+    private val key = when (item) {
+        is AppInfo -> item.toComponentKey().toString()
+        is FolderInfo -> "folder:" + item.drawerId
+        else -> error("Unsupported drawer item")
+    }
     private val sourceId = source?.info?.drawerId?.takeIf { it > 0 }
     private val layer = launcher.dragLayer
     private val list = launcher.appsView.activeRecyclerView
+    private val custom = (list.layoutManager as? DrawerPages)?.takeIf { it.isCustom && source == null }
     private val density = launcher.resources.displayMetrics.density
     private val bar = TextView(launcher).apply {
         gravity = Gravity.CENTER
@@ -75,7 +82,8 @@ class DrawerDrag(
             if (!active || side == 0) return
             val pages = list.layoutManager as? DrawerPages
             highlight(null)
-            if (pages == null) list.smoothScrollBy(0, list.height / 2 * side) else pages.turn(side)
+            custom?.clearTarget()
+            if (pages == null) list.smoothScrollBy(0, list.height / 2 * side) else pages.turn(side, custom != null)
             layer.postDelayed(this, 800)
         }
     }
@@ -87,7 +95,7 @@ class DrawerDrag(
     override fun shouldStartDrag(distanceDragged: Double) = home
 
     private fun target(x: Int, y: Int): View? {
-        if (!manualFolders || list.scrollState != RecyclerView.SCROLL_STATE_IDLE) return null
+        if (movingFolder || !manualFolders || list.scrollState != RecyclerView.SCROLL_STATE_IDLE) return null
         layer.getLocationOnScreen(origin)
         val sx = x + origin[0]
         val sy = y + origin[1]
@@ -100,13 +108,20 @@ class DrawerDrag(
                 // The rows can be quite tall. Limit the drop zone to the icon and a small touch margin.
                 cell.getLocationOnScreen(screen)
                 cell.getIconBounds(area)
-                val margin = (10 * density).toInt()
+                val margin = ((if (custom != null) 2 else 10) * density).toInt()
                 area.inset(-margin, -margin)
                 if (area.contains(sx - screen[0], sy - screen[1])) return cell
             } else if (cell is ViewGroup) {
                 val folder = cell.getChildAt(0) as? FolderIcon ?: continue
                 val id = (folder.tag as? FolderInfo)?.drawerId ?: continue
                 if (id > 0 && id != sourceId && folder.getGlobalVisibleRect(area) && area.contains(sx, sy)) {
+                    if (custom != null) {
+                        folder.getLocationOnScreen(screen)
+                        val size = launcher.deviceProfile.allAppsIconSizePx
+                        if (kotlin.math.abs(sx - screen[0] - folder.width / 2) > size / 2 ||
+                            sy - screen[1] - folder.paddingTop !in 0..size
+                        ) continue
+                    }
                     return folder
                 }
             }
@@ -163,6 +178,14 @@ class DrawerDrag(
         }
     }
 
+    private fun slot(x: Int, y: Int, show: Boolean): Int {
+        val pages = custom ?: return -1
+        if (list.scrollState != RecyclerView.SCROLL_STATE_IDLE) return -1
+        layer.getLocationOnScreen(origin)
+        list.getLocationOnScreen(screen)
+        return pages.target(x + origin[0] - screen[0], y + origin[1] - screen[1], show)
+    }
+
     fun move(x: Int, y: Int, distance: Int) {
         if (!active) {
             if (distance < 14 * density) return
@@ -179,10 +202,13 @@ class DrawerDrag(
         val remove = top && sourceId != null && (x > layer.width / 2 || locked)
         home = top && !remove && !locked
         highlight(if (top) null else target(x, y))
+        custom?.clearTarget()
+        if (!top && over == null) slot(x, y, true)
         bar.text = when {
             remove -> "Release to take out of folder"
             over?.tag is AppInfo -> launcher.getString(R.string.drawer_create_with, (over?.tag as AppInfo).title)
             over?.tag is FolderInfo -> "Move to " + (over?.tag as FolderInfo).title
+            custom != null -> (if (locked) "" else "↑  Home   •   ") + launcher.getString(R.string.drawer_custom_move)
             locked && sourceId != null -> "Take out of folder"
             locked -> launcher.getString(R.string.drawer_drop_hint)
             sourceId != null -> "↑  Home                 Take out of folder"
@@ -211,7 +237,11 @@ class DrawerDrag(
         if (!active || home || list.scrollState != RecyclerView.SCROLL_STATE_IDLE) return
         if (x !in 0 until layer.width || y !in 0 until layer.height) return
         val remove = sourceId != null && y < bar.y + 52 * density && (x > layer.width / 2 || locked)
-        val drop = if (remove) null else target(x, y)?.tag ?: return
+        val drop = if (remove) null else target(x, y)?.tag
+        if (!remove && drop == null) {
+            if (y >= bar.y + 52 * density) custom?.move(key, slot(x, y, false))
+            return
+        }
         val to = (drop as? FolderInfo)?.drawerId
         val other = (drop as? AppInfo)?.toComponentKey()?.toString()
         if (!remove && to == null && other == null) return
@@ -238,6 +268,7 @@ class DrawerDrag(
 
     override fun onPreDragEnd(dragObject: DragObject, dragStarted: Boolean) {
         layer.removeCallbacks(advance)
+        custom?.endMove()
         highlight(null)
         if (active) {
             layer.removeView(bar)

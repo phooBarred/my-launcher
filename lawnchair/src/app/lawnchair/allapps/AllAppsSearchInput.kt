@@ -134,6 +134,8 @@ class AllAppsSearchInput(context: Context, attrs: AttributeSet?) :
         micIcon.isVisible = shouldShowIcons && voiceIntent != null
         lensIcon.isVisible = shouldShowIcons && supportsLens && lensIntent != null
 
+        val menuButton = ViewCompat.requireViewById<ImageButton>(this, R.id.drawer_menu)
+        menuButton.setOnClickListener { com.mylauncher.DrawerMenu.show(launcher, it) }
         actionButton = ViewCompat.requireViewById(this, R.id.action_btn)
         with(actionButton) {
             isVisible = false
@@ -232,6 +234,7 @@ class AllAppsSearchInput(context: Context, attrs: AttributeSet?) :
                     launcher.stateManager.goToState(LauncherState.NORMAL)
                 }
 
+                menuButton.isVisible = it.isNullOrEmpty()
                 actionButton.isVisible = !it.isNullOrEmpty()
                 micIcon.isVisible = shouldShowIcons && voiceIntent != null && it.isNullOrEmpty()
                 lensIcon.isVisible = shouldShowIcons && supportsLens && lensIntent != null && it.isNullOrEmpty()

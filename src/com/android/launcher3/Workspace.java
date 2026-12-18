@@ -1937,6 +1937,16 @@ public class Workspace<T extends View & PageIndicator> extends PagedView<T>
             dragOptions.preDragCondition = new com.mylauncher.DrawerDrag(mLauncher, app,
                     dragOptions.drawerFolder, dragOptions.preDragCondition, lockHomeScreen);
             lockHomeScreen = false;
+        } else if (!dragOptions.isAccessibleDrag && source == mLauncher.getAppsView()
+                && child instanceof FolderIcon && child.getTag() instanceof FolderInfo folder
+                && folder.drawerId > 0 && mLauncher.isInState(LauncherState.ALL_APPS)
+                && !mLauncher.getAppsView().isSearching()
+                && mLauncher.getAppsView().getActiveRecyclerView().getLayoutManager()
+                        instanceof com.mylauncher.DrawerPages pages && pages.isCustom()) {
+            // Only crossing the Home target promotes the prepared snapshot to a workspace drag.
+            dragOptions.preDragCondition = new com.mylauncher.DrawerDrag(mLauncher, folder,
+                    null, null, lockHomeScreen);
+            lockHomeScreen = false;
         }
         if (lockHomeScreen) {
             child.setVisibility(View.VISIBLE);
