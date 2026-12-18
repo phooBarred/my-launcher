@@ -1,11 +1,17 @@
-# My Launcher 0.3
+# My Launcher 0.4
 
 My Launcher is an independent Android launcher based on [Lawnchair 15 Beta 3](https://github.com/LawnchairLauncher/lawnchair/tree/505dbc40e6154c05158b5d0271c45f6a885a411b).
 It installs alongside Lawnchair as `com.mylauncher`. The app drawer has horizontal pages, adjustable columns and multiline labels. Drag apps between folders or drag a whole folder to Home to make an independent copy.
 
-**[Download My Launcher 0.3 for Android](https://github.com/phooBarred/my-launcher/releases/download/v0.3/My-Launcher.apk)** · [Release notes and checksum](https://github.com/phooBarred/my-launcher/releases/tag/v0.3)
+**[Download My Launcher 0.4 for Android](https://github.com/phooBarred/my-launcher/releases/download/v0.4/My-Launcher.apk)** · [Release notes and checksum](https://github.com/phooBarred/my-launcher/releases/tag/v0.4)
 
-Drag one app onto another in the personal app drawer to create a folder. Tap the new title to rename it. Drawer folders stay alphabetized and update their notification badges as notifications arrive or are dismissed.
+Folder previews show up to nine icons in a 3×3 grid. Two-line labels have more room for whole words.
+
+Tap **⋮** in the drawer search bar to open **Settings** or **Sort**. By default folders appear first A–Z, then apps A–Z. Choose **Custom order** to move apps and folders across pages. Drop on a label to swap positions. **Clean up pages** closes gaps. Switching modes remembers your layout. Apps inside drawer folders always stay alphabetical.
+
+Version 0.4 fixes a crash when copying a whole folder to Home. The launcher now reserves unique IDs for the copy and saves it together with all its shortcuts in one transaction.
+
+Drag one app onto another in the personal app drawer to create a folder. Tap the new title to rename it. Folders and the apps inside update their notification badges as notifications arrive or are dismissed.
 
 Large portrait folders use a four-column panel that stays open at the same size even on a sparse page. Tap the title to rename, the circle for color or **+** to add apps. For the compact layout, turn off **Home settings → Folders → Large folders**.
 
@@ -22,10 +28,10 @@ Use JDK 21, Android SDK platform 36.1, Android build tools 36.1.0 and Git. Clone
 ~~~sh
 git clone --recurse-submodules https://github.com/phooBarred/my-launcher.git
 cd my-launcher
-./gradlew :assembleLawnWithQuickstepGithubRelease -PreleaseVersion=0.3 -PreleaseCode=7
+./gradlew :assembleLawnWithQuickstepGithubRelease -PreleaseVersion=0.4 -PreleaseCode=10
 ~~~
 
-See [My Launcher notes](MY-LAUNCHER.md) for the backup format, local tests, signing and updates. Starting in 0.3, use **Home settings → Updates** to check this repository for a newer signed release. Install 0.3 manually if upgrading from an earlier version.
+See [My Launcher notes](MY-LAUNCHER.md) for the backup format, local tests, signing and updates. Use **Home settings → Updates** to upgrade from 0.3 or later. If you are running 0.1 or 0.2, install 0.4 manually.
 
 ## Attribution
 

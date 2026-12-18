@@ -27,6 +27,74 @@ existing stored mode keys. Lawnfeed, Lawnicons, the icon pack action and the
 separate SystemUI icon loader retain their original external package names.
 No private backup or private signing material belongs in source control.
 
+## Drawer order and Home copies in 0.4
+
+Folder previews on Home and in the drawer show the first nine icons in a
+3×3 grid. Large open folders keep four columns. Two-line labels have more
+space to wrap. The upgrade leaves font size, columns and folder names alone.
+
+In the default paged personal drawer, tap ⋮ at the end of the empty search
+bar. Settings opens Home settings. Sort offers two choices.
+
+- Alphabetical order shows folders A–Z first, followed by unfiled apps A–Z.
+  Renaming a folder can change its position.
+- Custom order lets you drag apps and folders among pages. Drop in an empty
+  spot to leave a gap, on a label to swap places, or on another app icon to
+  group two apps. Hold at a side edge to turn the page. Move a folder to the
+  Home target at the top to start copying it to the workspace.
+
+Switching to A–Z keeps the custom layout for later. In Custom order, choose
+Clean up pages and confirm to close gaps without changing relative order.
+The same Custom order switch is in Home settings > App drawer under Grid.
+Apps inside drawer folders always sort by name. Home copies are independent.
+Search results, automatic categories, work and private profiles are excluded
+from custom placement. With vertical scrolling, manual folder order is still
+available in App drawer folders by turning off Sort folders A–Z.
+
+Copying a folder from the drawer to Home reserves unique IDs for the folder
+and its members before any row is written. Inserts share one transaction.
+Moving a copy already on Home keeps its existing IDs. The upgrade preserves
+existing Home copies, including earlier copies that might be incomplete.
+It never tries to guess which shortcuts to restore or remove.
+
+To run the order and ID regressions from the project root with JDK 21, use
+
+~~~sh
+javac --release 17 -d build/checks src/com/android/launcher3/model/ItemIdSequence.java verification/ItemIdSequenceTest.java lawnchair/src/com/mylauncher/DrawerOrder.java verification/DrawerOrderTest.java
+java -cp build/checks com.mylauncher.DrawerOrderTest
+java -cp build/checks com.android.launcher3.model.ItemIdSequenceTest
+~~~
+
+After building the release, also compile and run the preview geometry check.
+
+~~~sh
+classes=build/intermediates/javac/lawnWithQuickstepGithubRelease/compileLawnWithQuickstepGithubReleaseJavaWithJavac/classes
+javac -cp "$classes" -d build/checks verification/FolderPreviewTest.java
+java -cp "$classes:build/checks" com.android.launcher3.folder.FolderPreviewTest
+~~~
+
+The UI regression uses English UI Automator XML from a synthetic 960 × 2142
+Pixel display at 360 dpi. Run `python verification/check_home_copy.py <capture-directory>`.
+Capture Home and drawer on 0.3 (caimanHome03, caimanDrawer03), then upgrade and
+capture caimanHome04. Use the 18-app Test pages folder from the panel fixture.
+Capture the drawer before each drop (drawerfirstLeft04, drawerupperRight04).
+Copy to the first column above the bottom row (firstLeft04), move that copy
+aside (freeLeft04), then copy to the upper right (upperRight04) and move the
+second copy to the first position (movedLeft04). Restart (restartMove04).
+Capture both pages of each folder using directFolder04, movedFolder04 and
+original04 with P1 and P2 suffixes, and the drawer as drawerAfter04. Keep
+all test captures outside Git.
+
+For `python verification/check_custom_drawer.py <capture-directory>`, rename
+the original Test pages to Archive, then choose Custom order (custom9).
+Swap Archive with Gemini (folder9), then Gemini with the Communication app
+via its label (swap9). Restart (afterSwap9) and switch to alphabetical order
+(backAlpha9) and back (backCustom9). Swap Archive with Test 53 on the second
+page (afterCross9), then move it to the last cell of the third page
+(page3cross9). Capture page two (gapCross9), confirm Clean up pages and
+capture pages two and three (clean9 and cleanEnd9). Return to alphabetical
+order (alphaAfterClean9). Use the same XML naming as above.
+
 ## Creating a folder in the app drawer
 
 Starting with 0.3, long press one app in the default personal drawer, then
@@ -127,7 +195,7 @@ The included PowerShell script is for a Windows release environment. Pass explic
 
 ## Update feed
 
-Version 0.3 checks the following address when the user taps Check for updates
+My Launcher 0.3 and later check the following address when the user taps Check for updates
 in Settings > Updates. No polling job runs in the background.
 
 <https://github.com/phooBarred/my-launcher/releases/latest/download/update.json>
