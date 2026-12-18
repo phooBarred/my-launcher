@@ -45,10 +45,12 @@ fun DividerColumn(
         }
 
         val width = constraints.maxWidth
-        val dividersHeight = thicknessPx.roundToInt() * (placeables.size - 1)
+        // An empty group is valid during the first frame of a database-backed list.
+        val count = (placeables.size - 1 - dividersToSkip).coerceAtLeast(0)
+        val dividersHeight = thicknessPx.roundToInt() * count
         val height = placeables.sumOf { it.height } + dividersHeight
 
-        layout(width, height) {
+        layout(width, height.coerceIn(constraints.minHeight, constraints.maxHeight)) {
             val dividerPositions = mutableListOf<Int>()
             // Track the y co-ord we have placed children up to
             var yPosition = 0

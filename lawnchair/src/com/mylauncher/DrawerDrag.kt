@@ -249,8 +249,10 @@ class DrawerDrag(
         launcher.lifecycleScope.launch {
             val message = try {
                 if (other != null) {
+                    val placeFolder = custom?.prepareGroup(key, other)
                     val id = dao.groupApps(key, sourceId, other, launcher.getString(R.string.drawer_new_folder))
                     if (id != null) {
+                        placeFolder?.accept(id)
                         showNewFolder(id)
                         return@launch
                     }

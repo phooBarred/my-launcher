@@ -16,11 +16,13 @@ import com.android.launcher3.views.ActivityContext;
 import com.android.launcher3.allapps.AllAppsRecyclerView;
 import com.android.launcher3.allapps.BaseAllAppsAdapter;
 import com.android.launcher3.allapps.BaseAllAppsAdapter.AdapterItem;
+import com.mylauncher.preferences.PreferenceChangeListener;
 import com.mylauncher.preferences.PreferenceManager;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.IntConsumer;
 
 /** Pages the existing adapter in reading order. Profile headers occupy a whole row. */
 public final class DrawerPages extends RecyclerView.LayoutManager {
@@ -37,6 +39,7 @@ public final class DrawerPages extends RecyclerView.LayoutManager {
     private int[] positions = new int[0];
     private boolean extraPage;
     private boolean wasCustom;
+    private final PreferenceChangeListener modeChanged = () -> scrollToPosition(0);
     private int personalLimit;
     private final Rect drop = new Rect();
     private final Paint outline = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -96,7 +99,6 @@ public final class DrawerPages extends RecyclerView.LayoutManager {
             if (initial != null) prefs.getDrawerSlots().set(initial.encode());
         }
         prefs.getCustomDrawer().set(custom);
-        scrollToPosition(0);
     }
 
     public void clean() {
@@ -183,6 +185,19 @@ public final class DrawerPages extends RecyclerView.LayoutManager {
         }
     }
 
+    // Capture the target before Room publishes the new membership. Replace that icon if
+    // filed apps are hidden, leaving the source slot free until the user cleans up.
+    public IntConsumer prepareGroup(String key, String other) {
+        if (order == null || !prefs.getFolderApps().get()) return id -> {};
+        String saved = prefs.getDrawerSlots().get();
+        String snapshot = order.encode();
+        return id -> {
+            if (!prefs.getDrawerSlots().get().equals(saved) || !isCustom()) return;
+            prefs.getDrawerSlots().set(DrawerOrder.group(snapshot, key, other, id));
+            requestLayout();
+        };
+    }
+
     public void endMove() {
         clearTarget();
         if (extraPage) {
@@ -197,7 +212,12 @@ public final class DrawerPages extends RecyclerView.LayoutManager {
     }
     @Override public void onAttachedToWindow(RecyclerView view) {
         super.onAttachedToWindow(view);
+        prefs.getCustomDrawer().addListener(modeChanged);
         requestLayout();
+    }
+    @Override public void onDetachedFromWindow(RecyclerView view, RecyclerView.Recycler recycler) {
+        prefs.getCustomDrawer().removeListener(modeChanged);
+        super.onDetachedFromWindow(view, recycler);
     }
     @Override public boolean canScrollHorizontally() { return starts.size() > 1; }
     @Override public int computeHorizontalScrollOffset(RecyclerView.State state) { return offset; }

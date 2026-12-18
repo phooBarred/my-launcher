@@ -39,6 +39,15 @@ final class DrawerOrder {
         return true;
     }
 
+    static String group(String snapshot, String source, String destination, int id) {
+        String[] cells = snapshot.split("\\n", -1);
+        for (int i = 0; i < cells.length; i++) {
+            if (cells[i].equals(source)) cells[i] = "";
+            if (cells[i].equals(destination)) cells[i] = "folder:" + id;
+        }
+        return String.join("\n", cells);
+    }
+
     void clean() {
         slots.removeAll(Collections.singleton(""));
     }

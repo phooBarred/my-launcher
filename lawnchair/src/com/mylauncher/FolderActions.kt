@@ -1,6 +1,5 @@
 package com.mylauncher
 
-import android.app.AlertDialog
 import android.content.SharedPreferences
 import android.os.Process
 import android.widget.Toast
@@ -20,7 +19,7 @@ object FolderActions {
         val colors = intArrayOf(0, 0xFF548DEA.toInt(), 0xFF25BB9F.toInt(), 0xFFA57ADA.toInt(),
             0xFFE27778.toInt(), 0xFFF6B84A.toInt())
         val names = arrayOf("Default", "Blue", "Mint", "Violet", "Rose", "Amber")
-        AlertDialog.Builder(folder.context)
+        launcherDialog(folder.context)
             .setTitle(R.string.folder_choose_tint)
             .setSingleChoiceItems(names, colors.indexOf(prefs.getInt(key, 0))) { dialog, index ->
                 val edit = prefs.edit()
@@ -76,7 +75,7 @@ object FolderActions {
             }
             val selected = BooleanArray(choices.size)
             val labels = choices.map { it.title.toString() }.toTypedArray()
-            AlertDialog.Builder(launcher)
+            launcherDialog(launcher)
                 .setTitle(R.string.folder_add_apps)
                 .setMultiChoiceItems(labels, selected) { _, index, checked -> selected[index] = checked }
                 .setNegativeButton(android.R.string.cancel, null)
