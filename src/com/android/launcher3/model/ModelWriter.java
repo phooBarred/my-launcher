@@ -22,8 +22,10 @@ import static com.android.launcher3.util.Executors.MODEL_EXECUTOR;
 
 import android.content.ContentValues;
 import android.content.Context;
+import android.database.SQLException;
 import android.text.TextUtils;
 import android.util.Log;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -31,6 +33,7 @@ import androidx.annotation.Nullable;
 import com.android.launcher3.LauncherModel;
 import com.android.launcher3.LauncherModel.CallbackTask;
 import com.android.launcher3.LauncherSettings.Favorites;
+import com.android.launcher3.R;
 import com.android.launcher3.Utilities;
 import com.android.launcher3.celllayout.CellPosMapper;
 import com.android.launcher3.celllayout.CellPosMapper.CellPos;
@@ -38,6 +41,7 @@ import com.android.launcher3.config.FeatureFlags;
 import com.android.launcher3.logging.FileLog;
 import com.android.launcher3.model.BgDataModel.Callbacks;
 import com.android.launcher3.model.data.CollectionInfo;
+import com.android.launcher3.model.data.FolderInfo;
 import com.android.launcher3.model.data.ItemInfo;
 import com.android.launcher3.model.data.LauncherAppWidgetInfo;
 import com.android.launcher3.model.data.WorkspaceItemInfo;
@@ -281,16 +285,74 @@ public class ModelWriter {
             // Write the item on background thread, as some properties might have been
             // updated in
             // the background.
-            final ContentWriter writer = new ContentWriter(mContext);
-            item.onAddToDatabase(writer);
-            writer.put(Favorites._ID, item.id);
-
-            mModel.getModelDbController().insert(Favorites.TABLE_NAME, writer.getValues(mContext));
+            insertItem(item);
             synchronized (mBgDataModel) {
                 checkItemInfoLocked(item.id, item, stackTrace);
                 mBgDataModel.addItem(mContext, item, true);
                 verifier.verifyModel();
             }
+        }).executeOnModelThread();
+    }
+
+    private int insertItem(ItemInfo item) {
+        ContentWriter writer = new ContentWriter(mContext);
+        item.onAddToDatabase(writer);
+        writer.put(Favorites._ID, item.id);
+        return mModel.getModelDbController().insert(TABLE_NAME, writer.getValues(mContext));
+    }
+
+    /** Copy an independently editable folder to Home without touching the drawer database. */
+    public void addDrawerFolderToDatabase(FolderInfo folder, int container, int screenId,
+            int cellX, int cellY) {
+        ModelDbController db = mModel.getModelDbController();
+        List<ItemInfo> items = new ArrayList<>(folder.getContents().size() + 1);
+        items.add(folder);
+        items.addAll(folder.getContents());
+        // Finish assigning all IDs before the first insert can run on the model executor.
+        int firstId = db.reserveItemIds(items.size());
+        updateItemInfoProps(folder, container, screenId, cellX, cellY);
+        folder.id = firstId;
+        for (int i = 1; i < items.size(); i++) {
+            ItemInfo child = items.get(i);
+            child.id = firstId + i;
+            updateItemInfoProps(child, firstId, 0, child.cellX, child.cellY);
+        }
+        folder.drawerCopy = false;
+
+        ModelVerifier verifier = new ModelVerifier();
+        newModelTask(() -> {
+            // Keep the model lock separate from SQLite. A failed copy must leave no partial folder.
+            try {
+                synchronized (mBgDataModel) {
+                    for (ItemInfo item : items) {
+                        if (mBgDataModel.itemsIdMap.get(item.id) != null) {
+                            throw new SQLException("Home item ID already in use");
+                        }
+                    }
+                }
+                try (SQLiteTransaction transaction = db.newTransaction()) {
+                    for (ItemInfo item : items) {
+                        if (insertItem(item) != item.id) {
+                            throw new SQLException("Failed to insert Home folder item");
+                        }
+                    }
+                    transaction.commit();
+                }
+            } catch (SQLException failure) {
+                Log.e(TAG, "Could not copy drawer folder to Home", failure);
+                mUiExecutor.post(() -> {
+                    mModel.forceReload();
+                    Toast.makeText(mContext, R.string.drawer_copy_error, Toast.LENGTH_LONG).show();
+                });
+                return;
+            }
+            synchronized (mBgDataModel) {
+                for (ItemInfo item : items) {
+                    mBgDataModel.addItem(mContext, item, true);
+                }
+                verifier.verifyModel();
+            }
+            notifyOtherCallbacks(c -> c.bindItems(Collections.singletonList(folder), false));
         }).executeOnModelThread();
     }
 

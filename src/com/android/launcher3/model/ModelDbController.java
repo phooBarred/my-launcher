@@ -225,13 +225,14 @@ public class ModelDbController {
         clearFlagEmptyDbCreated();
     }
 
-    /**
-     * Generates an id to be used for new item in the favorites table
-     */
-    @WorkerThread
     public int generateNewItemId() {
+        return reserveItemIds(1);
+    }
+
+    /** Reserve IDs before the model executor begins inserting a folder or an individual item. */
+    int reserveItemIds(int count) {
         createDbIfNotExists();
-        return mOpenHelper.generateNewItemId();
+        return mOpenHelper.reserveItemIds(count);
     }
 
     /**

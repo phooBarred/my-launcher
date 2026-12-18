@@ -14,4 +14,7 @@
     <string name="drawer_drop_hint">Drop on an app or folder</string>
     <string name="drawer_pair_filed">Already in a folder. Drag from inside it to move the app.</string>
     <string name="drawer_pair_error">Could not create the folder</string>
+    <string name="drawer_copy_error">Couldn’t copy the folder to Home. The original is still in the app drawer.</string>
+    <string name="sort_drawer_folders">Sort folders A–Z</string>
+    <string name="sort_drawer_folders_hint">Turn off to arrange folders by dragging them below.</string>
 </resources>

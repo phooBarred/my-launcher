@@ -22,6 +22,7 @@ import com.android.launcher3.allapps.WorkProfileManager
 import com.android.launcher3.model.data.AppInfo
 import com.android.launcher3.model.data.FolderInfo
 import com.android.launcher3.model.data.ItemInfo
+import com.android.launcher3.util.LabelComparator
 import com.android.launcher3.views.ActivityContext
 import com.patrykmichalik.opto.core.onEach
 import java.util.function.Predicate
@@ -41,11 +42,9 @@ class LawnchairAlphabeticalAppsList<T>(
     private val prefs = PreferenceManager.getInstance(context)
 
     private val viewModel: FolderViewModel by (context as ComponentActivity).viewModels()
-    private var folderList = mutableListOf<FolderInfo>()
+    private var folderList: List<FolderInfo> = emptyList()
     private val filteredList = mutableListOf<AppInfo>()
     private val appOrder = AppInfoComparator(context)
-
-    private val folderOrder = FolderOrderUtils.stringToIntList(prefs.drawerListOrder.get())
 
     init {
         context.launcher.deviceProfile.inv.addOnChangeListener(this)
@@ -63,8 +62,6 @@ class LawnchairAlphabeticalAppsList<T>(
     private fun observeFolders() {
         viewModel.foldersLiveData.observe(context as LifecycleOwner) { folders ->
             folderList = folders
-                .sortedBy { folderOrder.indexOf(it.id) }
-                .toMutableList()
             updateAdapterItems()
         }
     }
@@ -91,7 +88,15 @@ class LawnchairAlphabeticalAppsList<T>(
             val validApps = appList.mapNotNull { it }
             val finalCategorizedApps = categorizeAppsWithSystemAndGoogle(validApps, context)
 
-            finalCategorizedApps.forEach { (category, apps) ->
+            val labels = LabelComparator()
+            finalCategorizedApps.entries.sortedWith { left, right ->
+                when {
+                    left.value.size == 1 && right.value.size == 1 -> appOrder.compare(left.value.first(), right.value.first())
+                    left.value.size == 1 -> 1
+                    right.value.size == 1 -> -1
+                    else -> labels.compare(left.key, right.key)
+                }
+            }.forEach { (category, apps) ->
                 if (apps.size == 1) {
                     mAdapterItems.add(AdapterItem.asApp(apps.first()))
                 } else {
@@ -107,7 +112,11 @@ class LawnchairAlphabeticalAppsList<T>(
             }
         } else {
             val visible = appList.filterNotNull().associateBy { it.componentKey }
-            folderList.forEach { folder ->
+            FolderOrderUtils.ordered(
+                folderList,
+                prefs.sortDrawerFolders.get(),
+                prefs.drawerListOrder.get(),
+            ).forEach { folder ->
                 // Display the live labels in drawer order without rewriting stored ranks or Home copies.
                 val members = folder.getContents()
                     .mapNotNull { visible[it.componentKey] }

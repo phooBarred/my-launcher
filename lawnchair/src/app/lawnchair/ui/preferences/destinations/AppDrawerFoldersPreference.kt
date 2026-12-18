@@ -1,6 +1,5 @@
 package com.mylauncher.ui.preferences.destinations
 
-import android.util.Log
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Column
@@ -22,6 +21,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -118,23 +118,32 @@ fun AppDrawerFoldersPreference(
     val prefs = preferenceManager()
     val folderOrderAdapter = prefs.drawerListOrder.getAdapter()
 
-    val folderOrderString by folderOrderAdapter.state
+    val alphabeticalAdapter = prefs.sortDrawerFolders.getAdapter()
+    val alphabetical by alphabeticalAdapter.state
+    val savedOrder by folderOrderAdapter.state
+    val sortedDisplayList = remember(folders, alphabetical, savedOrder) {
+        FolderOrderUtils.ordered(folders, alphabetical, savedOrder)
+    }
 
-    var sortedDisplayList = remember(folders, folderOrderString) {
-        Log.d("AppDrawerFolders", "Recalculating sortedDisplayList. Folders count: ${folders.size}")
-        folders.sortedWith(
-            compareBy { folderInfo ->
-                val index = FolderOrderUtils
-                    .stringToIntList(folderOrderString)
-                    .indexOf(folderInfo.id)
-                if (index == -1) {
-                    // New items go to the end
-                    Integer.MAX_VALUE
-                } else {
-                    index
-                }
-            },
-        )
+    val editFolder: (FolderInfo) -> Unit = { folder ->
+        bottomSheetHandler.show {
+            FolderEditSheet(
+                folder,
+                onRename = onRenameFolder,
+                onNavigate = {
+                    onEditFolderItems(it)
+                    bottomSheetHandler.hide()
+                },
+                onDismiss = { bottomSheetHandler.hide() },
+            )
+        }
+    }
+    val deleteFolder: (FolderInfo) -> Unit = { folder ->
+        val manualOrder = FolderOrderUtils.stringToIntList(savedOrder)
+        if (folder.id in manualOrder) {
+            folderOrderAdapter.onChange(FolderOrderUtils.intListToString(manualOrder - folder.id))
+        }
+        onDeleteFolder(folder)
     }
 
     val apps by appsState()
@@ -150,6 +159,11 @@ fun AppDrawerFoldersPreference(
             PreferenceGroup(
                 heading = stringResource(R.string.settings),
             ) {
+                SwitchPreference(
+                    adapter = alphabeticalAdapter,
+                    label = stringResource(R.string.sort_drawer_folders),
+                    description = if (alphabetical) stringResource(R.string.sort_drawer_folders_hint) else null,
+                )
                 SwitchPreference(
                     adapter = prefs.folderApps.getAdapter(),
                     label = stringResource(id = R.string.apps_in_folder_label),
@@ -185,62 +199,42 @@ fun AppDrawerFoldersPreference(
                     },
                 )
             }
-            ReorderablePreferenceGroup(
-                label = null,
-                items = sortedDisplayList,
-                defaultList = sortedDisplayList,
-                onOrderChange = { folders ->
-                    val newOrder = folders.map { it.id }
-
-                    folderOrderAdapter.onChange(
-                        FolderOrderUtils.intListToString(
-                            newOrder,
-                        ),
-                    )
-                    sortedDisplayList = folders
-                },
-            ) { folderInfo, _, _, onDraggingChange ->
-                val interactionSource = remember { MutableInteractionSource() }
-                FolderItem(
-                    folderInfo = folderInfo,
-                    onItemClick = {
-                        bottomSheetHandler.show {
-                            FolderEditSheet(
-                                folderInfo,
-                                onRename = onRenameFolder,
-                                onNavigate = {
-                                    onEditFolderItems(it)
-                                    bottomSheetHandler.hide()
-                                },
-                                onDismiss = {
-                                    bottomSheetHandler.hide()
-                                },
+            if (alphabetical) {
+                PreferenceGroup {
+                    sortedDisplayList.forEach { folder ->
+                        key(folder.id) {
+                            FolderItem(
+                                folderInfo = folder,
+                                onItemClick = { editFolder(folder) },
+                                onItemDelete = deleteFolder,
                             )
                         }
+                    }
+                }
+            } else {
+                ReorderablePreferenceGroup(
+                    label = null,
+                    items = sortedDisplayList,
+                    defaultList = sortedDisplayList,
+                    onOrderChange = { reordered ->
+                        folderOrderAdapter.onChange(FolderOrderUtils.intListToString(reordered.map { it.id }))
                     },
-                    onItemDelete = { folderToDelete ->
-                        val currentOrder =
-                            FolderOrderUtils.stringToIntList(folderOrderAdapter.state.value)
-                        val newOrderAfterDelete =
-                            currentOrder.filter { it != folderToDelete.id }
-                        folderOrderAdapter.onChange(
-                            FolderOrderUtils.intListToString(
-                                newOrderAfterDelete,
-                            ),
-                        )
-                        onDeleteFolder(folderToDelete)
-                    },
-                    dragIndicator = {
-                        ReorderableDragHandle(
-                            interactionSource = interactionSource,
-                            scope = this,
-                            onDragStop = {
-                                onDraggingChange(false)
-                            },
-                        )
-                    },
-                    interactionSource = interactionSource,
-                )
+                ) { folder, _, _, onDraggingChange ->
+                    val interactionSource = remember { MutableInteractionSource() }
+                    FolderItem(
+                        folderInfo = folder,
+                        onItemClick = { editFolder(folder) },
+                        onItemDelete = deleteFolder,
+                        dragIndicator = {
+                            ReorderableDragHandle(
+                                interactionSource = interactionSource,
+                                scope = this,
+                                onDragStop = { onDraggingChange(false) },
+                            )
+                        },
+                        interactionSource = interactionSource,
+                    )
+                }
             }
         }
     }
@@ -315,7 +309,7 @@ fun FolderItem(
     onItemDelete: (FolderInfo) -> Unit,
     modifier: Modifier = Modifier,
     interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
-    dragIndicator: @Composable () -> Unit,
+    dragIndicator: (@Composable () -> Unit)? = null,
 ) {
     val resources = LocalContext.current.resources
     PreferenceTemplate(
@@ -329,9 +323,7 @@ fun FolderItem(
                 text = resources.getQuantityString(R.plurals.apps_count, folderInfo.getContents().size, folderInfo.getContents().size),
             )
         },
-        startWidget = {
-            dragIndicator()
-        },
+        startWidget = dragIndicator,
         endWidget = {
             Row {
                 IconButton(

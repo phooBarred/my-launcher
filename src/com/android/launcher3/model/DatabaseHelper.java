@@ -82,7 +82,7 @@ public class DatabaseHelper extends NoLocaleSQLiteHelper implements
     private final ToLongFunction<UserHandle> mUserSerialProvider;
     private final Runnable mOnEmptyDbCreateCallback;
 
-    private int mMaxItemId = -1;
+    private final ItemIdSequence mItemIds = new ItemIdSequence();
     public boolean mHotseatRestoreTableExists;
 
     /**
@@ -97,11 +97,8 @@ public class DatabaseHelper extends NoLocaleSQLiteHelper implements
     }
 
     protected void initIds() {
-        // In the case where neither onCreate nor onUpgrade gets called, we read the
-        // maxId from
-        // the DB here
-        if (mMaxItemId == -1) {
-            mMaxItemId = initializeMaxItemId(getWritableDatabase());
+        if (!mItemIds.isInitialized()) {
+            mItemIds.include(initializeMaxItemId(getWritableDatabase()));
         }
     }
 
@@ -110,12 +107,10 @@ public class DatabaseHelper extends NoLocaleSQLiteHelper implements
         if (LOGD)
             Log.d(TAG, "creating new launcher database");
 
-        mMaxItemId = 1;
-
         addTableToDb(db, getDefaultUserSerial(), false /* optional */);
 
         // Fresh and clean launcher DB.
-        mMaxItemId = initializeMaxItemId(db);
+        mItemIds.include(initializeMaxItemId(db));
         mOnEmptyDbCreateCallback.run();
     }
 
@@ -450,22 +445,13 @@ public class DatabaseHelper extends NoLocaleSQLiteHelper implements
         return true;
     }
 
-    // Generates a new ID to use for an object in your database. This method should
-    // be only
-    // called from the main UI thread. As an exception, we do call it when we call
-    // the
-    // constructor from the worker thread; however, this doesn't extend until after
-    // the
-    // constructor is called, and we only pass a reference to LauncherProvider to
-    // LauncherApp
-    // after that point
     @Override
     public int generateNewItemId() {
-        if (mMaxItemId < 0) {
-            throw new RuntimeException("Error: max item id was not initialized");
-        }
-        mMaxItemId += 1;
-        return mMaxItemId;
+        return reserveItemIds(1);
+    }
+
+    int reserveItemIds(int count) {
+        return mItemIds.reserve(count);
     }
 
     /**
@@ -493,8 +479,7 @@ public class DatabaseHelper extends NoLocaleSQLiteHelper implements
     }
 
     public void checkId(ContentValues values) {
-        int id = values.getAsInteger(Favorites._ID);
-        mMaxItemId = Math.max(id, mMaxItemId);
+        mItemIds.include(values.getAsInteger(Favorites._ID));
     }
 
     private int initializeMaxItemId(SQLiteDatabase db) {
@@ -519,7 +504,7 @@ public class DatabaseHelper extends NoLocaleSQLiteHelper implements
         int count = loader.loadLayout(db);
 
         // Ensure that the max ids are initialized
-        mMaxItemId = initializeMaxItemId(db);
+        mItemIds.include(initializeMaxItemId(db));
         return count;
     }
 

@@ -10,6 +10,7 @@ import com.mylauncher.data.folder.service.FolderService
 import com.mylauncher.preferences2.ReloadHelper
 import com.android.launcher3.model.data.AppInfo
 import com.android.launcher3.model.data.FolderInfo
+import com.android.launcher3.util.LabelComparator
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -84,6 +85,19 @@ class FolderViewModel(
 
 object FolderOrderUtils {
     private const val DEFAULT_DELIMITER = ","
+
+    // Both the drawer and the folder editor display this order. Never overwrite the manual list
+    // while sorting by name. Stable database IDs distinguish folders with identical titles.
+    fun ordered(folders: List<FolderInfo>, alphabetical: Boolean, savedOrder: String): List<FolderInfo> {
+        if (alphabetical) {
+            val byName = compareBy<FolderInfo, String>(LabelComparator()) {
+                it.title?.toString()?.trim().orEmpty()
+            }
+            return folders.sortedWith(byName.thenBy { it.id })
+        }
+        val positions = stringToIntList(savedOrder).withIndex().associate { it.value to it.index }
+        return folders.sortedBy { positions[it.id] ?: Int.MAX_VALUE }
+    }
 
     fun intListToString(list: List<Int>, delimiter: String = DEFAULT_DELIMITER): String {
         return list.joinToString(delimiter)

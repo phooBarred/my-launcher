@@ -3137,14 +3137,12 @@ public class Workspace<T extends View & PageIndicator> extends PagedView<T>
             // Add the item to DB before adding to screen ensures that the container and
             // other
             // values of the info is properly updated.
-            mLauncher.getModelWriter().addOrMoveItemInDatabase(info, container, screenId,
-                    mTargetCell[0], mTargetCell[1]);
-
-            if (info instanceof com.android.launcher3.model.data.FolderInfo copy && copy.drawerCopy) {
-                for (ItemInfo member : copy.getContents()) {
-                    mLauncher.getModelWriter().addItemToDatabase(member, copy.id, 0, member.cellX, member.cellY);
-                }
-                copy.drawerCopy = false;
+            if (info instanceof FolderInfo copy && copy.drawerCopy) {
+                mLauncher.getModelWriter().addDrawerFolderToDatabase(copy, container, screenId,
+                        mTargetCell[0], mTargetCell[1]);
+            } else {
+                mLauncher.getModelWriter().addOrMoveItemInDatabase(info, container, screenId,
+                        mTargetCell[0], mTargetCell[1]);
             }
             addInScreen(view, container, screenId, mTargetCell[0], mTargetCell[1],
                     info.spanX, info.spanY);
