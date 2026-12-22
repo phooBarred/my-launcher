@@ -1,9 +1,11 @@
-# My Launcher 0.4
+# My Launcher 0.4.1
 
 My Launcher is an independent Android launcher based on [Lawnchair 15 Beta 3](https://github.com/LawnchairLauncher/lawnchair/tree/505dbc40e6154c05158b5d0271c45f6a885a411b).
 It installs alongside Lawnchair as `com.mylauncher`. The app drawer has horizontal pages, adjustable columns and multiline labels. Drag apps between folders or drag a whole folder to Home to make an independent copy.
 
-**[Download My Launcher 0.4 for Android](https://github.com/phooBarred/my-launcher/releases/download/v0.4/My-Launcher.apk)** · [Release notes and checksum](https://github.com/phooBarred/my-launcher/releases/tag/v0.4)
+**[Download My Launcher 0.4.1 for Android](https://github.com/phooBarred/my-launcher/releases/download/v0.4.1/My-Launcher.apk)** · [Release notes and checksum](https://github.com/phooBarred/my-launcher/releases/tag/v0.4.1)
+
+**Home settings → About** shows the installed version and build, links to this project and its releases, and keeps open-source credits under **Acknowledgements**.
 
 Folder previews show up to nine icons in a 3×3 grid. Two-line labels have more room for whole words.
 
@@ -28,10 +30,10 @@ Use JDK 21, Android SDK platform 36.1, Android build tools 36.1.0 and Git. Clone
 ~~~sh
 git clone --recurse-submodules https://github.com/phooBarred/my-launcher.git
 cd my-launcher
-./gradlew :assembleLawnWithQuickstepGithubRelease -PreleaseVersion=0.4 -PreleaseCode=10
+./gradlew :assembleLawnWithQuickstepGithubRelease -PreleaseVersion=0.4.1 -PreleaseCode=11
 ~~~
 
-See [My Launcher notes](MY-LAUNCHER.md) for the backup format, local tests, signing and updates. Use **Home settings → Updates** to upgrade from 0.3 or later. If you are running 0.1 or 0.2, install 0.4 manually.
+See [My Launcher notes](MY-LAUNCHER.md) for the backup format, local tests, signing and updates. Use **Home settings → Updates** to upgrade from 0.3 or later. If you are running 0.1 or 0.2, install 0.4.1 manually.
 
 ## Attribution
 

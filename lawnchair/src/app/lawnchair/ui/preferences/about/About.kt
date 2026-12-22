@@ -16,210 +16,111 @@
 
 package com.mylauncher.ui.preferences.about
 
+import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.widget.Toast
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.ui.res.colorResource
-import androidx.compose.foundation.combinedClickable
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.requiredHeight
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
-import com.mylauncher.ui.preferences.LocalIsExpandedScreen
-import com.mylauncher.ui.preferences.components.NavigationActionPreference
-import com.mylauncher.ui.preferences.components.controls.ClickablePreference
-import com.mylauncher.ui.preferences.components.layout.PreferenceDivider
-import com.mylauncher.ui.preferences.components.layout.PreferenceGroupHeading
-import com.mylauncher.ui.preferences.components.layout.PreferenceGroupItem
-import com.mylauncher.ui.preferences.components.layout.PreferenceLayoutLazyColumn
-import com.mylauncher.ui.preferences.components.layout.preferenceGroupItems
-import com.mylauncher.ui.preferences.navigation.AboutLicenses
 import com.android.launcher3.BuildConfig
 import com.android.launcher3.R
+import com.mylauncher.ui.preferences.LocalIsExpandedScreen
+import com.mylauncher.ui.preferences.components.NavigationActionPreference
+import com.mylauncher.ui.preferences.components.layout.PreferenceGroup
+import com.mylauncher.ui.preferences.components.layout.PreferenceLayout
+import com.mylauncher.ui.preferences.components.layout.PreferenceTemplate
+import com.mylauncher.ui.preferences.navigation.AboutLicenses
 
-@OptIn(ExperimentalMaterial3Api::class)
+private const val PROJECT_URL = "https://github.com/phooBarred/my-launcher"
+
 @Composable
-fun About(
-    modifier: Modifier = Modifier,
-    viewModel: AboutViewModel = viewModel(),
-) {
-    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-    val context = LocalContext.current
-
-    PreferenceLayoutLazyColumn(
-        label = stringResource(id = R.string.about_label),
+fun About(modifier: Modifier = Modifier) {
+    PreferenceLayout(
+        label = stringResource(R.string.about_label),
         modifier = modifier,
         backArrowVisible = !LocalIsExpandedScreen.current,
+        horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        item {
-            Spacer(Modifier.padding(top = 8.dp))
-        }
-        item {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth(),
-                horizontalArrangement = Arrangement.Center,
-            ) {
-                Image(
-                    painter = painterResource(id = R.drawable.my_launcher_mark),
-                    contentDescription = null,
-                    modifier = Modifier
-                        .size(72.dp)
-                        .clip(CircleShape)
-                        .background(colorResource(R.color.my_launcher_sky)),
-                )
-            }
-        }
-        item {
-            Spacer(modifier = Modifier.height(12.dp))
-        }
-        item {
-            Text(
-                text = stringResource(id = R.string.derived_app_name),
-                style = MaterialTheme.typography.titleLarge,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth(),
+        Image(
+            painter = painterResource(R.drawable.my_launcher_mark),
+            contentDescription = null,
+            modifier = Modifier
+                .padding(top = 16.dp, bottom = 4.dp)
+                .size(72.dp)
+                .clip(CircleShape)
+                .background(colorResource(R.color.my_launcher_sky)),
+        )
+        Text(
+            text = stringResource(R.string.derived_app_name),
+            style = MaterialTheme.typography.headlineSmall,
+            textAlign = TextAlign.Center,
+        )
+        Text(
+            text = stringResource(R.string.my_about_version, BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE),
+            style = MaterialTheme.typography.bodyLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
+        )
+        PreferenceGroup {
+            ProjectLink(
+                label = stringResource(R.string.my_source_code),
+                icon = R.drawable.ic_github,
+                url = PROJECT_URL,
+            )
+            ProjectLink(
+                label = stringResource(R.string.my_releases),
+                icon = R.drawable.ic_new_releases,
+                url = "$PROJECT_URL/releases",
             )
         }
-        item {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth(),
-                horizontalArrangement = Arrangement.Center,
-            ) {
-                Text(
-                    text = BuildConfig.VERSION_DISPLAY_NAME,
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier
-                        .combinedClickable(
-                            onClick = {},
-                            onLongClick = {
-                                val commitUrl =
-                                    "https://github.com/LawnchairLauncher/lawnchair/commit/505dbc40e6154c05158b5d0271c45f6a885a411b"
-                                context.startActivity(Intent(Intent.ACTION_VIEW, commitUrl.toUri()))
-                            },
-                        ),
-                )
-            }
-        }
-        item {
-            Spacer(modifier = Modifier.height(8.dp))
-        }
-        item {
-            Text(
-                text = stringResource(R.string.my_upstream),
-                textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp),
+        PreferenceGroup {
+            NavigationActionPreference(
+                label = stringResource(R.string.acknowledgements),
+                destination = AboutLicenses,
             )
-        }
-        item {
-            Spacer(modifier = Modifier.requiredHeight(16.dp))
-        }
-        item {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp),
-            ) {
-                uiState.topLinks.filter { it.url.contains("github.com/") }.forEach { link ->
-                    LawnchairLink(
-                        iconResId = link.iconResId,
-                        label = "Lawnchair source",
-                        modifier = Modifier.weight(weight = 1f),
-                        url = link.url,
-                    )
-                }
-            }
-        }
-        preferenceGroupItems(
-            items = uiState.coreTeam,
-            key = { _, it -> it.name },
-            isFirstChild = false,
-            heading = { "Lawnchair contributors" },
-        ) { _, it ->
-            ContributorRow(
-                member = it,
-            )
-        }
-        preferenceGroupItems(
-            items = uiState.supportAndPr,
-            key = { _, it -> it.name },
-            isFirstChild = false,
-            heading = { stringResource(id = R.string.support_and_pr) },
-        ) { _, it ->
-            ContributorRow(
-                member = it,
-            )
-        }
-        preferenceGroupItems(
-            items = uiState.bottomLinks,
-            key = { _, it -> it.labelResId },
-            isFirstChild = false,
-            heading = { "Lawnchair community" },
-        ) { _, it ->
-            HorizontalLawnchairLink(
-                iconResId = it.iconResId,
-                label = stringResource(id = it.labelResId),
-                url = it.url,
-            )
-        }
-        item {
-            PreferenceGroupHeading(
-                stringResource(R.string.legal),
-            )
-        }
-        item {
-            PreferenceGroupItem(
-                cutTop = false,
-                cutBottom = true,
-            ) {
-                NavigationActionPreference(
-                    label = stringResource(id = R.string.acknowledgements),
-                    destination = AboutLicenses,
-                )
-            }
-        }
-        item {
-            PreferenceGroupItem(
-                cutTop = true,
-                cutBottom = true,
-            ) {
-                PreferenceDivider()
-                ClickablePreference(
-                    label = "Lawnchair privacy policy",
-                    onClick = {
-                        val webpage = PRIVACY_POLICY.toUri()
-                        val intent = Intent(Intent.ACTION_VIEW, webpage)
-                        if (intent.resolveActivity(context.packageManager) != null) {
-                            context.startActivity(intent)
-                        }
-                    },
-                )
-            }
         }
     }
 }
 
-private const val PRIVACY_POLICY = "https://lawnchair.app/privacy_policy"
+@Composable
+private fun ProjectLink(label: String, icon: Int, url: String) {
+    val context = LocalContext.current
+    PreferenceTemplate(
+        title = { Text(label) },
+        startWidget = {
+            Icon(
+                painter = painterResource(icon),
+                contentDescription = null,
+                modifier = Modifier.size(24.dp),
+                tint = MaterialTheme.colorScheme.primary,
+            )
+        },
+        modifier = Modifier.clickable {
+            try {
+                context.startActivity(Intent(Intent.ACTION_VIEW, url.toUri()))
+            } catch (_: ActivityNotFoundException) {
+                Toast.makeText(context, R.string.my_link_unavailable, Toast.LENGTH_SHORT).show()
+            } catch (_: SecurityException) {
+                Toast.makeText(context, R.string.my_link_unavailable, Toast.LENGTH_SHORT).show()
+            }
+        },
+    )
+}

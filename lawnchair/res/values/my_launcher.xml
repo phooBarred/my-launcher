@@ -3,6 +3,10 @@
     <string name="drawer_pages">Swipe between pages</string>
     <string name="drawer_pages_hint">Swipe left or right to see more apps. Drag one app onto another to create a folder.</string>
     <string name="my_updates">Updates</string>
+    <string name="my_about_version">Version %1$s (build %2$d)</string>
+    <string name="my_source_code">Source code on GitHub</string>
+    <string name="my_releases">Release notes and downloads</string>
+    <string name="my_link_unavailable">Couldn’t open GitHub. Check that a browser is available.</string>
     <string name="my_upstream">Based on Lawnchair 15 Beta 3 and Android Launcher3</string>
     <string name="expanded_folders">Large folders</string>
     <string name="expanded_folders_hint">Open a spacious four-column panel in portrait, even with just a few apps.</string>

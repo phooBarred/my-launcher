@@ -17,11 +17,15 @@
 package com.mylauncher.ui.preferences.about.acknowledgements
 
 import android.content.Intent
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -40,6 +44,14 @@ fun Acknowledgements(
         label = stringResource(id = R.string.acknowledgements),
         modifier = modifier,
     ) {
+        item {
+            Text(
+                text = stringResource(R.string.my_upstream),
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(horizontal = 32.dp, vertical = 12.dp),
+            )
+        }
         preferenceGroupItems(ossLibraries, isFirstChild = true) { _, library ->
             OssLibraryItem(
                 name = library.name,
